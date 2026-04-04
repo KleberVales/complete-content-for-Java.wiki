@@ -208,7 +208,73 @@ LongStream.rangeClosed(1, 5);
 
 ### Processing (Intermediate Operations)
 
+```java
+
+LongStream filter(LongPredicate predicate)
+
+LongStream map(LongUnaryOperator mapper)
+
+<U> Stream<U> mapToObj(LongFunction<? extends U> mapper)
+
+IntStream mapToInt(LongToIntFunction mapper)
+
+DoubleStream mapToDouble(LongToDoubleFunction mapper)
+
+LongStream flatMap(LongFunction<? extends LongStream> mapper)
+
+LongStream distinct()
+
+LongStream sorted()
+
+LongStream limit(long maxSize)
+
+LongStream skip(long n)
+
+LongStream peek(LongConsumer action)
+
+LongStream takeWhile(LongPredicate predicate)
+
+LongStream dropWhile(LongPredicate predicate)
+
+DoubleStream asDoubleStream()
+
+Stream<Long> boxed()
+
+```
+
 ### Consumption (Terminal Operations)
+
+```java
+
+long count()
+
+OptionalLong min()
+OptionalLong max()
+
+OptionalLong findAny()
+OptionalLong findFirst()
+
+boolean allMatch(LongPredicate predicate)
+boolean anyMatch(LongPredicate predicate)
+boolean noneMatch(LongPredicate predicate)
+
+void forEach(LongConsumer action)
+void forEachOrdered(LongConsumer action)
+
+long sum()
+
+OptionalDouble average()
+
+long reduce(long identity, LongBinaryOperator op)
+OptionalLong reduce(LongBinaryOperator op)
+
+<R> R collect(Supplier<R> supplier, ObjLongConsumer<R> accumulator, BiConsumer<R, R> combiner)
+
+long[] toArray()
+
+LongSummaryStatistics summaryStatistics()
+
+```
 
 ## DoubleStream
 
@@ -223,6 +289,70 @@ DoubleStream.generate(Math::random);
 
 ### Processing (Intermediate Operations)
 
+```java
+
+DoubleStream filter(DoublePredicate predicate)
+
+DoubleStream map(DoubleUnaryOperator mapper)
+
+<U> Stream<U> mapToObj(DoubleFunction<? extends U> mapper)
+
+IntStream mapToInt(DoubleToIntFunction mapper)
+
+LongStream mapToLong(DoubleToLongFunction mapper)
+
+DoubleStream flatMap(DoubleFunction<? extends DoubleStream> mapper)
+
+DoubleStream distinct()
+
+DoubleStream sorted()
+
+DoubleStream limit(long maxSize)
+
+DoubleStream skip(long n)
+
+DoubleStream peek(DoubleConsumer action)
+
+DoubleStream takeWhile(DoublePredicate predicate)
+
+DoubleStream dropWhile(DoublePredicate predicate)
+
+Stream<Double> boxed()
+
+```
+
 ### Consumption (Terminal Operations)
+
+```java
+
+long count()
+
+OptionalDouble min()
+OptionalDouble max()
+
+OptionalDouble findAny()
+OptionalDouble findFirst()
+
+boolean allMatch(DoublePredicate predicate)
+boolean anyMatch(DoublePredicate predicate)
+boolean noneMatch(DoublePredicate predicate)
+
+void forEach(DoubleConsumer action)
+void forEachOrdered(DoubleConsumer action)
+
+double sum()
+
+OptionalDouble average()
+
+double reduce(double identity, DoubleBinaryOperator op)
+OptionalDouble reduce(DoubleBinaryOperator op)
+
+<R> R collect(Supplier<R> supplier, ObjDoubleConsumer<R> accumulator, BiConsumer<R, R> combiner)
+
+double[] toArray()
+
+DoubleSummaryStatistics summaryStatistics()
+
+```
 
 # Advanced Stream Pipeline
