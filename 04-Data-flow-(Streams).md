@@ -371,5 +371,9 @@ Font - intermediario - terminal
 
 ### mapping()
 
+### teeing()
+
+## Spliterator
+
 
 
