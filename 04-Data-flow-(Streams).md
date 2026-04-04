@@ -108,4 +108,13 @@ Optional<T> reduce(BinaryOperator<T> accumulator)
 
 # Primitive Streams
 
+## IntStream
+
+### Creation Methods
+
+### Processing (Intermediate Operations)
+
+### Consumption (Terminal Operations)
+
+
 # Advanced Stream Pipeline
