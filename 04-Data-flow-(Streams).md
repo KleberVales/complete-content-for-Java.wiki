@@ -162,6 +162,36 @@ Stream<Integer> boxed()
 
 ### Consumption (Terminal Operations)
 
+```java
+
+long count()
+
+OptionalInt min()
+OptionalInt max()
+
+OptionalInt findAny()
+OptionalInt findFirst()
+
+boolean allMatch(IntPredicate predicate)
+boolean anyMatch(IntPredicate predicate)
+boolean noneMatch(IntPredicate predicate)
+
+void forEach(IntConsumer action)
+void forEachOrdered(IntConsumer action)
+
+int sum()
+
+OptionalDouble average()
+
+int reduce(int identity, IntBinaryOperator op)
+OptionalInt reduce(IntBinaryOperator op)
+
+<R> R collect(Supplier<R> supplier, ObjIntConsumer<R> accumulator, BiConsumer<R, R> combiner)
+
+int[] toArray()
+
+```
+
 ## LongStream
 
 ### Creation Methods
