@@ -116,5 +116,20 @@ Optional<T> reduce(BinaryOperator<T> accumulator)
 
 ### Consumption (Terminal Operations)
 
+## LongStream
+
+### Creation Methods
+
+### Processing (Intermediate Operations)
+
+### Consumption (Terminal Operations)
+
+## DoubleStream
+
+### Creation Methods
+
+### Processing (Intermediate Operations)
+
+### Consumption (Terminal Operations)
 
 # Advanced Stream Pipeline
