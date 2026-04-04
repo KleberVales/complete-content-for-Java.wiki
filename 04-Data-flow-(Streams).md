@@ -122,8 +122,43 @@ IntStream.generate(() -> 1);
 IntStream.iterate(0, n -> n + 1);
 
 ```
-
 ### Processing (Intermediate Operations)
+
+```java
+
+IntStream filter(IntPredicate predicate)
+
+IntStream map(IntUnaryOperator mapper)
+
+<U> Stream<U> mapToObj(IntFunction<? extends U> mapper)
+
+LongStream mapToLong(IntToLongFunction mapper)
+
+DoubleStream mapToDouble(IntToDoubleFunction mapper)
+
+IntStream flatMap(IntFunction<? extends IntStream> mapper)
+
+IntStream distinct()
+
+IntStream sorted()
+
+IntStream limit(long maxSize)
+
+IntStream skip(long n)
+
+IntStream peek(IntConsumer action)
+
+IntStream takeWhile(IntPredicate predicate)
+
+IntStream dropWhile(IntPredicate predicate)
+
+LongStream asLongStream()
+
+DoubleStream asDoubleStream()
+
+Stream<Integer> boxed()
+
+```
 
 ### Consumption (Terminal Operations)
 
