@@ -356,3 +356,20 @@ DoubleSummaryStatistics summaryStatistics()
 ```
 
 # Advanced Stream Pipeline
+
+Font - intermediario - terminal
+
+## Collectors
+
+### Collectors.toMap()
+
+### groupingBy()
+
+### partitioningBy()
+
+### counting()
+
+### mapping()
+
+
+
