@@ -112,6 +112,17 @@ Optional<T> reduce(BinaryOperator<T> accumulator)
 
 ### Creation Methods
 
+```java
+
+IntStream.of(1, 2, 3);
+IntStream.empty();
+IntStream.range(1, 5);        // 1 até 4
+IntStream.rangeClosed(1, 5);  // 1 até 5
+IntStream.generate(() -> 1);
+IntStream.iterate(0, n -> n + 1);
+
+```
+
 ### Processing (Intermediate Operations)
 
 ### Consumption (Terminal Operations)
@@ -120,6 +131,14 @@ Optional<T> reduce(BinaryOperator<T> accumulator)
 
 ### Creation Methods
 
+```java
+
+LongStream.of(1L, 2L);
+LongStream.range(1, 5);
+LongStream.rangeClosed(1, 5);
+
+```
+
 ### Processing (Intermediate Operations)
 
 ### Consumption (Terminal Operations)
@@ -127,6 +146,13 @@ Optional<T> reduce(BinaryOperator<T> accumulator)
 ## DoubleStream
 
 ### Creation Methods
+
+```java
+
+DoubleStream.of(1.0, 2.5);
+DoubleStream.generate(Math::random);
+
+```
 
 ### Processing (Intermediate Operations)
 
