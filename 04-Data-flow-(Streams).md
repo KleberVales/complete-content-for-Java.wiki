@@ -190,6 +190,8 @@ OptionalInt reduce(IntBinaryOperator op)
 
 int[] toArray()
 
+IntSummaryStatistics summaryStatistics()
+
 ```
 
 ## LongStream
