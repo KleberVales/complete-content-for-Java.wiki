@@ -1,0 +1,42 @@
+# Strings
+
+### Concatenating
+
+### String Methods
+
+- Length
+- Single Character
+- Code Points
+- Substring
+- Finding an Index
+- toLowerCase
+- toUpperCase
+- Equality
+- Searching for Substrings
+- Replacing Values
+- Removing Whitespace
+- Working with Indentation
+- Checking for Empty or Blank Strings
+
+### Method Chaining
+
+# StringBuilder Class
+
+### Mutability and Chaining
+
+### Creating a StringBuilder
+
+### StringBuilder Methods
+
+- append
+- codePointAt
+- insert
+- delete
+- replace
+- reverse
+- equals
+- intern
+
+
+
+
