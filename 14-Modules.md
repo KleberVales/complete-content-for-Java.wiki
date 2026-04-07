@@ -11,6 +11,7 @@
 - requires transitive
 - opens
 - uses
+- provides
 
 # Creating a Service
 
