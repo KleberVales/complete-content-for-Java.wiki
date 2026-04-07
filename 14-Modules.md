@@ -6,6 +6,12 @@
 
 # Diving into the Module Declaration
 
+- exports
+- requires
+- requires transitive
+- opens
+- uses
+
 # Creating a Service
 
 # Discovering Modules
