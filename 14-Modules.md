@@ -18,4 +18,9 @@
 
 # Comparing Types of Modules
 
+- Named Modules
+- Automatic Modules
+- Unnamed Modules
+
 # Migrating an Application
+
