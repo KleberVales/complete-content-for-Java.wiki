@@ -27,6 +27,7 @@
 - jmod
 - jlink
 - jpackage
+- jimage
 
 # Comparing Types of Modules
 
