@@ -17,6 +17,17 @@
 
 # Discovering Modules
 
+### Identifying Built-in Modules
+
+### Comands
+
+- java: Describing a Module; Listing Available Modules; Showing Module Resolution
+- jar
+- jdeps
+- jmod
+- jlink
+- jpackage
+
 # Comparing Types of Modules
 
 - Named Modules
