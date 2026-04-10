@@ -123,6 +123,12 @@ Reader | int read() | int read(char[] cbuf, int off, int len)
 - FileReader
 - BufferedReader
 
+```java
+
+public String readLine() throws IOException
+
+```
+
 **Writing operations**
 
 - Writer
@@ -133,7 +139,23 @@ Writer | void write(int c) | void write(char[] cbuf, int off, int len)
 
 - FileWriter
 - BufferedWriter
+
+```java
+
+public void newLine() throws IOException
+
+```
 - PrintWriter
+
+```java
+
+public void println(String x)    // para String
+public void println()             // linha vazia
+public void println(int x)        // para int
+public void println(double x)     // para double
+public void println(Object x)     // para qualquer objeto (chama toString())
+
+```
 
 # Serializing Data
 
