@@ -83,6 +83,16 @@ There are classes that perform conversions:
 
 # Reading and Writing Files
 
+### Byte streams
+
+Classe | Método principal | Tipo de dado
+-- | -- | --
+InputStream | int read() | bytes
+OutputStream | void write(int b) | bytes
+
+
+
+
 # Serializing Data
 
 # Interacting with Users
