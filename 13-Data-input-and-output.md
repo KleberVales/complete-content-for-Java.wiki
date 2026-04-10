@@ -196,8 +196,14 @@ try (var s = Files.lines(path)) {
 
 ```
 
+**5. Files convenience methods**
 
+The Files class provides two methods for obtaining traditional I/O streams:
 
+Method | Returns | Description
+-- | -- | --
+Files.newBufferedReader(Path) | BufferedReader | Read a file using BufferedReader
+Files.newBufferedWriter(Path) | BufferedWriter | Write to a file using BufferedWriter
 
 # Serializing Data
 
