@@ -29,10 +29,27 @@
 
 # I/O Streams
 
-### Base classes
+### Byte Hierarchy
 
-- InputStream or OutputStream
-- Reader or Writer
+🔽 **Base class:**
+
+- InputStream → read bytes
+- OutputStream → write bytes
+
+🔼 **Main subclasses:**
+
+- InputStream
+
+    - FileInputStream
+    - BufferedInputStream
+    - ObjectInputStream
+
+- OutputStream
+
+    - FileOutputStream
+    - BufferedOutputStream
+    - ObjectOutputStream
+    - PrintStream
 
 # Reading and Writing Files
 
