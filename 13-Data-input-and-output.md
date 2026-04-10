@@ -85,17 +85,30 @@ There are classes that perform conversions:
 
 ### Byte streams
 
+**Input Operation**
+
 - InputStream
 
 Tipo | Leitura 1-byte/char | Batch reading (buffer)
 -- | -- | --
 InputStream | int read() | int read(byte[] b, int off, int len)
 
+- FileInputStream
+- BufferedInputStream
+- ObjectInputStream
+
+**Output operation**
+
 - OutputStream
 
 Tipo | Leitura 1-byte/char | Batch reading (buffer)
 -- | -- | --
 OutputStream | void write(int b) | void write(byte[] b, int off, int len)
+
+- FileOutputStream
+- BufferedOutputStream
+- ObjectOutputStream
+- PrintStream
 
 ### CHARACTERS streams
 
