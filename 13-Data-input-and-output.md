@@ -110,7 +110,7 @@ OutputStream | void write(int b) | void write(byte[] b, int off, int len)
 - ObjectOutputStream
 - PrintStream
 
-### CHARACTERS streams
+### Character streams
 
 **Reading operations**
 
