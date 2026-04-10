@@ -99,6 +99,8 @@ OutputStream | void write(int b) | void write(byte[] b, int off, int len)
 
 ### CHARACTERS streams
 
+**Reading operations**
+
 - Reader
 
 Tipo | Leitura 1-byte/char | Batch reading (buffer)
@@ -107,6 +109,8 @@ Reader | int read() | int read(char[] cbuf, int off, int len)
 
 - FileReader
 - BufferedReader
+
+**Writing operations**
 
 - Writer
 
