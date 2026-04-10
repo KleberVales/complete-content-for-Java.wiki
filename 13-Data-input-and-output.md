@@ -54,6 +54,33 @@
     - ObjectOutputStream
     - PrintStream
 
+### Hierarchy for CHARACTERS
+
+🔽 **Base class:**
+
+- Reader → reads characters
+- Writer → writes characters
+
+🔼 **Main subclasses:**
+
+- Reader
+
+    - FileReader
+    - BufferedReader
+
+- Writer
+
+    - FileWriter
+    - BufferedWriter
+    - PrintWriter
+
+### Bridge between bytes and characters
+
+There are classes that perform conversions:
+
+- InputStreamReader (bytes → caracteres)
+- OutputStreamWriter (caracteres → bytes)
+
 # Reading and Writing Files
 
 # Serializing Data
