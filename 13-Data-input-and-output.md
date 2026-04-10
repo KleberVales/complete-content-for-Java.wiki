@@ -176,7 +176,7 @@ Files.readAllLines(Path) | linhas | List<String> | Files.write(Path, List<String
 
 **3. Lazy reading with Files.lines()**
 
-``java
+```java
 
 try (Stream<String> s = Files.lines(path)) {
     s.forEach(System.out::println);
