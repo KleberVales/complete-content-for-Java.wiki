@@ -85,10 +85,27 @@ There are classes that perform conversions:
 
 ### Byte streams
 
-Classe | Método principal | Tipo de dado
+Tipo | Leitura 1-byte/char | Batch reading (buffer)
 -- | -- | --
-InputStream | int read() | bytes
-OutputStream | void write(int b) | bytes
+InputStream | int read() | int read(byte[] b, int off, int len)
+OutputStream | void write(int b) | void write(byte[] b, int off, int len)
+
+
+### CHARACTERS streams
+
+- Reader
+
+Tipo | Leitura 1-byte/char | Batch reading (buffer)
+-- | -- | --
+Reader | int read() | int read(char[] cbuf, int off, int len)
+
+- Writer
+
+Tipo | Leitura 1-byte/char | Batch reading (buffer)
+-- | -- | --
+Writer | void write(int c) | void write(char[] cbuf, int off, int len)
+
+
 
 
 
