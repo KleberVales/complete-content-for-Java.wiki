@@ -157,6 +157,48 @@ public void println(Object x)     // para qualquer objeto (chama toString())
 
 ```
 
+### Files
+
+**1. Read/write the entire file at once.**
+
+Three main methods for reading the entire file at once:
+
+Método | Lê como | Retorno | Escreve com
+-- | -- | -- | --
+Files.readString(Path) | String | String | Files.writeString(Path, String)
+Files.readAllBytes(Path) | byte array | byte[] | Files.write(Path, byte[])
+Files.readAllLines(Path) | linhas | List<String> | Files.write(Path, List<String>)
+
+**2. Warning: memory problem**
+
+- ⚠️ These methods load the entire file into memory.
+- This may cause an OutOfMemoryError for very large files.
+
+**3. Lazy reading with Files.lines()**
+
+``java
+
+try (Stream<String> s = Files.lines(path)) {
+    s.forEach(System.out::println);
+}
+
+```
+
+**4. Advanced processing with Stream API**
+
+```java
+
+try (var s = Files.lines(path)) {
+    s.filter(f -> f.startsWith("WARN:"))
+     .map(f -> f.substring(5))
+     .forEach(System.out::println);
+}
+
+```
+
+
+
+
 # Serializing Data
 
 # Interacting with Users
