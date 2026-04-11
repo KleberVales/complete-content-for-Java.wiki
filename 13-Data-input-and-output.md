@@ -213,5 +213,19 @@ Files.newBufferedWriter(Path) | BufferedWriter | Write to a file using BufferedW
 
 # Interacting with Users
 
+### Printing Data to the User
+### Reading Input as an I/O Stream
+### Closing System Streams
+### Acquiring Input with Console
+### Obtaining Underlying I/O Streams
+### Formatting Console Data
+### Reading Console Data
+
 # Working with Advanced APIs
+
+
+
+
+
+
 
