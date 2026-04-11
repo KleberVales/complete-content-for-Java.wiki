@@ -12,6 +12,12 @@
 
 # Serializing Data
 
+### Applying the Serializable Interface
+### Marking Data transient
+### Ensuring That a Class Is Serializable
+### Storing Data with ObjectOutputStream and ObjectInputStream
+### Understanding the Deserialization Creation Process
+
 # Interacting with Users
 
 # Working with Advanced APIs
