@@ -1,22 +1,12 @@
 # Files and Directories
 
-### Creating a Path
-
 # File and Path
-
-### CRUD
 
 # I/O Streams
 
 # Reading and Writing Files
 
 # Serializing Data
-
-### Applying the Serializable Interface
-### Marking Data transient
-### Ensuring That a Class Is Serializable
-### Storing Data with ObjectOutputStream and ObjectInputStream
-### Understanding the Deserialization Creation Process
 
 # Interacting with Users
 
@@ -212,6 +202,12 @@ Files.newBufferedReader(Path) | BufferedReader | Read a file using BufferedReade
 Files.newBufferedWriter(Path) | BufferedWriter | Write to a file using BufferedWriter
 
 # Serializing Data
+
+### Applying the Serializable Interface
+### Marking Data transient
+### Ensuring That a Class Is Serializable
+### Storing Data with ObjectOutputStream and ObjectInputStream
+### Understanding the Deserialization Creation Process
 
 # Interacting with Users
 
