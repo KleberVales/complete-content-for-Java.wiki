@@ -1,5 +1,7 @@
 # Collection APIs
 
+### Hierarchy of collections
+
 # Sorting Data
 
 ### Ordem Natural para Tipos Comuns
