@@ -4,6 +4,8 @@
 
 # Sorting Data
 
+### Comparable Interface
+
 ### Comparator Interface
 
 # Sequenced Collections
