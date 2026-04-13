@@ -22,4 +22,12 @@
 
 # Handling Exceptions
 
+### Using try and catch Statements
+
+### Chaining catch Blocks
+
+### Applying a Multi-catch Block
+
+### Adding a finally Block
+
 # Automating Resource Management
