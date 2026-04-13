@@ -1,8 +1,8 @@
-# Handling Exceptions
+# Understanding Exceptions
 
 ### The Role of Exceptions
 
-# Exception Types
+### Understanding Exception Types
 
 ### Checked Exceptions
 
@@ -10,7 +10,7 @@
 
 ### Error and Throwable
 
-# Throwing an Exception
+### Throwing an Exception
 
 ### Calling Methods That Throw Exceptions
 
@@ -18,18 +18,8 @@
 
 ### Printing an Exception
 
-# try catch block
+# Recognizing Exception Classes
 
-### Applying a Multi-catch Block
+# Handling Exceptions
 
-### Adding a finally Block
-
-### Automating Resource Management
-
-### Declaring Resources
-
-### Scope of Try-with-Resources
-
-### Following Order of Operations
-
-
+# Automating Resource Management
