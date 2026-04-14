@@ -42,6 +42,8 @@
 
 ### Concurrent Classes
 
+### Obtaining Synchronized Collections
+
 # Identifying Threading Problems
 
 ### Liveness
