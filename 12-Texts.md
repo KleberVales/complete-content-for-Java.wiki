@@ -41,5 +41,18 @@
 # StringBuffer Class
 
 
+<br> <br> <br>
+
+---
+
+<br> <br> <br>
+
+# Creating and Manipulating Strings
+
+
+
+
+
+
 
 
