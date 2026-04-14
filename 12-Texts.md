@@ -53,12 +53,19 @@
 
 ### Important String Methods
 
-**Determining the Length**
-
-
-
-
-
+- **Determining the Length**
+- **Getting a Single Character**
+- **Working with Code Points**
+- **Getting a Substring**
+- **Finding an Index**
+- **Adjusting Case**
+- **Checking for Equality**
+- **Searching for Substrings**
+- **Replacing Values**
+- **Removing Whitespace**
+- **Working with Indentation**
+- **Checking for Empty or Blank Strings**
+- **Formatting Values**
 
 
 
