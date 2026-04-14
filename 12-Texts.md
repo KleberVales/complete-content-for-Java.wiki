@@ -67,5 +67,23 @@
 - **Checking for Empty or Blank Strings**
 - **Formatting Values**
 
+### Method Chaining
+
+# Using the StringBuilder Class
+
+### Mutability and Chaining
+
+### Creating a StringBuilder
+
+### Important StringBuilder Methods
+
+- **Using Common Methods**
+- **Appending Values**
+- **Applying Code Points**
+- **Inserting Data**
+- **Deleting Contents**
+- **Replacing Portions**
+- **Reversing**
+
 
 
