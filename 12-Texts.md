@@ -85,5 +85,7 @@
 - **Replacing Portions**
 - **Reversing**
 
+# StringBuffer Class
+
 
 
