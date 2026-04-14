@@ -24,6 +24,16 @@
 
 ### Increasing Concurrency with Pools
 
+# Identifying Threading Problems
+
+### Liveness
+
+- Deadlock
+- Starvation
+- Livelock
+
+### Race Conditions
+
 # Thread-Safe Code
 
 ### Atomic Classes
@@ -43,16 +53,6 @@
 ### Concurrent Classes
 
 ### Obtaining Synchronized Collections
-
-# Identifying Threading Problems
-
-### Liveness
-
-- Deadlock
-- Starvation
-- Livelock
-
-### Race Conditions
 
 # Parallel Streams
 
