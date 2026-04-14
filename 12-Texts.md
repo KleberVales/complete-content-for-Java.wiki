@@ -49,6 +49,12 @@
 
 # Creating and Manipulating Strings
 
+### Concatenating
+
+### Important String Methods
+
+**Determining the Length**
+
 
 
 
