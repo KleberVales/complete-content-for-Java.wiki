@@ -1,8 +1,28 @@
 # Introducing Modules
 
+### Exploring a Module
+
+### Benefits of Modules
+
 # Creating and Running a Modular Program
 
+### Creating the Files
+
+### Compiling Our First Module
+
+### Running Our First Module
+
+### Packaging Our First Module
+
 # Multiple Modules
+
+### Updating the Feeding Module
+
+### Creating a Care Module
+
+### Creating the Talks Module
+
+### Creating the Staff Module
 
 # Diving into the Module Declaration
 
@@ -14,6 +34,14 @@
 - provides
 
 # Creating a Service
+
+### Declaring the Service Provider Interface
+
+### Creating a Service Locator
+
+### Invoking from a Consumer
+
+### Adding a Service Provider
 
 # Discovering Modules
 
