@@ -54,9 +54,35 @@
 
 # Reading and Writing Files
 
+### Using I/O Streams
+
+### Enhancing with Files
+
+### Combining with newBufferedReader() and newBufferedWriter()
+
 # Serializing Data
 
+### Applying the Serializable Interface
+
+### Marking Data transient
+
+### Ensuring That a Class Is Serializable
+
+### Storing Data with ObjectOutputStream and ObjectInputStream
+
+### Understanding the Deserialization Creation Process
+
 # Interacting with Users
+
+### Printing Data to the User
+
+### Reading Input as an I/O Stream
+
+### Closing System Streams
+
+### Acquiring Input with Console
+
+### Obtaining Underlying I/O Streams
 
 # Working with Advanced APIs
 
