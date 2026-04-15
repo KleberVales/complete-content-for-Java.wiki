@@ -1,13 +1,15 @@
-# Picking a Locale
+# Supporting Internationalization and Localization
 
-# Localizing Numbers
+### Picking a Locale
 
-# Formatting Numbers
+### Localizing Numbers
 
-# Parsing Numbers
+### Formatting Numbers
 
-# Formatting with CompactNumberFormat
+### Parsing Numbers
 
-# Localizing Dates
+### Formatting with CompactNumberFormat
 
-# Specifying a Locale Category
+### Localizing Dates
+
+### Specifying a Locale Category
