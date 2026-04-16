@@ -1,6 +1,25 @@
-# Collection APIs
+# Using Common Collection APIs
 
-### Hierarchy of collections
+### Understanding Generic Types
+
+### Shortening Generics Code
+
+### Applying the Diamond Operator
+
+### Applying var
+
+### Methods
+
+- Adding Data
+- Removing Data
+- Counting Elements
+- Clearing the Collection
+- Checking Contents
+- Removing with Conditions
+
+### Iterating on a Collection
+
+### Determining Equality
 
 # Sorting Data
 
