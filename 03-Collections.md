@@ -21,6 +21,20 @@
 
 ### Determining Equality
 
+# Using the List Interface
+
+### Comparing List Implementations
+
+### Creating a List with a Factory
+
+### Creating a List with a Constructor
+
+### Working with List Methods
+
+### Searching a List
+
+### Converting from List to an Array
+
 # Sorting Data
 
 ### Comparable Interface
