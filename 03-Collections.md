@@ -67,9 +67,25 @@
 
 # Sorting Data
 
-### Comparable Interface
+### Creating a Comparable Class
 
-### Comparator Interface
+### Designing a compareTo() method
+
+### Casting the compareTo() Argument
+
+### Checking for null
+
+### Keeping compareTo() and equals() Consistent
+
+### Comparing Data with a Comparator
+
+### Comparing Comparable and Comparator
+
+### Comparing Multiple Fields
+
+### Sorting and Searching
+
+### Sorting a List
 
 # Sequenced Collections
 
