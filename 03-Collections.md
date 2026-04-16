@@ -35,6 +35,36 @@
 
 ### Converting from List to an Array
 
+# Using the Set Interface
+
+### Comparing Set Implementations
+
+### Working with Set Methods
+
+# Using the Queue and Deque Interfaces
+
+### Comparing Deque Implementations
+
+### Working with Queue and Deque Methods
+
+# Using the Map Interface
+
+### Comparing Map Implementations
+
+### Working with Map Methods
+
+### Calling Basic Methods
+
+### Iterating through a Map
+
+### Getting Values Safely
+
+### Replacing Values
+
+### Putting If Absent
+
+### Merging Data
+
 # Sorting Data
 
 ### Comparable Interface
