@@ -34,6 +34,34 @@
 - Taking a Peek
 - Putting Together the Pipeline
 
+# Working with Primitive Streams
+
+### Creating Primitive Streams
+
+### Mapping Streams
+
+### Using Optional with Primitive Streams
+
+### Summarizing Statistics
+
+# Working with Advanced Stream Pipeline Concepts
+
+### Linking Streams to the Underlying Data
+
+### Chaining Optionals
+
+### Collecting Results
+
+### Using Basic Collectors
+
+### Collecting into Maps
+
+### Grouping, Partitioning, and Mapping
+
+### Teeing Collectors
+
+### Using a Spliterator
+
 
 
 <br> <br> <br>
