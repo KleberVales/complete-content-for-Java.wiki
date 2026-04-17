@@ -22,4 +22,22 @@
 
 # Built-in Functional Interfaces
 
+### Implementing Supplier
+
+### Implementing Consumer and BiConsumer
+
+### Implementing Predicate and BiPredicate
+
+### Implementing Function and BiFunction
+
+### Implementing UnaryOperator and BinaryOperator
+
+### Checking Functional Interfaces
+
+### Using Convenience Methods on Functional Interfaces
+
+### Learning the Functional Interfaces for Primitives
+
 # Variables in Lambdas
+
+
