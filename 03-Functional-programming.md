@@ -40,4 +40,10 @@
 
 # Variables in Lambdas
 
+### Listing Parameters
+
+### Using Local Variables Inside a Lambda Body
+
+### Referencing Variables from the Lambda Body
+
 
