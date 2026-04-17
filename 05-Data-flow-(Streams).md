@@ -15,37 +15,24 @@
 
 ### Using Common Terminal Operations
 
-### Counting
-
-### Finding the Minimum and Maximum
-
-### Finding a Value
-
-### Matching
-
-### Iterating
-
-### Reducing
-
-### Collecting
+- Counting
+- Finding the Minimum and Maximum
+- Finding a Value
+- Matching
+- Iterating
+- Reducing
+- Collecting
 
 ### Using Common Intermediate Operations
 
-### Filtering
-
-### Removing Duplicates
-
-### Restricting by Position
-
-### Mapping
-
-### Using flatMap
-
-### Sorting
-
-### Taking a Peek
-
-### Putting Together the Pipeline
+- Filtering
+- Removing Duplicates
+- Restricting by Position
+- Mapping
+- Using flatMap
+- Sorting
+- Taking a Peek
+- Putting Together the Pipeline
 
 
 
