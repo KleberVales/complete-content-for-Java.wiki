@@ -1,5 +1,65 @@
 # Returning an Optional
 
+### Creating an Optional
+
+### Dealing with an Empty Optional
+
+# Using Streams
+
+### Understanding the Pipeline Flow
+
+### Creating Stream Sources
+
+- Creating Finite Streams
+- Creating Infinite Streams
+
+### Using Common Terminal Operations
+
+### Counting
+
+### Finding the Minimum and Maximum
+
+### Finding a Value
+
+### Matching
+
+### Iterating
+
+### Reducing
+
+### Collecting
+
+### Using Common Intermediate Operations
+
+### Filtering
+
+### Removing Duplicates
+
+### Restricting by Position
+
+### Mapping
+
+### Using flatMap
+
+### Sorting
+
+### Taking a Peek
+
+### Putting Together the Pipeline
+
+
+
+<br> <br> <br>
+
+---
+
+<br> <br> <br>
+
+
+
+
+# Returning an Optional
+
 ## Creation Methods
 
 ```java
