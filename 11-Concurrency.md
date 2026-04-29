@@ -60,6 +60,16 @@
 
 ### Performing a Parallel Decomposition
 
+### Processing Parallel Reductions
+
+### Performing Order-Based Tasks
+
+### Combining Results with reduce()
+
+### Combining Results with collect()
+
+### Performing a Parallel Reduction on a Collector
+
 
 
 
