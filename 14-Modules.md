@@ -51,8 +51,8 @@
 
 - java: Describing a Module; Listing Available Modules; Showing Module Resolution
 - jar
-- jdeps
 - jmod
+- jdeps
 - jlink
 - jpackage
 - jimage
