@@ -7,6 +7,7 @@
 # Coding Functional Interfaces
 
 ### Defining a Functional Interface
+- parameter type
 
 ### Adding Object Methods
 
