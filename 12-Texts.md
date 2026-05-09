@@ -18,6 +18,8 @@
 - Working with Indentation
 - Checking for Empty or Blank Strings
 
+### Text block
+
 ### Method Chaining
 
 # StringBuilder Class
