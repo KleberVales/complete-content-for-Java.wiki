@@ -8,6 +8,7 @@
 
 ### Defining a Functional Interface
 - parameter type
+- method: compose, andThen;
 
 ### Adding Object Methods
 
