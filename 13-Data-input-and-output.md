@@ -280,6 +280,8 @@ Files.newBufferedWriter(Path) | BufferedWriter | Write to a file using BufferedW
 # Serializing Data
 
 ### Applying the Serializable Interface
+- Externalizable
+
 ### Marking Data transient
 ### Ensuring That a Class Is Serializable
 ### Storing Data with ObjectOutputStream and ObjectInputStream
