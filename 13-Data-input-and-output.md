@@ -64,6 +64,8 @@
 
 ### Applying the Serializable Interface
 
+- Externalizable
+
 ### Marking Data transient
 
 ### Ensuring That a Class Is Serializable
