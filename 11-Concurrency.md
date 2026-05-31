@@ -29,8 +29,8 @@
 ### Liveness
 
 - Deadlock
-- Starvation
 - Livelock
+- Starvation
 
 ### Race Conditions
 
