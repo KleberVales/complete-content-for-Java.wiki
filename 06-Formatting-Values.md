@@ -1,5 +1,9 @@
 # Formatting Numbers
 
+### NumberFormat
+### DecimalFormat
+### CompactNumberFormat
+
 # Calculating with Math APIs
 
 ### Finding the Minimum and Maximum
