@@ -4,6 +4,8 @@
 # Classes
 
 ### - Understanding Data Types
+### - Declaring Variables
+### - Initializing Variables
 
 
 # Abstract classes
