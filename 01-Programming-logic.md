@@ -6,6 +6,7 @@
 ### - Understanding Data Types
 ### - Declaring Variables
 ### - Initializing Variables
+### - Managing Variable Scope
 
 
 # Abstract classes
