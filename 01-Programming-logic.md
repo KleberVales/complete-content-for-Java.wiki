@@ -3,7 +3,7 @@
 
 # Classes
 
-### Understanding Data Types
+### - Understanding Data Types
 
 
 # Abstract classes
