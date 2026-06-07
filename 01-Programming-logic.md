@@ -180,6 +180,14 @@ ________________________________________________________________________________
 ### Understanding Arrays
 
 - Creating an Array of Primitives
+
+1. int[] a = new int[5];
+2. int[] a = new int[]{1,2,3};
+3. int[] a = {1,2,3};
+
+4. var a = new int[5];
+5. var a = new int[]{1,2,3};
+
 - Creating an Array with Reference Variables
 - Using an Array
 - Sorting
