@@ -20,6 +20,20 @@
 
 # Interface
 
+### - Declaring and Using an Interface
+### - Extending an Interface
+### - Inheriting an Interface
+### - Mixing Class and Interface Keywords
+### - Inheriting Duplicate Abstract Methods
+### - Inserting Implicit Modifiers
+### - Conflicting Modifiers
+### - Differences between Interfaces and Abstract Classes
+### - Declaring Concrete Interface Methods
+### - Inheriting Duplicate default Methods
+### - Calling a default Method
+### - Declaring static Interface Methods
+### - Reusing Code with private Interface Methods
+
 
 # Enum
 
