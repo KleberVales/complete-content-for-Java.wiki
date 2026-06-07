@@ -397,7 +397,7 @@ class Outer {
 }
 ```
 
-4 - Instantiating Inner Classes of Another Class
+4 - Instantiating Static Nested Classes of Another Class
 ```java
 class Outer {
     static class StaticInner {
