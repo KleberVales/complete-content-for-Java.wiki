@@ -48,6 +48,21 @@
 
 # Records
 
+### - Understanding Encapsulation
+### - Applying Records
+### - Declaring Constructors
+### - The Long Constructor
+### - Compact Constructors
+### - Transforming Parameters
+### - Overloaded Constructors
+### - Understanding Record Immutability
+### - Using Pattern Matching with Records
+### - Matching Records
+### - Nesting Record Patterns
+### - Matching Records with var and Generics
+### - Applying Pattern Matching Records to Switch
+### - Customizing Records
+
 # Within the class
 
 ### Main method
@@ -111,6 +126,18 @@
 
 - Declaring an Immutable Class
 - Performing a Defensive Copy
+
+# Sealing Classes
+
+### - Declaring a Sealed Class
+### - Compiling Sealed Classes
+### - Specifying the Subclass Modifier
+### - Creating final Subclasses
+### - Creating sealed Subclasses
+### - Creating non-sealed Subclasses
+### - Omitting the permits Clause
+### - Sealing Interfaces
+### - Applying Pattern Matching to a Sealed Class
 
 
 
