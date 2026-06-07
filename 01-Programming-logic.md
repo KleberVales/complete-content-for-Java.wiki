@@ -57,6 +57,12 @@
 
 ### Making Decisions
 
+- Creating Decision-Making Statements
+- Building switch Statements and Expressions
+- Writing while Loops
+- Constructing for Loops
+- Controlling Flow with Branching
+
 
 
 
