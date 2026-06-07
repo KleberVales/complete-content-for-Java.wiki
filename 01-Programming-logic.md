@@ -17,6 +17,8 @@
 
 # Anonymous classes
 
+### - Defining an Anonymous Class
+
 
 # Interface
 
@@ -138,6 +140,15 @@
 ### - Omitting the permits Clause
 ### - Sealing Interfaces
 ### - Applying Pattern Matching to a Sealed Class
+
+
+# Nested Classes
+
+### - Declaring an Inner Class
+### - Instantiating an Instance of an Inner Class
+### - Referencing Members of an Inner Class
+### - Creating a static Nested Class
+### - Writing a Local Class
 
 
 
