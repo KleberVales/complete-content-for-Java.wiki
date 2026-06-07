@@ -3,13 +3,13 @@
 
 # Classes
 
-### - Writing a main() Method
-### - Creating Objects
-### - Understanding Data Types
-### - Declaring Variables
-### - Initializing Variables
-### - Managing Variable Scope
-### - Destroying Objects
+### - Variables
+### - Constructor
+### - Main method
+### - methods
+### - Initialization block
+### - Static Block
+### - Syncronized Block
 
 
 # Abstract classes
@@ -25,6 +25,26 @@
 
 
 # Records
+
+# within the class
+
+### Main method
+
+- Writing a main() Method
+
+### Constructor
+
+- Creating Objects
+- Destroying Objects
+
+### Variables
+
+- Understanding Data Types
+- Declaring Variables
+- Initializing Variables
+- Managing Variable Scope
+
+
 
 # Operators
 
