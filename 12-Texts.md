@@ -20,6 +20,8 @@
 
 ### Text block
 
+### Understanding Equality
+
 ### Method Chaining
 
 # StringBuilder Class
