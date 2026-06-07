@@ -63,6 +63,20 @@
 - Constructing for Loops
 - Controlling Flow with Branching
 
+### Understanding Arrays
+
+- Creating an Array of Primitives
+- Creating an Array with Reference Variables
+- Using an Array
+- Sorting
+- Searching
+- Comparing
+- Using equals()
+- Using compare()
+- Using mismatch()
+- Using Methods with Varargs
+- Working with Arrays of Arrays
+
 
 
 
