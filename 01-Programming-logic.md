@@ -26,7 +26,7 @@
 
 # Records
 
-# within the class
+# Within the class
 
 ### Main method
 
