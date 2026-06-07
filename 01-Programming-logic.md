@@ -285,5 +285,121 @@ ________________________________________________________________________________
 - Declaring an Immutable Class
 - Performing a Defensive Copy
 
+# Sealing Classes
+
+### - Declaring a Sealed Class
+### - Compiling Sealed Classes
+### - Specifying the Subclass Modifier
+### - Creating final Subclasses
+### - Creating sealed Subclasses
+### - Creating non-sealed Subclasses
+### - Omitting the permits Clause
+### - Sealing Interfaces
+### - Applying Pattern Matching to a Sealed Class
+
+
+# Nested Classes
+
+### - Declaring an Inner Class
+### - Instantiating an Instance of an Inner Class
+
+1 — Non-static Inner Class
+```java
+class Outer {
+    class Inner {
+        void hello() { System.out.println("Hello"); }
+    }
+
+    void method() {
+        // forma 1 — mais comum
+        Inner obj1 = new Inner(); 
+
+        // forma 2 — explícito com this
+        Inner obj2 = this.new Inner(); 
+
+        // forma 3 — var
+        var obj3 = new Inner(); 
+    }
+}
+```
+
+2 — Static Nested Class
+```java
+class Outer {
+    static class StaticInner {
+        void hello() { System.out.println("Hello"); }
+    }
+
+    void method() {
+        // forma 1
+        StaticInner obj1 = new StaticInner(); 
+
+        // forma 2 — com nome da outer (desnecessário mas válido)
+        Outer.StaticInner obj2 = new Outer.StaticInner(); 
+
+        // forma 3 — var
+        var obj3 = new StaticInner(); 
+    }
+
+    // de dentro de método STATIC
+    static void staticMethod() {
+        StaticInner obj = new StaticInner(); 
+    }
+}
+```
+
+3 — Local Class
+```java
+class Outer {
+    void method() {
+        class Local {
+            void hello() { System.out.println("Hello"); }
+        }
+
+        Local obj = new Local(); // ✅ só acessível dentro do método
+        obj.hello();
+    }
+}
+```
+
+4 — Anonymous Class (within a method)
+```java
+class Outer {
+    interface Greeting {
+        void hello();
+    }
+
+    void method() {
+        // instanciada e definida ao mesmo tempo
+        Greeting obj = new Greeting() { // ✅
+            public void hello() {
+                System.out.println("Hello");
+            }
+        };
+        obj.hello();
+    }
+}
+```
+
+
+
+### - Referencing Members of an Inner Class
+### - Creating a static Nested Class
+### - Writing a Local Class
+
+# Generics
+
+### - Creating Generic Classes
+### - Understanding Type Erasure
+### - Overloading a Generic Method
+### - Returning Generic Types
+### - Implementing Generic Interfaces
+### - Writing Generic Methods
+### - Creating a Generic Record
+### - Bounding Generic Types
+### - Creating Unbounded Wildcards
+### - Putting It All Together
+
+
 
 
