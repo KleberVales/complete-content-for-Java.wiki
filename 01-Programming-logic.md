@@ -397,6 +397,26 @@ class Outer {
 }
 ```
 
+4 - Instantiating Inner Classes of Another Class
+```java
+class Outer {
+    static class StaticInner {
+        void hello() { System.out.println("Hello"); }
+    }
+}
+
+// de outra classe:
+Outer.StaticInner obj = new Outer.StaticInner(); // ✅
+obj.hello();
+
+// com var
+var obj = new Outer.StaticInner(); // ✅
+
+// com import
+import com.example.Outer.StaticInner;
+StaticInner obj = new StaticInner(); // ✅
+```
+
 
 
 ### - Referencing Members of an Inner Class
