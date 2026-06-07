@@ -37,6 +37,14 @@
 
 # Enum
 
+### - Creating Simple Enums
+### - Calling Common Enum Methods
+### - Using Enums in switch Statements
+### - Working with Complex Enums
+### - Creating Enum Variables
+### - Declaring Enum Constructors
+### - Writing Enum Methods
+
 
 # Records
 
