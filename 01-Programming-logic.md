@@ -306,19 +306,27 @@ ________________________________________________________________________________
 1 — Non-static Inner Class
 ```java
 class Outer {
+
+    Inner obj1 = new Inner();
+
     class Inner {
         void hello() { System.out.println("Hello"); }
     }
 
     void method() {
         // forma 1 — mais comum
-        Inner obj1 = new Inner(); 
+        Inner obj2 = new Inner(); 
 
         // forma 2 — explícito com this
-        Inner obj2 = this.new Inner(); 
+        Inner obj3 = this.new Inner(); 
 
         // forma 3 — var
-        var obj3 = new Inner(); 
+        var obj4 = new Inner(); 
+    }
+
+    static void method2(){
+        Outer outer = new Outer();
+        Inner obj5 = outer.new Inner();
     }
 }
 ```
@@ -326,24 +334,32 @@ class Outer {
 2 — Static Nested Class
 ```java
 class Outer {
+
+    StaticInner obj1 = new StaticInner();
+
+    Outer.StaticInner obj2 = new StaticInner();
+
     static class StaticInner {
         void hello() { System.out.println("Hello"); }
     }
 
     void method() {
         // forma 1
-        StaticInner obj1 = new StaticInner(); 
+        StaticInner obj3 = new StaticInner();
 
         // forma 2 — com nome da outer (desnecessário mas válido)
-        Outer.StaticInner obj2 = new Outer.StaticInner(); 
+        Outer.StaticInner obj4 = new Outer.StaticInner();
 
         // forma 3 — var
-        var obj3 = new StaticInner(); 
+        var obj5 = new StaticInner();
     }
 
     // de dentro de método STATIC
     static void staticMethod() {
-        StaticInner obj = new StaticInner(); 
+        
+        StaticInner obj6 = new StaticInner();
+
+        var obj7 = new StaticInner();
     }
 }
 ```
