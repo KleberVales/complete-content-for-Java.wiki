@@ -150,6 +150,19 @@
 ### - Creating a static Nested Class
 ### - Writing a Local Class
 
+# Generics
+
+### - Creating Generic Classes
+### - Understanding Type Erasure
+### - Overloading a Generic Method
+### - Returning Generic Types
+### - Implementing Generic Interfaces
+### - Writing Generic Methods
+### - Creating a Generic Record
+### - Bounding Generic Types
+### - Creating Unbounded Wildcards
+### - Putting It All Together
+
 
 
 
