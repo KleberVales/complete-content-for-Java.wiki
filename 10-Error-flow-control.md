@@ -20,6 +20,10 @@
 
 # Recognizing Exception Classes
 
+### RuntimeException Classes
+### Checked Exception Classes
+### Error Classes
+
 # Handling Exceptions
 
 ### Using try and catch Statements
