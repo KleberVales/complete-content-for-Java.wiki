@@ -26,8 +26,6 @@
 ### - Polymorphism and Method Overriding
 ### - Overriding vs. Hiding Members
 
-# Overridden methods
-
 # Overloaded methods
 
 ### - Reference Types
