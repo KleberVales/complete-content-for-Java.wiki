@@ -301,6 +301,18 @@ ________________________________________________________________________________
 # Nested Classes
 
 ### - Declaring an Inner Class
+
+Inner class and static nested class
+
+- Can be public, protected, default and privite
+- can be sealed, non-sealed, final, static and abstract
+- can be extend and implement
+
+Local class
+
+- can be final and abstract only
+
+
 ### - Instantiating an Instance of an Inner Class
 
 1 — Non-static Inner Class
