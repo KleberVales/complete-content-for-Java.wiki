@@ -304,32 +304,20 @@ ________________________________________________________________________________
 ### - Instantiating an Instance of an Inner Class
 
 1 — Non-static Inner Class
-```java
-class Outer {
 
-    Inner obj1 = new Inner();
+Outside the method
 
-    class Inner {
-        void hello() { System.out.println("Hello"); }
-    }
+- Inner obj1 = new Inner();
 
-    void method() {
-        // forma 1 — mais comum
-        Inner obj2 = new Inner(); 
+Instance method
 
-        // forma 2 — explícito com this
-        Inner obj3 = this.new Inner(); 
+- Inner obj2 = new Inner();
+- Inner obj3 = this.new Inner();
+- var obj4 = new Inner();
 
-        // forma 3 — var
-        var obj4 = new Inner(); 
-    }
+Static method
 
-    static void method2(){
-        Outer outer = new Outer();
-        Inner obj5 = outer.new Inner();
-    }
-}
-```
+- Outer outer = new Outer(); Inner obj5 = outer.new Inner();
 
 2 — Static Nested Class
 ```java
