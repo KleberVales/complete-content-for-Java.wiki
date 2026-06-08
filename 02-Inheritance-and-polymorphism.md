@@ -20,5 +20,12 @@
 
 # Overloaded methods
 
+### - Reference Types
+### - Primitives
+### - Autoboxing
+### - Arrays
+### - Varargs
+### - Putting It All Together
+
 # Hidden methods
 
