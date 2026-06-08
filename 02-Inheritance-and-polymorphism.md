@@ -8,9 +8,9 @@
 
 ### - Overriding a Method
 **- Rule #1: Method Signatures**
-    - Rule #2: Access Modifiers
-    - Rule #3: Checked Exceptions
-    - Rule #4: Covariant Return Types
+**- Rule #2: Access Modifiers**
+**- Rule #3: Checked Exceptions**
+**- Rule #4: Covariant Return Types**
 ### - Redeclaring private Methods
 ### - Hiding Static Methods
 ### - Hiding Variables
