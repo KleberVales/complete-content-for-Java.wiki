@@ -320,51 +320,27 @@ Static method
 - Outer outer = new Outer(); Inner obj5 = outer.new Inner();
 
 2 — Static Nested Class
-```java
-class Outer {
 
-    StaticInner obj1 = new StaticInner();
+Outside the method
 
-    Outer.StaticInner obj2 = new StaticInner();
+- StaticInner obj1 = new StaticInner();
+- Outer.StaticInner obj2 = new StaticInner();
 
-    static class StaticInner {
-        void hello() { System.out.println("Hello"); }
-    }
+Instance method
 
-    void method() {
-        // forma 1
-        StaticInner obj3 = new StaticInner();
+- StaticInner obj3 = new StaticInner();
+- Outer.StaticInner obj4 = new Outer.StaticInner();
+- var obj5 = new StaticInner();
 
-        // forma 2 — com nome da outer (desnecessário mas válido)
-        Outer.StaticInner obj4 = new Outer.StaticInner();
+Static method
 
-        // forma 3 — var
-        var obj5 = new StaticInner();
-    }
-
-    // de dentro de método STATIC
-    static void staticMethod() {
-        
-        StaticInner obj6 = new StaticInner();
-
-        var obj7 = new StaticInner();
-    }
-}
-```
+- StaticInner obj6 = new StaticInner();
+- var obj7 = new StaticInner();
 
 3 — Local Class
-```java
-class Outer {
-    void method() {
-        class Local {
-            void hello() { System.out.println("Hello"); }
-        }
 
-        Local obj = new Local(); // ✅ só acessível dentro do método
-        obj.hello();
-    }
-}
-```
+- Local obj = new Local(); // ✅ só acessível dentro do método
+
 
 4 — Anonymous Class (within a method)
 ```java
@@ -386,25 +362,11 @@ class Outer {
 ```
 
 4 - Instantiating Static Nested Classes of Another Class
-```java
-class Outer {
-    static class StaticInner {
-        void hello() { System.out.println("Hello"); }
-    }
-}
 
-// de outra classe:
-Outer.StaticInner obj = new Outer.StaticInner(); // ✅
-obj.hello();
-
-// com var
-var obj = new Outer.StaticInner(); // ✅
-
-// com import
-import com.example.Outer.StaticInner;
-StaticInner obj = new StaticInner(); // ✅
-```
-
+- Outer.StaticInner obj = new Outer.StaticInner();
+- var obj = new Outer.StaticInner();
+- import com.example.Outer.StaticInner;
+StaticInner obj = new StaticInner();
 
 
 ### - Referencing Members of an Inner Class
