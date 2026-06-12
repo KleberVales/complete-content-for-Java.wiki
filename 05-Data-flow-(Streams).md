@@ -156,27 +156,43 @@ Stream<T> sorted(Comparator<? super T> comparator)
 
 ## Consumption (Terminal Operations)
 
+- count
+```java
 long count()
+```
 
+- min and max
+```java
 Optional<T> min(Comparator<? super T> comparator)
+
 Optional<T> max(Comparator<? super T> comparator)
-
+```
+- find
+```java
 Optional<T> findAny()
+
 Optional<T> findFirst()
-
+```
+- Match
+```java
 boolean allMatch(Predicate<? super T> predicate)
+
 boolean anyMatch(Predicate<? super T> predicate)
+
 boolean noneMatch(Predicate<? super T> predicate)
-
+```
+- forEach
+```java
 void forEach(Consumer<? super T> action)
-
+```
 - Reducing
 ```java
 public Optional<T> reduce(BinaryOperator<T> accumulator)
+
 public T reduce(T identity, BinaryOperator<T> accumulator)
+
 public <U> U reduce(U identity, BiFunction<U,? super T,U> accumulator, BinaryOperator<U> combiner)
 ```
-
 - collect
 ```java
 <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner)
