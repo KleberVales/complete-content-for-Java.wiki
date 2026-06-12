@@ -258,8 +258,10 @@ int sum()
 
 OptionalDouble average()
 
-int reduce(int identity, IntBinaryOperator op)
-OptionalInt reduce(IntBinaryOperator op)
+- Reducing
+   - public Optional<T> reduce(BinaryOperator<T> accumulator)
+   - public T reduce(T identity, BinaryOperator<T> accumulator)
+   - public <U> U reduce(U identity, BiFunction<U,? super T,U> accumulator, BinaryOperator<U> combiner)
 
 <R> R collect(Supplier<R> supplier, ObjIntConsumer<R> accumulator, BiConsumer<R, R> combiner)
 
