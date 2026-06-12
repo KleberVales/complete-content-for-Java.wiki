@@ -136,23 +136,21 @@ Stream<T> stream();
 
 ## Processing (Intermediate Operations)
 
-```java
+- Stream<T> filter(Predicate<? super T> predicate)
 
-Stream<T> filter(Predicate<? super T> predicate)
+- Stream<R> map(Function<? super T, ? extends R> mapper)
 
-Stream<R> map(Function<? super T, ? extends R> mapper)
+- Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)
 
-Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)
+- sorted
 
-Stream<T> sorted()
+   - Stream<T> sorted()
 
-Stream<T> sorted(Comparator<? super T> comparator)
+   - Stream<T> sorted(Comparator<? super T> comparator)
 
-Stream<T> distinct()
+- Stream<T> distinct()
 
-Stream<T> limit(long maxSize)
-
-```
+- Stream<T> limit(long maxSize)
 
 ## Consumption (Terminal Operations)
 
@@ -175,8 +173,10 @@ void forEach(Consumer<? super T> action)
    - public T reduce(T identity, BinaryOperator<T> accumulator)
    - public <U> U reduce(U identity, BiFunction<U,? super T,U> accumulator, BinaryOperator<U> combiner)
 
-<R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner)
-<R, A> R collect(Collector<? super T, A, R> collector)
+- collect
+
+   - <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner)
+   - <R, A> R collect(Collector<? super T, A, R> collector)
 
 
 # Primitive Streams
