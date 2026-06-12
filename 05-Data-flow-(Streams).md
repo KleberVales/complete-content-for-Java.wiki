@@ -170,8 +170,10 @@ boolean noneMatch(Predicate<? super T> predicate)
 
 void forEach(Consumer<? super T> action)
 
-T reduce(T identity, BinaryOperator<T> accumulator)
-Optional<T> reduce(BinaryOperator<T> accumulator)
+- Reducing
+   - public Optional<T> reduce(BinaryOperator<T> accumulator)
+   - public T reduce(T identity, BinaryOperator<T> accumulator)
+   - public <U> U reduce(U identity, BiFunction<U,? super T,U> accumulator, BinaryOperator<U> combiner)
 
 <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner)
 <R, A> R collect(Collector<? super T, A, R> collector)
@@ -253,11 +255,6 @@ void forEachOrdered(IntConsumer action)
 int sum()
 
 OptionalDouble average()
-
-- Reducing
-   - public Optional<T> reduce(BinaryOperator<T> accumulator)
-   - public T reduce(T identity, BinaryOperator<T> accumulator)
-   - public <U> U reduce(U identity, BiFunction<U,? super T,U> accumulator, BinaryOperator<U> combiner)
 
 <R> R collect(Supplier<R> supplier, ObjIntConsumer<R> accumulator, BiConsumer<R, R> combiner)
 
