@@ -127,9 +127,11 @@ Stream<T> stream();
 
 - static <T> Stream<T> generate(Supplier<? extends T> supplier)
 
-- static <T> Stream<T> iterate(T seed, UnaryOperator<T> f)
+- iterate
 
-- static <T> Stream<T> iterate(T seed, Predicate<? super T> hasNext, UnaryOperator<T> next)
+   - static <T> Stream<T> iterate(T seed, UnaryOperator<T> f)
+
+   - static <T> Stream<T> iterate(T seed, Predicate<? super T> hasNext, UnaryOperator<T> next)
 
 
 ## Processing (Intermediate Operations)
