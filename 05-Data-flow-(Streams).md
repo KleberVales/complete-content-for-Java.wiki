@@ -156,8 +156,6 @@ Stream<T> limit(long maxSize)
 
 ## Consumption (Terminal Operations)
 
-```java
-
 long count()
 
 Optional<T> min(Comparator<? super T> comparator)
@@ -178,8 +176,6 @@ Optional<T> reduce(BinaryOperator<T> accumulator)
 <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner)
 <R, A> R collect(Collector<? super T, A, R> collector)
 
-
-```
 
 # Primitive Streams
 
