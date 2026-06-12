@@ -128,6 +128,12 @@ static <T> Stream<T> of(T... values)
 ```java
 default Stream<T> stream()
 ```
+
+- parallel
+```java
+Stream<T> parallel()
+```
+
 - parallelStream
 ```java
 default Stream<T> parallelStream()
