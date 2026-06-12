@@ -128,10 +128,11 @@ Stream<T> stream();
 - static <T> Stream<T> generate(Supplier<? extends T> supplier)
 
 - iterate
+```java
+static <T> Stream<T> iterate(T seed, UnaryOperator<T> f)
 
-   - static <T> Stream<T> iterate(T seed, UnaryOperator<T> f)
-
-   - static <T> Stream<T> iterate(T seed, Predicate<? super T> hasNext, UnaryOperator<T> next)
+static <T> Stream<T> iterate(T seed, Predicate<? super T> hasNext, UnaryOperator<T> next)
+```
 
 
 ## Processing (Intermediate Operations)
@@ -143,10 +144,11 @@ Stream<T> stream();
 - Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)
 
 - sorted
+```java
+Stream<T> sorted()
 
-   - Stream<T> sorted()
-
-   - Stream<T> sorted(Comparator<? super T> comparator)
+Stream<T> sorted(Comparator<? super T> comparator)
+```
 
 - Stream<T> distinct()
 
@@ -176,10 +178,11 @@ public <U> U reduce(U identity, BiFunction<U,? super T,U> accumulator, BinaryOpe
 ```
 
 - collect
+```java
+<R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner)
 
-   - <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner)
-   - <R, A> R collect(Collector<? super T, A, R> collector)
-
+<R, A> R collect(Collector<? super T, A, R> collector)
+```
 
 # Primitive Streams
 
