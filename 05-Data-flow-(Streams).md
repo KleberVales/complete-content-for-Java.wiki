@@ -152,23 +152,32 @@ static <T> Stream<T> iterate(T seed, Predicate<? super T> hasNext, UnaryOperator
 
 ## Processing (Intermediate Operations)
 
-- Stream<T> filter(Predicate<? super T> predicate)
-
-- Stream<R> map(Function<? super T, ? extends R> mapper)
-
-- Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)
-
+- filter
+```java
+Stream<T> filter(Predicate<? super T> predicate)
+```
+- map
+```java
+Stream<R> map(Function<? super T, ? extends R> mapper)
+```
+- flatMap
+```java
+Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)
+```
 - sorted
 ```java
 Stream<T> sorted()
 
 Stream<T> sorted(Comparator<? super T> comparator)
 ```
-
-- Stream<T> distinct()
-
-- Stream<T> limit(long maxSize)
-
+- distinct
+```java
+Stream<T> distinct()
+```
+- limit
+```java
+Stream<T> limit(long maxSize)
+```
 ## Consumption (Terminal Operations)
 
 - count
