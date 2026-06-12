@@ -116,16 +116,26 @@ Stream<T> stream();
 
 ## Creation Methods
 
-
-- static <T> Stream<T> empty()
-
-- static <T> Stream<T> of(T... values)
-
-- default Stream<T> stream()
-
-- default Stream<T> parallelStream()
-
-- static <T> Stream<T> generate(Supplier<? extends T> supplier)
+- empty
+```java
+static <T> Stream<T> empty()
+```
+- of
+```java
+static <T> Stream<T> of(T... values)
+```
+- stream
+```java
+default Stream<T> stream()
+```
+- parallelStream
+```java
+default Stream<T> parallelStream()
+```
+- generate
+```java
+static <T> Stream<T> generate(Supplier<? extends T> supplier)
+```
 
 - iterate
 ```java
@@ -133,7 +143,6 @@ static <T> Stream<T> iterate(T seed, UnaryOperator<T> f)
 
 static <T> Stream<T> iterate(T seed, Predicate<? super T> hasNext, UnaryOperator<T> next)
 ```
-
 
 ## Processing (Intermediate Operations)
 
