@@ -82,7 +82,7 @@
 ### Constructor
 
 - Creating Objects
-- Destroying Objects
+- Destroying Objects (Garbage Collection)
 
 ### Variables
 
