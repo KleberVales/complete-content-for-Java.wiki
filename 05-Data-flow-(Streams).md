@@ -169,9 +169,11 @@ boolean noneMatch(Predicate<? super T> predicate)
 void forEach(Consumer<? super T> action)
 
 - Reducing
-   - public Optional<T> reduce(BinaryOperator<T> accumulator)
-   - public T reduce(T identity, BinaryOperator<T> accumulator)
-   - public <K> K reduce(K identity, BiFunction<K,? super T,K> accumulator, BinaryOperator<K> combiner)
+```java
+public Optional<T> reduce(BinaryOperator<T> accumulator)
+public T reduce(T identity, BinaryOperator<T> accumulator)
+public <U> U reduce(U identity, BiFunction<U,? super T,U> accumulator, BinaryOperator<U> combiner)
+```
 
 - collect
 
