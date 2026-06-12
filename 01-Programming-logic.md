@@ -87,6 +87,15 @@
 ### Acess modifier
 ### Acess especifier
 
+- static | pertence à classe, não à instância
+- final | não pode ser sobrescrito
+- abstract | sem corpo, obriga subclasse a implementar
+- synchronized | só uma thread executa por vez
+- volatile | leitura sempre da memória principal (threads)
+- transient | ignorada na serialização
+- native | implementado em código nativo (C/C++)
+- strictfp | ponto flutuante consistente entre plataformas
+
 ### Variables
 
 - Understanding Data Types
