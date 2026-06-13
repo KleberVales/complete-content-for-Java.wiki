@@ -2,6 +2,58 @@
 
 # Object Class
 
+- getClass
+```java
+public final native Class<?> getClass();
+```
+
+- hashCode
+```java
+public int hashCode();
+```
+
+- equals
+```java
+public boolean equals(Object obj);
+```
+
+- equals
+```java
+    protected Object clone();
+```
+
+- toString
+```java
+public String toString();
+```
+
+- notify
+```java
+public final native void notify();
+```
+
+- notifyAll
+```java
+public final native void notifyAll();
+```
+
+- wait
+```java
+public final void wait();
+```
+- wait
+```java
+public final void wait(long timeout);
+```
+- wait
+```java
+public final void wait(long timeout, int nanos);
+```
+- finalize
+```java
+protected void finalize(); // deprecated
+```
+
 # Super and this
 
 # Inheriting members
