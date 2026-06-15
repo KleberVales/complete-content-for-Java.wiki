@@ -342,6 +342,8 @@ void printIntegersOrNumbersGreaterThan5(Number number) {
 
 **- Building switch Statements and Expressions**
 
+
+
 1. Introducing switch
 2. Structuring switch Statements and Expressions
 
