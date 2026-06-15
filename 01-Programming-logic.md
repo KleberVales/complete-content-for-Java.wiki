@@ -264,7 +264,7 @@ ________________________________________________________________________________
 
 ### Making Decisions
 
-- <U>Creating Decision-Making Statements<U>
+**- Creating Decision-Making Statements**
 
 1. The if Statement
 
