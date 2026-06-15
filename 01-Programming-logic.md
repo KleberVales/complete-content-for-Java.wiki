@@ -264,7 +264,7 @@ ________________________________________________________________________________
 
 ### Making Decisions
 
-<U>- Creating Decision-Making Statements<U>
+- <U>Creating Decision-Making Statements<U>
 
 1. The if Statement
 
@@ -340,10 +340,10 @@ void printIntegersOrNumbersGreaterThan5(Number number) {
      }
 ```
 
-- Building switch Statements and Expressions
-- Writing while Loops
-- Constructing for Loops
-- Controlling Flow with Branching
+- <U>Building switch Statements and Expressions<U>
+- <U>Writing while Loops<U>
+- <U>Constructing for Loops<U>
+- <U>Controlling Flow with Branching<U>
 
 ### Understanding Arrays
 
