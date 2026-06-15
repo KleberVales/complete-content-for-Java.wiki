@@ -342,8 +342,6 @@ void printIntegersOrNumbersGreaterThan5(Number number) {
 
 **- Building switch Statements and Expressions**
 
-
-
 1. Introducing switch
 
 The following data types are not accepted as parameters in a switch statement: long, float, double, and boolean. In the case of Pattern Matching, class hierarchies such as Object, Number, etc., are accepted.
@@ -420,7 +418,7 @@ String animal = switch(type) {
 8. Exhausting the switch Branches
 9. Using the yield Statement
 
-Switch expression
+Switch expression only
 
 ```java
 String result = switch(day) {
@@ -435,6 +433,14 @@ String result = switch(day) {
 
 ```java
 String result = switch(day) {
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+    default -> "Unknown";
+};
+```
+
+```java
+String result = switch(day) {
     case 1 -> {
         System.out.println("Processing");
         yield "Monday";
@@ -442,6 +448,9 @@ String result = switch(day) {
     default -> "Unknown";
 };
 ```
+
+
+
 
 
 10. Using Pattern Matching with switch
