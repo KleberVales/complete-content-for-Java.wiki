@@ -340,7 +340,7 @@ void printIntegersOrNumbersGreaterThan5(Number number) {
      }
 ```
 
-- <U>Building switch Statements and Expressions<U>
+**- Building switch Statements and Expressions**
 
 1. Introducing switch
 2. Structuring switch Statements and Expressions
@@ -421,9 +421,9 @@ String animal = switch(type) {
 14. Handling a null Case
 
 
-- <U>Writing while Loops<U>
-- <U>Constructing for Loops<U>
-- <U>Controlling Flow with Branching<U>
+**- Writing while Loops**
+**- Constructing for Loops**
+**- Controlling Flow with Branching**
 
 ### Understanding Arrays
 
