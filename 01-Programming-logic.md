@@ -268,6 +268,10 @@ ________________________________________________________________________________
 
 1. The if Statement
 
+<u>Parameter:<u> true, false, Assignment, comparator operator, logical operator, instanceof
+
+else: 
+
 2. The else Statement
 
 3. Shortening Code with Pattern Matching
