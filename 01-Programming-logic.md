@@ -125,21 +125,6 @@
 ### Making Decisions
 
 - Creating Decision-Making Statements
- 
-1. The if Statement
-
-2. The else Statement
-
-3. Shortening Code with Pattern Matching
-
-4. Pattern Variables and Expressions
-
-5. Pattern Matching with null
-
-6. Supported Types
-
-7. Flow Scoping
-
 - Building switch Statements and Expressions
 - Writing while Loops
 - Constructing for Loops
@@ -280,6 +265,21 @@ ________________________________________________________________________________
 ### Making Decisions
 
 - Creating Decision-Making Statements
+
+1. The if Statement
+
+2. The else Statement
+
+3. Shortening Code with Pattern Matching
+
+4. Pattern Variables and Expressions
+
+5. Pattern Matching with null
+
+6. Supported Types
+
+7. Flow Scoping
+
 - Building switch Statements and Expressions
 - Writing while Loops
 - Constructing for Loops
