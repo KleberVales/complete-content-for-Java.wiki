@@ -333,6 +333,13 @@ if (number instanceof Integer data && data.compareTo(5) > 0)
 
 7. Flow Scoping
 
+```java
+void printIntegersOrNumbersGreaterThan5(Number number) {
+     if (number instanceof Integer data || data.compareTo(5) > 0) // don't compile
+          System.out.print(data);
+     }
+```
+
 - Building switch Statements and Expressions
 - Writing while Loops
 - Constructing for Loops
