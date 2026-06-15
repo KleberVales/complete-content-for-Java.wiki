@@ -345,7 +345,7 @@ void printIntegersOrNumbersGreaterThan5(Number number) {
 1. Introducing switch
 2. Structuring switch Statements and Expressions
 
-Switch statement: can use : or ->
+2.1. Switch statement: can use : or ->
 
 Switch statement with :
 
@@ -373,7 +373,7 @@ switch (type) {
 ```
 No break needed.
 
-Switch Expression: can use : or ->
+2.2. Switch Expression: can use : or ->
 
 Switch expression with ->
 
