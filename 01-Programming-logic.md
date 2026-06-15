@@ -101,27 +101,6 @@
 - Understanding Data Types
 - Declaring Variables
 - Initializing Variables
-
-Prefixos de base
-
-Prefixo | Base | Exemplo
--- | -- | --
-0x ou 0X | Hexadecimal | 0xE = 14
-0b ou 0B | Binário | 0b101 = 5
-0 | Octal | 017 = 15
-(nenhum) | Decimal | 15
-
-Sufixos de tipo
-
-Sufixo | Tipo
--- | --
-L ou l | long
-F ou f | float
-D ou d | double
-(nenhum) + sem . | int
-(nenhum) + com . | double
-
-
 - Managing Variable Scope
 
 ### Methods
@@ -262,6 +241,25 @@ ________________________________________________________________________________
 - Understanding Data Types
 - Declaring Variables
 - Initializing Variables
+
+Prefixos de base
+
+Prefixo | Base | Exemplo
+-- | -- | --
+0x ou 0X | Hexadecimal | 0xE = 14
+0b ou 0B | Binário | 0b101 = 5
+0 | Octal | 017 = 15
+(nenhum) | Decimal | 15
+
+Sufixos de tipo
+
+Sufixo | Tipo
+-- | --
+L ou l | long
+F ou f | float
+D ou d | double
+(nenhum) + sem . | int
+(nenhum) + com . | double
 - Managing Variable Scope
 
 ### Methods
