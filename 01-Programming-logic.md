@@ -422,7 +422,9 @@ String animal = switch(type) {
 
 
 **- Writing while Loops**
+
 **- Constructing for Loops**
+
 **- Controlling Flow with Branching**
 
 ### Understanding Arrays
