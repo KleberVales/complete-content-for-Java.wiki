@@ -268,11 +268,26 @@ ________________________________________________________________________________
 
 1. The if Statement
 
-<u>Parameter:<u> true, false, Assignment, comparator operator, logical operator, instanceof
-
-else: 
+Parameter: true, false, Assignment, comparator operator, logical operator, instanceof
 
 2. The else Statement
+
+```java
+if (x > 10);
+else if (x < 5) {
+  System.out.println("small");
+}
+```
+
+```java
+if (x > 10)
+   if(x > 15)
+        System.out.println("big");
+    else
+        System.out.println("big");
+else if (x < 5)
+    System.out.println("small");
+```
 
 3. Shortening Code with Pattern Matching
 
