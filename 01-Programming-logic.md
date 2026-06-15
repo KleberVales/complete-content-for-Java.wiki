@@ -291,9 +291,34 @@ else if (x < 5)
 
 3. Shortening Code with Pattern Matching
 
+```java
+void test(Object b){
+    if (!(b instanceof String guppy))
+        System.out.println("");
+     else
+        System.out.println(guppy);
+    }
+```
+
 4. Pattern Variables and Expressions
 
+```java
+void printIntegersGreaterThan5(Number number) {
+
+if (number instanceof Integer data && data.compareTo(5) > 0)
+     System.out.print(data);
+}
+
+```
+
 5. Pattern Matching with null
+
+```java
+ String noObjectHere = null;
+
+ if(noObjectHere instanceof String)
+    System.out.println("Not printed");
+```
 
 6. Supported Types
 
