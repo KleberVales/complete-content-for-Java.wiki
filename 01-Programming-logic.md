@@ -322,6 +322,15 @@ if (number instanceof Integer data && data.compareTo(5) > 0)
 
 6. Supported Types
 
+```java
+11: Number bearHeight = Integer.valueOf(123);
+12:
+13: if (bearHeight instanceof Integer i) {}
+14: if (bearHeight instanceof Number n) {}
+15: if (bearHeight instanceof String s) {} // DOES NOT COMPILE
+16. if (bearHeight instanceof Object o) {}
+```
+
 7. Flow Scoping
 
 - Building switch Statements and Expressions
