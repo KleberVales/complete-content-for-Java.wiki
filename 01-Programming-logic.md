@@ -341,6 +341,86 @@ void printIntegersOrNumbersGreaterThan5(Number number) {
 ```
 
 - <U>Building switch Statements and Expressions<U>
+
+1. Introducing switch
+2. Structuring switch Statements and Expressions
+
+Switch statement: can use : or ->
+
+Switch statement with :
+
+Traditional style:
+```java
+switch (type) {
+    case 0:
+        System.out.print("Lion");
+        break;
+
+    case 1:
+        System.out.print("Elephant");
+        break;
+}
+```
+
+Switch statement with ->
+
+Modern statement style:
+```java
+switch (type) {
+    case 0 -> System.out.print("Lion");
+    case 1 -> System.out.print("Elephant");
+}
+```
+No break needed.
+
+Switch Expression: can use : or ->
+
+Switch expression with ->
+
+This returns a value:
+
+```java
+String animal = switch(type) {
+    case 0 -> "Lion";
+    case 1 -> "Elephant";
+    default -> "Unknown";
+};
+```
+Each case must produce a value.
+
+Switch expression with :
+
+It is possible, but you need yield:
+```java
+String animal = switch(type) {
+    case 0:
+        yield "Lion";
+
+    case 1:
+        yield "Elephant";
+
+    default:
+        yield "Unknown";
+};
+```
+
+
+
+
+3. Selecting the switch Variable
+4. Determining Acceptable Case Values
+5. Working with switch Statements
+6. Working with switch Expressions
+7. Returning Consistent Data Types
+8. Exhausting the switch Branches
+9. Using the yield Statement
+10. Using Pattern Matching with switch
+11. Applying Acceptable Types
+12. Ordering switch Branches
+13. Exhaustive switch Statements
+14. Handling a null Case
+
+
 - <U>Writing while Loops<U>
 - <U>Constructing for Loops<U>
 - <U>Controlling Flow with Branching<U>
