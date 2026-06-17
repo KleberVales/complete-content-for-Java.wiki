@@ -87,6 +87,25 @@
 21: System.out.println(date); // 2030–02–28
 ```
 
+plusYears()\
+minusYears()\
+withYear()\
+withDayOfYear()
+
+plusMonths()\
+minusMonths()\
+withMonth()
+
+plusWeeks()\
+minusWeeks()
+
+plusDays()\
+minusDays()\
+withDayOfMonth()
+
+
+
+
 **- LocalTime**
 
 **- LocalDateTime**
