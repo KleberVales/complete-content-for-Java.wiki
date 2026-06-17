@@ -141,6 +141,8 @@ All methods of LocalDate and LocalTime
 
 **- ZonedDateTime**
 
+All of the above
+
 ### Working with Periods
 
 Period.ofYears(1)\
@@ -156,11 +158,75 @@ dateTime.plus(period)
 
 ### Working with Durations
 
+Duration.ofDays(1); // PT24H\
+Duration.ofHours(1); // PT1H\
+Duration.ofMinutes(1); // PT1M\
+Duration.ofSeconds(10); // PT10S\
+Duration.ofMillis(1); // PT0.001S\
+Duration.ofNanos(1); // PT0.000000001S
+
+Duration.of(1, ChronoUnit.DAYS);\
+Duration.of(1, ChronoUnit.HOURS);\
+Duration.of(1, ChronoUnit.MINUTES);\
+Duration.of(10, ChronoUnit.SECONDS);\
+Duration.of(1, ChronoUnit.MILLIS);\
+Duration.of(1, ChronoUnit.NANOS);
+
+dateTime.plus(duration)\
+time.plus(duration)\
+date.plus(duration)); // UnsupportedTemporalTypeException
+
 ### Period vs. Duration
 
 ### Working with Instants
 
+Instant.now()
+
+Duration.between(instanteBefore, instanteLater)
+
+zonedDateTime.toInstant(); // 2025–05–25T15:55:00Z -> The Z means: UTC+00:00 -> 2025-05-25T11:55-04:00[US/Eastern] -> Offset: -04:00
+
+
 ### Accounting for Daylight Saving Time
+
+<img width="966" height="651" alt="Captura de tela 2026-06-17 090501" src="https://github.com/user-attachments/assets/6ca85ab3-41cc-4e99-8dc9-ed5694639948" />
+
+For example, on March 9, 2025, we move our clocks forward an hour and jump from 2:00 a.m. to 3:00 a.m. This means that there is no 2:30 a.m.
+that day. If we wanted to know the time an hour later than 1:30, it would be 3:30.
+
+```java
+var date = LocalDate.of(2025, Month.MARCH, 9);
+var time = LocalTime.of(1, 30);
+var zone = ZoneId.of("US/Eastern");
+var dateTime = ZonedDateTime.of(date, time, zone);
+System.out.println(dateTime); // 2025–03-09T01:30-05:00[US/Eastern]
+System.out.println(dateTime.getHour()); // 1
+System.out.println(dateTime.getOffset()); // -05:00
+dateTime = dateTime.plusHours(1);
+System.out.println(dateTime); // 2025–03-09T03:30-04:00[US/Eastern]
+System.out.println(dateTime.getHour()); // 3
+System.out.println(dateTime.getOffset()); // -04:00
+```
+
+Similarly, in November, an hour after the initial 1:30 a.m. is also 1:30 a.m. because at 2:00 a.m. we repeat the hour. This time, try to calculate
+the GMT time yourself for all three times to confirm that we really do move only one hour at a time.
+
+```java
+var date = LocalDate.of(2025, Month.NOVEMBER, 2);
+var time = LocalTime.of(1, 30);
+var zone = ZoneId.of("US/Eastern");
+var dateTime = ZonedDateTime.of(date, time, zone);
+System.out.println(dateTime); //
+2025-11-02T01:30-04:00[US/Eastern]
+dateTime = dateTime.plusHours(1);
+System.out.println(dateTime); //
+2025-11-02T01:30-05:00[US/Eastern]
+dateTime = dateTime.plusHours(1);
+System.out.println(dateTime); //
+2025-11-02T02:30-05:00[US/Eastern]
+```
+
+
 
 # Formatting Dates and Times
 
