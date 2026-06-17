@@ -512,6 +512,8 @@ for (String s : strings)
 
 This code outputs 10 100 9. 
 
+Alternatively, we could have printed **Arrays.toString(strings)** instead of using the loop. That would have output [10, 100, 9].
+
 
 - Searching
 
