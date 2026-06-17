@@ -497,13 +497,51 @@ String result = switch(day) {
     5. var a = new int[]{1,2,3};
 
 - Creating an Array with Reference Variables
+
 - Using an Array
+
 - Sorting
+
+```java
+String[] strings = { "10", "9", "100" };
+Arrays.sort(strings);
+
+for (String s : strings)
+   System.out.print(s + " ");
+```
+
+This code outputs 10 100 9. 
+
+
 - Searching
+
+```java
+3: int[] numbers = {2,4,6,8};
+4: System.out.println(Arrays.binarySearch(numbers, 2)); // 0
+5: System.out.println(Arrays.binarySearch(numbers, 4)); // 1
+6: System.out.println(Arrays.binarySearch(numbers, 1)); // -1
+7: System.out.println(Arrays.binarySearch(numbers, 3)); // -2
+8: System.out.println(Arrays.binarySearch(numbers, 9)); // -5
+```
+
+What do you think happens in this example?
+
+```java
+5: int[] numbers = new int[] {3,2,1};
+6: System.out.println(Arrays.binarySearch(numbers, 2));
+7: System.out.println(Arrays.binarySearch(numbers, 3));
+```
+line 7: unpredictable output
+
+
 - Comparing
-- Using equals()
-- Using compare()
-- Using mismatch()
+  - Using equals()
+
+     While == compares object references, Arrays includes overloaded versions of equals() that lets you check if the arrays are the same size and contain the same elements, in the same order. For example:
+
+  - Using compare()
+  - Using mismatch()
+
 - Using Methods with Varargs
 - Working with Arrays of Arrays
 
