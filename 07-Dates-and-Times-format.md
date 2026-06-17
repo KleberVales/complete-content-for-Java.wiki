@@ -176,6 +176,15 @@ dateTime.plus(duration)\
 time.plus(duration)\
 date.plus(duration)); // UnsupportedTemporalTypeException
 
+```java
+LocalTime start = LocalTime.of(10, 0);
+LocalTime end = LocalTime.of(12, 30);
+
+long hours = ChronoUnit.HOURS.between(start, end);
+
+System.out.println(hours);
+```
+
 ### Period vs. Duration
 
 ### Working with Instants
