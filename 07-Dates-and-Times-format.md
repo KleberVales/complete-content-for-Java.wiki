@@ -60,7 +60,7 @@
 **ZonedDateTime** Contains a date, time, and time zone. A good example of ZonedDateTime is “a conference call at 9 a.m. EST.” If you live in California, you’ll have to get up really early since the call is at 6 a.m. local time!
 
 - ZonedDateTime.now()
-- ZonedDateTime.now(ZoneId)
+- ZonedDateTime.now(ZoneId) -> ZoneId.of("Europe/London")  // returns ZoneId
 
 - ZonedDateTime.of(...)
 - ZonedDateTime.of(LocalDateTime, ZoneId)
