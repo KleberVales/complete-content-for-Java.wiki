@@ -34,7 +34,7 @@
 **LocalDate** Contains just a date—no time and no time zone. A good example of LocalDate is your birthday this year. It is your birthday for a full day, regardless of what time it is.
 
 - LocalDate.now();
-- LocalDate.of(2026, 5, 25);
+- LocalDate.of(2026, 5, 25);  -> month: 1-12, day: 1-31 depending on the month; compile but throw a DateTimeException
 - LocalDate.ofYearDay(2026, 145);
 - LocalDate.parse("2026-05-25");
 - LocalDate.ofEpochDay(100);
