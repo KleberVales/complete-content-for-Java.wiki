@@ -72,6 +72,40 @@
 
 ### Manipulating Dates and Times
 
+**- LocalDate**
+
+```java
+12: var date = LocalDate.of(2025, Month.JANUARY, 20);
+13: System.out.println(date); // 2025–01–20
+14: date = date.plusDays(2);
+15: System.out.println(date); // 2025–01–22
+16: date = date.plusWeeks(1);
+17: System.out.println(date); // 2025–01–29
+18: date = date.plusMonths(1);
+19: System.out.println(date); // 2025–02–28
+20: date = date.plusYears(5);
+21: System.out.println(date); // 2030–02–28
+```
+
+**- LocalTime**
+
+**- LocalDateTime**
+
+```java
+22: var date = LocalDate.of(2025, Month.JANUARY, 20);
+23: var time = LocalTime.of(5, 15);
+24: var dateTime = LocalDateTime.of(date, time);
+25: System.out.println(dateTime); // 2025–01–20T05:15
+26: dateTime = dateTime.minusDays(1);
+27: System.out.println(dateTime); // 2025–01–19T05:15
+28: dateTime = dateTime.minusHours(10);
+29: System.out.println(dateTime); // 2025–01–18T19:15
+30: dateTime = dateTime.minusSeconds(30);
+31: System.out.println(dateTime); // 2025–01–18T19:14:30
+```
+
+**- ZonedDateTime**
+
 ### Working with Periods
 
 ### Working with Durations
