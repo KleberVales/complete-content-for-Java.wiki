@@ -41,9 +41,34 @@
 
 **LocalTime** Contains just a time—no date and no time zone. A good example of LocalTime is midnight. It is midnight at the same time every day.
 
+- LocalTime.now()
+- LocalTime.of(...)
+- LocalTime.parse(...)
+- LocalTime.ofSecondOfDay(...)
+- LocalTime.ofNanoOfDay(...)
+
 **LocalDateTime** Contains both a date and time but no time zone. A good example of LocalDateTime is “the stroke of midnight on New Year’s Eve.”
 
+- LocalDateTime.now()
+- LocalDateTime.of(...)
+- LocalDateTime.parse(...)
+- LocalDateTime.of(LocalDate, LocalTime)
+
+- date.atTime(...)
+- date.atStartOfDay()
+
 **ZonedDateTime** Contains a date, time, and time zone. A good example of ZonedDateTime is “a conference call at 9 a.m. EST.” If you live in California, you’ll have to get up really early since the call is at 6 a.m. local time!
+
+- ZonedDateTime.now()
+- ZonedDateTime.now(ZoneId)
+
+- ZonedDateTime.of(...)
+- ZonedDateTime.of(LocalDateTime, ZoneId)
+
+- ZonedDateTime.parse(...)
+
+- localDateTime.atZone(...)
+- localDate.atStartOfDay(zone)
 
 ### Manipulating Dates and Times
 
