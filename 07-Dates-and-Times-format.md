@@ -230,10 +230,88 @@ System.out.println(dateTime); //
 
 # Formatting Dates and Times
 
+The date and time classes support many methods to get data out of them.
+
+```java
+LocalDate date = LocalDate.of(2025, Month.OCTOBER, 20);
+System.out.println(date.getDayOfWeek()); // MONDAY
+System.out.println(date.getMonth()); // OCTOBER
+System.out.println(date.getYear()); // 2025
+System.out.println(date.getDayOfYear()); // 293
+```
+
+Java provides a class called DateTimeFormatter to display standard formats.
+
+```java
+LocalDate date = LocalDate.of(2025, Month.OCTOBER, 20);
+LocalTime time = LocalTime.of(11, 12, 34);
+ LocalDateTime dt = LocalDateTime.of(date, time);
+System.out.println(date.format(DateTimeFormatter.ISO_LOCAL_DATE));
+System.out.println(time.format(DateTimeFormatter.ISO_LOCAL_TIME));
+System.out.println(dt.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+```
+
+The code snippet prints the following:
+```text
+2025-10-20
+11:12:34
+2025-10-20T11:12:34
+```
+
+The DateTimeFormatter will throw an exception if it encounters an incompatible type. For example, each of the following will produce an exception at runtime since it attempts to format a date with a time value, and vice versa:
+
+```java
+date.format(DateTimeFormatter.ISO_LOCAL_TIME); // RuntimeException
+time.format(DateTimeFormatter.ISO_LOCAL_DATE); // RuntimeException
+```
+
 ### Customizing the Date/Time Format
+
+If you don’t want to use one of the predefined formats, DateTimeFormatter supports a custom format using a date format String.
+
+```java
+var f = DateTimeFormatter.ofPattern("MMMM dd, yyyy ’at’ hh:mm");
+System.out.println(dt.format(f)); // October 20, 2025 at 11:12
+```
 
 ### Learning the Standard Date/Time Symbols
 
+Common date/time symbols
+
+Symbol | Meaning | Examples
+-- | -- | --
+y | Year | 25, 2025
+M | Month | 1, 01, Jan, January
+d | Day | 5, 05
+H | 24-Hour Clock | 15
+h | 12-Hour Clock | 9, 09
+m | Minute | 45
+s | Second | 52
+a | AM/PM Marker | AM, PM
+z | Time Zone Name | Eastern Standard Time, EST
+Z | Time Zone Offset | -0400, +0100
+
+Supported date/time symbols
+
+<img width="871" height="540" alt="Captura de tela 2026-06-17 093052" src="https://github.com/user-attachments/assets/ead93f15-6ba8-433b-8728-179d497f619f" />
+
+
+
 ### Selecting a format() Method
 
+```java
+
+var dateTime = LocalDateTime.of(2025, Month.OCTOBER, 20, 6, 15, 30);
+var formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm:ss");
+System.out.println(dateTime.format(formatter)); // 10/20/2025 06:15:30
+System.out.println(formatter.format(dateTime)); // 10/20/2025 06:15:30
+
+```
+
 ### Adding Custom Text Values
+
+- dt.format(f1) + "at" + dt.format(f2));
+- .ofPattern("MMMM dd, yyyy ’at’ hh:mm");
+- .ofPattern("MMMM dd’, Party’’s at’ hh:mm");
+
+
