@@ -104,9 +104,23 @@ minusDays()\
 withDayOfMonth()
 
 
-
-
 **- LocalTime**
+
+plusHours()\
+minusHours()\
+withHour()
+
+plusMinutes()\
+minusMinutes()\
+withMinute()
+
+plusSeconds()\
+minusSeconds()\
+withSecond()
+
+plusNanos()\
+minusNanos()\
+withNano()
 
 **- LocalDateTime**
 
@@ -123,9 +137,22 @@ withDayOfMonth()
 31: System.out.println(dateTime); // 2025–01–18T19:14:30
 ```
 
+All methods of LocalDate and LocalTime
+
 **- ZonedDateTime**
 
 ### Working with Periods
+
+Period.ofYears(1)\
+Period.ofMonths(3)\
+Period.ofWeeks(-3)\
+Period.ofDays(2)\
+Period.of(1, 0, 7)\
+
+Period.between(oldYears, newYears) //P7D   ->  Period.between(newYears, oldYears) //P-7D
+
+date.plus(period)\
+dateTime.plus(period)
 
 ### Working with Durations
 
