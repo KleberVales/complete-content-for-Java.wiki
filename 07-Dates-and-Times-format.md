@@ -147,7 +147,7 @@ Period.ofYears(1)\
 Period.ofMonths(3)\
 Period.ofWeeks(-3)\
 Period.ofDays(2)\
-Period.of(1, 0, 7)\
+Period.of(1, 0, 7)
 
 Period.between(oldYears, newYears) //P7D   ->  Period.between(newYears, oldYears) //P-7D
 
