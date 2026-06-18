@@ -253,15 +253,18 @@ Priority: define a contract for maps that have a meaningful order
    - V putLast(K k, V v);
    - SequencedMap<K,V> reversed();     // reversed view of the map
 
-**LinkedHashMap**
-Order:
-Null:
-Priority:
+**LinkedHashMap**\
+Order: keeps insertion order\
+Null: one null key, many null value\
+Priority: Speed + insertion order — that is the exact balance it strikes.
 
-**TreeMap**
-Order:
-Null:
-Priority:
+- Main methods: none
+
+**TreeMap**\
+Order: natural order\
+Null: value only\
+Priority: Sorted keys — that is the single defining priority of TreeMap.\
+Internally uses a red-black tree — a self-balancing binary search tree. Every put keeps the tree balanced so keys are always in sorted order
 
 ### Working with Map Methods
 
