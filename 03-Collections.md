@@ -189,10 +189,26 @@ Priority: key-value contract
       - map.merge(key, 1, Integer::sum);                         // merge with existing
       - map.replaceAll((k, v) -> v * 2);                         // update all values
 
-**HashMap**
-Order:
-Null:
-Priority:
+**HashMap**\
+Order: No order\
+Null: one null key, many null values\
+Priority: Performance — specifically O(1) lookup.
+The entire internal design (array + hashcode → index) exists for one purpose: find any element instantly without scanning the collection.
+
+- Main methods: none
+
+- Class structure
+   1. The main array
+      ```java
+         public class HashMap<K,V> extends AbstractMap<K,V> {
+    
+            Node<K,V>[] table;      // the main array — starts null, initialized on first put
+            int size;               // number of key-value pairs
+            int threshold;          // size limit before resize (capacity * loadFactor)
+            float loadFactor;       // default 0.75
+            int modCount;           // counts structural modifications (for iterators)
+         }
+       ```
 
 **SequencedMap**
 Order:
