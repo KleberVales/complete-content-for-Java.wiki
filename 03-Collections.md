@@ -157,7 +157,7 @@
 
 ### Comparing Map Implementations
 
-**Map**
+**Map**\
 Order: Map is an interface, and the ordering depends on the implementation.\
 Null: Yes, but it depends on the implementation.\
 Priority: key-value contract
