@@ -239,10 +239,19 @@ The entire internal design (array + hashcode → index) exists for one purpose: 
          - if multiple nodes (collision) → walks the chain -> compares keys
 
 
-**SequencedMap**
-Order:
-Null:
-Priority:
+**SequencedMap**\
+Order: Yes, but it depends on the implementation.\
+Null: Yes, but it depends on the implementation.\
+Priority: define a contract for maps that have a meaningful order
+
+- Main methods
+   - Map.Entry<K,V> firstEntry();
+   - Map.Entry<K,V> lastEntry();
+   - Map.Entry<K,V> pollFirstEntry();  // removes and returns first
+   - Map.Entry<K,V> pollLastEntry();   // removes and returns last
+   - V putFirst(K k, V v);
+   - V putLast(K k, V v);
+   - SequencedMap<K,V> reversed();     // reversed view of the map
 
 **LinkedHashMap**
 Order:
