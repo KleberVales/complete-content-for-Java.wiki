@@ -170,20 +170,24 @@ Priority: key-value contract
    - Retrieving
       - map.get(key)                        // returns value or null
       - map.getOrDefault(key, defaultValue) // returns value or default if not found
-   - map.remove(key)          // removes by key
-   - map.remove(key, value)   // removes only if key maps to that value
-   - map.clear()              // removes all entries
-   - map.containsKey(key)     // true if key exists
-   - map.containsValue(value) // true if value exists (O(n))
-   - map.isEmpty()            // true if no entries
-   - map.size()               // number of entries
-   - map.keySet()             // Set of all keys
-   - map.values()             // Collection of all values
-   - map.entrySet()           // Set of Map.Entry (key + value pairs)
-   - map.forEach((k, v) -> System.out.println(k + "=" + v));
-   - map.compute(key, (k, v) -> v == null ? 1 : v + 1);     // compute new value
-   - map.merge(key, 1, Integer::sum);                         // merge with existing
-   - map.replaceAll((k, v) -> v * 2);                         // update all values
+   - Removing
+      - map.remove(key)          // removes by key
+      - map.remove(key, value)   // removes only if key maps to that value
+      - map.clear()              // removes all entries
+   - Checking
+      - map.containsKey(key)     // true if key exists
+      - map.containsValue(value) // true if value exists (O(n))
+      - map.isEmpty()            // true if no entries
+      - map.size()               // number of entries
+   - Iterating
+      - map.keySet()             // Set of all keys
+      - map.values()             // Collection of all values
+      - map.entrySet()           // Set of Map.Entry (key + value pairs)
+   - Useful utility methods (Java 8+)
+      - map.forEach((k, v) -> System.out.println(k + "=" + v));
+      - map.compute(key, (k, v) -> v == null ? 1 : v + 1);     // compute new value
+      - map.merge(key, 1, Integer::sum);                         // merge with existing
+      - map.replaceAll((k, v) -> v * 2);                         // update all values
 
 **HashMap**
 Order:
