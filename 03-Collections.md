@@ -231,6 +231,13 @@ The entire internal design (array + hashcode → index) exists for one purpose: 
        ```
        Used when a bucket grows beyond 8 nodes — replaces the linked list for O(log n) performance.
 
+- Operation
+   - get
+      - Calculates the hash of the key
+      - Finds the bucket index
+      - Searches inside the bucket
+         - if multiple nodes (collision) → walks the chain -> compares keys
+
 
 **SequencedMap**
 Order:
