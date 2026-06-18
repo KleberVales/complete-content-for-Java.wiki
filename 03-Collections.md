@@ -157,6 +157,36 @@
 
 ### Comparing Map Implementations
 
+**Map**
+Order: Map is an interface, and the ordering depends on the implementation.
+Null: Yes, but it depends on the implementation.
+Priority: key-value contract
+
+- Main methods:
+   - put(K key, V value)
+   - get(Object key)
+   - remove(Object key)
+
+**HashMap**
+Order:
+Null:
+Priority:
+
+**SequencedMap**
+Order:
+Null:
+Priority:
+
+**LinkedHashMap**
+Order:
+Null:
+Priority:
+
+**TreeMap**
+Order:
+Null:
+Priority:
+
 ### Working with Map Methods
 
 ### Calling Basic Methods
