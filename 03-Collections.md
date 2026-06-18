@@ -163,11 +163,13 @@ Null: Yes, but it depends on the implementation.\
 Priority: key-value contract
 
 - Main methods:
-   - map.put(key, value)        // adds or replaces
-   - map.putIfAbsent(key, value) // only adds if key doesn't exist
-   - map.putAll(otherMap)       // copies all entries from another map
-   - map.get(key)                        // returns value or null
-   - map.getOrDefault(key, defaultValue) // returns value or default if not found
+   - Adding / Updating
+      - map.put(key, value)        // adds or replaces
+      - map.putIfAbsent(key, value) // only adds if key doesn't exist
+      - map.putAll(otherMap)       // copies all entries from another map
+   - Retrieving
+      - map.get(key)                        // returns value or null
+      - map.getOrDefault(key, defaultValue) // returns value or default if not found
    - map.remove(key)          // removes by key
    - map.remove(key, value)   // removes only if key maps to that value
    - map.clear()              // removes all entries
