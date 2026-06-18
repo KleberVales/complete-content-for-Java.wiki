@@ -229,6 +229,7 @@ The entire internal design (array + hashcode → index) exists for one purpose: 
             boolean red;
          }
        ```
+       Used when a bucket grows beyond 8 nodes — replaces the linked list for O(log n) performance.
 
 
 **SequencedMap**
