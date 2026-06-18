@@ -264,7 +264,7 @@ Priority: Speed + insertion order — that is the exact balance it strikes.
 Order: natural order\
 Null: value only\
 Priority: Sorted keys — that is the single defining priority of TreeMap.\
-Internally uses a red-black tree — a self-balancing binary search tree. Every put keeps the tree balanced so keys are always in sorted order
+Internally uses a red-black tree, a self-balancing binary search tree. Every put keeps the tree balanced so keys are always in sorted order
 
 ### Working with Map Methods
 
