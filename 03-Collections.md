@@ -209,6 +209,27 @@ The entire internal design (array + hashcode → index) exists for one purpose: 
             int modCount;           // counts structural modifications (for iterators)
          }
        ```
+   2. Node — basic linked list bucket
+      ```java
+      static class Node<K,V> implements Map.Entry<K,V> {
+         final int hash;      // cached hashcode of key
+         final K key;
+         V value;
+         Node<K,V> next;      // pointer to next node (collision chain)
+      }
+      ```
+      Used when a bucket has fewer than 8 nodes.
+   3. TreeNode — red-black tree node (Java 8+)
+      ```java
+         static final class TreeNode<K,V> extends LinkedHashMap.Entry<K,V> {
+            TreeNode<K,V> parent;
+            TreeNode<K,V> left;
+            TreeNode<K,V> right;
+            TreeNode<K,V> prev;
+            boolean red;
+         }
+       ```
+
 
 **SequencedMap**
 Order:
