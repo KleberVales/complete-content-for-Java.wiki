@@ -36,14 +36,22 @@ BigInteger b = new BigInteger("20");
       ```java
       a.add(b);   // 120
       ```
-   - Subtraction\
+   - Subtraction
+      ```java
       a.subtract(b); // 80
-   - Multiplication\
+      ```
+   - Multiplication
+      ```java
       a.multiply(b); // 2000
-   - Division\
+      ```
+   - Division
+      ```java
       a.divide(b); // 5
-   - Modulo\
+      ```
+   - Modulo
+      ```java
       a.remainder(b); // 0
+      ```
 
 - Comparison
 
