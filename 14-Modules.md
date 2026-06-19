@@ -117,9 +117,25 @@ Abbreviation
 ```java
 java -p feeding -m zoo.animal.feeding/zoo.animal.feeding.Task
 ```
-
+| Use for | Abbreviation | |Long form |
+| Module name | -m <name> | --module <name> |
+| Module path | -p <path> | --module-path <path> |
 
 ### Packaging Our First Module
+
+Example:
+
+Packaging everything under the feeding directory and storing it in a JAR file named
+
+```bash
+jar -cvf mods/zoo.animal.feeding.jar -C feeding/.
+```
+
+Now let’s run the program again, but this time using the mods directory instead of the loose classes:
+
+```bash
+java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
+```
 
 # Multiple Modules
 
