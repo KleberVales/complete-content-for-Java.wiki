@@ -67,4 +67,22 @@ Returns:
  1 → greater
 ```
 
+- Power
+```java
+pow()
+```
+Example:
+```java
+BigInteger x = BigInteger.TWO;
+
+x.pow(3); // 8
+```
+
+- Constants
+```java
+BigInteger.ZERO
+BigInteger.ONE
+BigInteger.TWO
+```
+
 
