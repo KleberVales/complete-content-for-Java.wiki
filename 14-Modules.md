@@ -117,7 +117,8 @@ Abbreviation
 ```java
 java -p feeding -m zoo.animal.feeding/zoo.animal.feeding.Task
 ```
-| Use for | Abbreviation | |Long form |
+| Use for | Abbreviation | Long form |
+|------------|------------|------------|
 | Module name | -m <name> | --module <name> |
 | Module path | -p <path> | --module-path <path> |
 
