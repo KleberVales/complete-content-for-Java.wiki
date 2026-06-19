@@ -89,15 +89,48 @@ BigInteger.TWO
 
 **BigDecimal (java.math.BigDecimal)**
 
+Accepts long and double
+
 ```java
 var a = BigDecimal.valueOf(10.50);`
 var b = BigDecimal.valueOf(2.00);`
 ```
 
-
+Accepts int, long, float, double and string
 ```java
 BigDecimal a = new BigDecimal("10.50");
 BigDecimal b = new BigDecimal("2.00");
 ```
+
+- Arithmetic
+
+   - Same methods:
+      ```java
+         add()
+         subtract()
+         multiply()
+         divide()
+      ```
+   - Important difference: divide()
+      - BigDecimal division may need rounding:
+      ```java
+      a.divide(b);
+      ```
+      - throw
+      ```bash
+      ArithmeticException
+      ```
+      - bacause
+      ```text
+      10 / 3 = 3.333333...
+      ```
+      - Need:
+      ```java
+      a.divide(b, 2, RoundingMode.HALF_UP);
+      ```
+      - Result:
+      ```text
+      3.33
+      ```
 
 
