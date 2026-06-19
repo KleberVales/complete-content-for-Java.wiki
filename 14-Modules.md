@@ -137,6 +137,10 @@ Now let’s run the program again, but this time using the mods directory instea
 java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 ```
 
+-cvf -> create + verbose + file
+
+-C -> changes the directory before adding files.
+
 # Multiple Modules
 
 ### Updating the Feeding Module
