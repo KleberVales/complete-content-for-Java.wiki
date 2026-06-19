@@ -87,4 +87,17 @@ BigInteger.ONE
 BigInteger.TWO
 ```
 
+**BigDecimal (java.math.BigDecimal)**
+
+```java
+var a = BigDecimal.valueOf(10.50);`
+var b = BigDecimal.valueOf(2.00);`
+```
+
+
+```java
+BigDecimal a = new BigDecimal("10.50");
+BigDecimal b = new BigDecimal("2.00");
+```
+
 
