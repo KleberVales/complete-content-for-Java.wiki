@@ -17,3 +17,32 @@
 ### Generating Random Numbers
 
 ### Using BigInteger and BigDecimal
+
+- Creating
+
+Only accepts a long
+```java
+var a = BigInteger.valueOf(100L);
+var b = BigInteger.valueOf(20L);
+```
+Here there is no constructor that accepts int or long directly:
+```java
+BigInteger a = new BigInteger("100");
+BigInteger b = new BigInteger("20");
+```
+
+- Arithmetic methods
+   - addition
+      a.add(b);   // 120
+   - Subtraction
+      a.subtract(b); // 80
+   - Multiplication
+      a.multiply(b); // 2000
+   - Division
+      a.divide(b); // 5
+   - Modulo
+      a.remainder(b); // 0
+
+- Comparison
+
+
