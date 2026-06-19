@@ -132,5 +132,30 @@ BigDecimal b = new BigDecimal("2.00");
       ```text
       3.33
       ```
+   - Scale methods
+      - setScale()
+      Controls decimal places:
+      ```java
+         BigDecimal x = new BigDecimal("10.567");
+
+         x.setScale(2);
+      ```
+      Result:
+      ```text
+         10.57
+      ```
+      - scale()
+      Returns decimal places:
+      ```java
+      x.scale();
+      ```
+      Example:
+      ```java
+      new BigDecimal("10.50").scale();
+      ```
+      returns:
+      ```text
+      2
+      ```
 
 
