@@ -32,8 +32,10 @@ BigInteger b = new BigInteger("20");
 ```
 
 - Arithmetic methods
-   - addition\
+   - addition
+      ```java
       a.add(b);   // 120
+      ```
    - Subtraction\
       a.subtract(b); // 80
    - Multiplication\
