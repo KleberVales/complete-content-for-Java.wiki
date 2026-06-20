@@ -48,5 +48,12 @@
 
 Practice Set 1: 21, 48, 50\
 Practice Set 2: 26, 29, 36, 44, 60\
+Practice Set 3:  
+
+Error controll flow + Thread
+
+Error controll flow + I/O
+
+Error controll flow + Stream
 
 
