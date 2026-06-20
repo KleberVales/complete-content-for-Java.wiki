@@ -54,6 +54,8 @@ Error controll flow + Thread
 
 Error controll flow + I/O
 
+Practice Set 2: 23, 36, 44, 60
+
 Error controll flow + Stream
 
 
