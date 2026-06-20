@@ -46,3 +46,7 @@
 ### Understanding Suppressed Exceptions
 
 
+Practice Set 1: 21, 48, 50\
+Practice Set 2: 26, 29, 36, 44, 60\
+
+
