@@ -4,12 +4,6 @@
 
 ### Localizing Numbers
 
-### Formatting Numbers
-
-### Parsing Numbers
-
-### Formatting with CompactNumberFormat
-
 ### Localizing Dates
 
 ### Specifying a Locale Category
@@ -82,5 +76,34 @@ Factory methods to get a NumberFormat
 | Returns compact number formatter | `NumberFormat.getCompactNumberInstance()`<br>`NumberFormat.getCompactNumberInstance(Locale locale, NumberFormat.Style formatStyle)` |
 
 ### Localizing Dates
+
+Factory methods to get a DateTimeFormatter
+
+| Description | Using default Locale |
+|---|---|
+| For formatting dates | `DateTimeFormatter.ofLocalizedDate(FormatStyle dateStyle)` |
+| For formatting times | `DateTimeFormatter.ofLocalizedTime(FormatStyle timeStyle)` |
+| For formatting dates and times | `DateTimeFormatter.ofLocalizedDateTime(FormatStyle dateStyle, FormatStyle timeStyle)`<br>`DateTimeFormatter.ofLocalizedDateTime(FormatStyle dateTimeStyle)` |
+
+Each method in the table takes a FormatStyle parameter (or two) with possible values SHORT, MEDIUM, LONG, and FULL. For the exam, you are not required to know the format of each of these styles.
+
+What if you need a formatter for a specific locale? Easy enough—just append withLocale(locale) to the method call.
+
+Let’s put it all together. Take a look at the following code snippet:
+
+```java
+public static void print(DateTimeFormatter dtf,
+LocalDateTime dateTime, Locale locale) {
+      System.out.println(dtf.format(dateTime) + " --- " + dtf.withLocale(locale).format(dateTime));
+} 
+public static void main(String[] args) {
+      Locale.setDefault(Locale.of("en", "US"));
+      var italy = Locale.of("it", "IT");
+      var dt = LocalDateTime.of(2025, Month.OCTOBER, 20, 15, 12, 34); // 10/20/25 --- 20/10/25
+      print(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT), dt, italy); // 3:12 PM --- 15:12
+      print(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT), dt, italy); // 10/20/25, 3:12 PM --- 20/10/25, 15:12
+      print(DateTimeFormatter.ofLocalizedDateTime( FormatStyle.SHORT, FormatStyle.SHORT), dt, italy);
+}
+```
 
 ### Specifying a Locale Category
