@@ -70,6 +70,12 @@
 
 ### Performing a Parallel Reduction on a Collector
 
+---
+
+Practice Set 1: 02, 06, 10, 37, 58
+
+Practice Set 2: 33
+
 
 
 
