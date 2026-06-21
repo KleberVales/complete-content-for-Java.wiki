@@ -76,6 +76,20 @@ int fromFloat = Math.round(123.45f); // 123
 
 ### Determining the Ceiling and Floor
 
+The method signatures are as follows:
+
+```java
+public static double ceil(double num)
+public static double floor(double num)
+```
+
+The following shows how to use these methods:
+
+```java
+double c = Math.ceil(3.14); // 4.0
+double f = Math.floor(3.14); // 3.0
+```
+
 ### Calculating Exponents
 
 ### Generating Random Numbers
