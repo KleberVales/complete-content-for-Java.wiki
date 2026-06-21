@@ -92,7 +92,23 @@ double f = Math.floor(3.14); // 3.0
 
 ### Calculating Exponents
 
+The method signature is as follows:
+
+```java
+public static double pow(double number, double exponent)
+```
+
+The following shows how to use this method:
+
+```java
+double squared = Math.pow(5, 2); // 25.0
+```
+
 ### Generating Random Numbers
+
+```java
+public static double random()
+```
 
 ### Using BigInteger and BigDecimal
 
