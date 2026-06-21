@@ -23,6 +23,7 @@
 # Formatting Numbers
 
 | Symbol | Meaning | Examples |
+|--------|----------|---------|
 | # | Omit position if no digit exists for it. | $2.2 |
 | 0 | Put 0 in position if no digit exists for it. | $002.20 |
 
@@ -49,7 +50,29 @@ DecimalFormat("###,###,###.0");
 
 ### Finding the Minimum and Maximum
 
+The method signatures for Math.min() are as follows:
+
+```java
+public static double min(double a, double b)
+public static float min(float a, float b)
+public static int min(int a, int b)
+public static long min(long a, long b)
+```
+
 ### Rounding Numbers
+
+The method signatures for Math.round() are as follows:
+
+```java
+
+public static long round(double num)
+public static int round(float num)
+
+long low = Math.round(123.45); // 123
+long high = Math.round(123.50); // 124
+int fromFloat = Math.round(123.45f); // 123
+
+```
 
 ### Determining the Ceiling and Floor
 
