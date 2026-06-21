@@ -301,6 +301,12 @@ Files.newBufferedWriter(Path) | BufferedWriter | Write to a file using BufferedW
 
 # Working with Advanced APIs
 
+---
+
+Practice Set 1 04, 38, 39, 41, 57,
+
+Practice Set 2: 07, 10, 15, 19, 23, 36, 44, 51, 60
+
 
 
 
