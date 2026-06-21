@@ -324,3 +324,10 @@ System.out.println(formatter.format(dateTime)); // 10/20/2025 06:15:30
 - .ofPattern("MMMM dd’, Party’’s at’ hh:mm");
 
 
+---
+
+Practice Set 1: 31, 36, 40, 43
+
+Practice Set 2: 05, 06, 12, 14, 21, 31, 42, 47, 50, 55
+
+
