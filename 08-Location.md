@@ -107,3 +107,53 @@ public static void main(String[] args) {
 ```
 
 ### Specifying a Locale Category
+
+When you call Locale.setDefault() with a locale, several display and formatting options are internally selected. If you require finer-grained
+control of the default locale, Java subdivides the underlying formatting options into distinct categories with the Locale.Category enum.
+
+The Locale.Category enum is a nested element in Locale that supports distinct locales for displaying and formatting data. For the exam, you
+should be familiar with the two enum values in Table.
+
+Locale.Category values
+
+| Value | Description |
+|---|---|
+| DISPLAY | Category used for displaying data about locale |
+| FORMAT | Category used for formatting dates, numbers, or currencies |
+
+When you call Locale.setDefault() with a locale, the DISPLAY and FORMAT are set together. Let’s take a look at an example:
+
+```java
+public static void printCurrency(Locale locale, double money) {
+     System.out.println(NumberFormat.getCurrencyInstance().format(money)+ ", " + locale.getDisplayLanguage());
+} 
+public static void main(String[] args) {
+
+     var spain = Locale.of("es", "ES");
+     var money = 1.23; // Print with default locale
+     Locale.setDefault(Locale.of("en", "US"));
+     printCurrency(spain, money); // $1.23, Spanish 
+
+     // Print with selected locale display
+     Locale.setDefault(Category.DISPLAY, spain);
+     printCurrency(spain, money); // $1.23, español 
+
+     // Print with selected locale format
+     Locale.setDefault(Category.FORMAT, spain);
+      printCurrency(spain, money); // 1,23 €, español
+}
+```
+
+The code prints the same data three times. First it prints the money
+variable and the language value of spain using the locale en_US. Then it
+prints it using the DISPLAY category of es_ES, while the FORMAT category
+remains en_US. Finally, it prints the data using both categories set to
+es_ES.
+
+For the exam, you do not need to memorize the various display and
+formatting options for each category. You just need to know that you can
+set parts of the locale independently. You should also know that calling
+Locale.setDefault(Locale.US) after the previous code snippet will
+change both locale categories to en_US.
+
+
