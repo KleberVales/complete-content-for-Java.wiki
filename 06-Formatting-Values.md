@@ -22,6 +22,25 @@
 
 # Formatting Numbers
 
+| Symbol | Meaning | Examples |
+| # | Omit position if no digit exists for it. | $2.2 |
+| 0 | Put 0 in position if no digit exists for it. | $002.20 |
+
+These examples should help illuminate how these symbols work:
+
+```java
+12: double d = 1234.567;
+13: NumberFormat f1 = new
+DecimalFormat("###,###,###.0");
+14: System.out.println(f1.format(d)); // 1,234.6
+15:
+16: NumberFormat f2 = new DecimalFormat("000,000,000.00000");
+17: System.out.println(f2.format(d)); // 000,001,234.56700
+18:
+19: NumberFormat f3 = new DecimalFormat("Your Balance $#,###,###.##");
+20: System.out.println(f3.format(d)); // Your Balance $1,234.57
+```
+
 ### NumberFormat
 ### DecimalFormat
 ### CompactNumberFormat
