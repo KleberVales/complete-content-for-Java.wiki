@@ -21,6 +21,45 @@
 
 ### Picking a Locale
 
+The Locale class is in the java.util package. The first useful Locale
+to find is the user’s current locale. Try running the following code on your
+computer:
+
+```java
+Locale locale = Locale.getDefault();
+System.out.println(locale);
+```
+
+The first
+is to use the built-in constants in the Locale class, available for some
+common locales.
+
+```java
+System.out.println(Locale.GERMAN); // de
+System.out.println(Locale.GERMANY); // de_DE
+```
+
+The second way of selecting a Locale is to use the factory Locale.of()
+methods. You can pass just a language, or both a language and country:
+
+```java
+System.out.println(Locale.of("fr")); // fr
+System.out.println(Locale.of("hi", "IN")); // hi_IN
+```
+
+When we run it, it prints en_US. It might be different for you. This default
+output tells us that our computers are using English and are sitting in the
+United States.
+
+<img width="1003" height="538" alt="Captura de tela 2026-06-21 100557" src="https://github.com/user-attachments/assets/616efcaf-8987-4dd2-9b76-87c705c06077" />
+
+US // Cannot have country without language\
+enUS // Missing underscore\
+US_en // The country and language are reversed\
+EN // Language must be lowercase
+
+The corrected versions are en and en_US.
+
 ### Localizing Numbers
 
 ### Formatting Numbers
