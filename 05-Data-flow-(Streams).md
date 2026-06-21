@@ -137,3 +137,11 @@ public Stream<T> peek(Consumer<? super T> action)
 ### Teeing Collectors
 
 ### Using a Spliterator
+
+---
+
+Practice Set 1: 07, 14, 45, 52, 53, 57
+
+Practice Set 2: 25, 30, 40, 46, 53, 57
+
+
