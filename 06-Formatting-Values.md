@@ -3,6 +3,7 @@
 ### NumberFormat
 ### DecimalFormat
 ### CompactNumberFormat
+### Localizing Numbers
 
 # Calculating with Math APIs
 
@@ -45,6 +46,18 @@ DecimalFormat("###,###,###.0");
 ### NumberFormat
 ### DecimalFormat
 ### CompactNumberFormat
+### Localizing Numbers
+
+Factory methods to get a NumberFormat
+
+| Description | Using default Locale and a specified Locale |
+|---|---|
+| General-purpose formatter | `NumberFormat.getInstance()`<br>`NumberFormat.getInstance(Locale locale)` |
+| Same as getInstance | `NumberFormat.getNumberInstance()`<br>`NumberFormat.getNumberInstance(Locale locale)` |
+| For formatting monetary amounts | `NumberFormat.getCurrencyInstance()`<br>`NumberFormat.getCurrencyInstance(Locale locale)` |
+| For formatting percentages | `NumberFormat.getPercentInstance()`<br>`NumberFormat.getPercentInstance(Locale locale)` |
+| Rounds decimal values before displaying | `NumberFormat.getIntegerInstance()`<br>`NumberFormat.getIntegerInstance(Locale locale)` |
+| Returns compact number formatter | `NumberFormat.getCompactNumberInstance()`<br>`NumberFormat.getCompactNumberInstance(Locale locale, NumberFormat.Style formatStyle)` |
 
 # Calculating with Math APIs
 
