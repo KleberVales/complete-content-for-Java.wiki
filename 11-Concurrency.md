@@ -686,6 +686,148 @@ returned true.
 
 ### Orchestrating Tasks with a CyclicBarrier
 
+We started the thread-safety topic by discussing protecting individual
+variables and then moved on to blocks of code and locks. We complete
+our discussion of thread-safety by showing how to orchestrate complex
+tasks with many steps.
+
+Our zoo workers are back, and this time they are cleaning pens. Imagine a
+lion pen that needs to be emptied, cleaned, and then refilled with the lions.
+To complete the task, we have assigned four zoo workers. Obviously, we
+don’t want to start cleaning the cage while a lion is roaming in it, lest we
+end up losing a zoo worker! Furthermore, we don’t want to let the lions
+back into the pen while it is still being cleaned.
+
+We could have all of the work completed by a single worker, but this
+would be slow and ignore the fact that we have three zoo workers
+standing by to help. A better solution would be to have all four zoo
+employees work concurrently, pausing between the end of one set of tasks
+and the start of the next.
+
+To coordinate these tasks, we can use the CyclicBarrier class:
+
+```java
+import java.util.concurrent.*;
+
+public class LionPenManager {
+
+   private void removeLions() {
+      System.out.println("Removing lions"); 
+   }
+   private void cleanPen() {
+       System.out.println("Cleaning the pen"); 
+   }
+   private void addLions() {
+       System.out.println("Adding lions"); 
+   }
+   public void performTask() {
+       removeLions();
+       cleanPen();
+       addLions();
+    }
+
+    public static void main(String[] args) {
+        try (var service = Executors.newFixedThreadPool(4)) {
+             var manager = new LionPenManager();
+             for (int i = 0; i < 4; i++)
+                  service.submit(() -> manager.performTask());
+          } 
+      } 
+}
+```
+
+The following is sample output based on this implementation:
+
+```text
+Removing lions
+Removing lions
+Cleaning the pen
+Adding lions
+Removing lions
+Cleaning the pen
+Adding lions
+Removing lions
+Cleaning the pen
+Adding lions
+Cleaning the pen
+Adding lions
+```
+
+Although the results are ordered within a single thread, the output is
+entirely random among multiple workers. We see that some lions are still
+being removed while the cage is being cleaned, and other lions are added
+before the cleaning process is finished. Let’s hope none of the zoo
+workers get eaten!
+
+We can improve these results by using the CyclicBarrier class. The
+CyclicBarrier class takes in its constructors a limit value, indicating
+the number of threads to wait for. As each thread finishes, it calls the
+await() method on the cyclic barrier. Once the specified number of
+threads have each called await(), the barrier is released, and all threads
+can continue.
+
+```java
+import java.util.concurrent.*;
+
+public class LionPenManager {
+
+   private void removeLions() {
+      System.out.println("Removing lions"); }
+      private void cleanPen() {
+          System.out.println("Cleaning the pen"); 
+      }
+      private void addLions() {
+          System.out.println("Adding lions"); 
+      }
+      public void performTask(CyclicBarrier c1, CyclicBarrier c2) {
+          try {
+              removeLions();
+              c1.await();
+              cleanPen();
+              c2.await();
+              addLions();
+          } catch (InterruptedException | BrokenBarrierException e) {
+               // Handle checked exceptions here
+          }
+       }
+       public static void main(String[] args) {
+            try (var service = Executors.newFixedThreadPool(4)) {
+                var manager = new LionPenManager();
+                var c1 = new CyclicBarrier(4);
+                var c2 = new CyclicBarrier(4, () -> System.out.println("*** Pen Cleaned!"));
+                for (int i = 0; i < 4; i++)
+                    service.submit(() -> manager.performTask(c1, c2));
+             } 
+        } 
+}
+```
+
+The following is sample output based on this revised implementation of
+our LionPenManager class:
+
+```text
+Removing lions
+Removing lions
+Removing lions
+Removing lions
+Cleaning the pen
+Cleaning the pen
+Cleaning the pen
+Cleaning the pen
+*** Pen Cleaned!
+Adding lions
+Adding lions
+Adding lions
+Adding lions
+```
+
+As you can see, all of the results are now organized. Removing the lions
+happens in one step, as does cleaning the pen and adding the lions back
+in. In this example, we used two different constructors for our
+CyclicBarrier objects, the latter of which executes a Runnable
+instance upon completion.
+
+
 # Concurrent Collections
 
 ### Memory Consistency Errors
