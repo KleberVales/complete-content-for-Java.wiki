@@ -4,71 +4,14 @@
 
 ### String Methods
 
-- Length
-- Single Character
-```java
-public char charAt(int index)
-```
-- Code Points
-```java
-public int codePointAt(int index)
-public int codePointBefore(int index)
-public int codePointCount(int beginIndex, int endIndex)
-```
-- Substring
-```java
-public String substring(int beginIndex)
-public String substring(int beginIndex, int endIndex)
-```
-- Finding an Index
-```java
-public int indexOf(int ch)
-public int indexOf(int ch, int fromIndex)
-public int indexOf(int ch, int fromIndex, int endIndex)
-public int indexOf(String str)
-public int indexOf(String str, int fromIndex)
-public int indexOf(String str, int fromIndex, int
-endIndex)
-```
-- toLowerCase and toUpperCase
-```java
-public String toLowerCase()
-public String toUpperCase()
-```
-- Equality
-```java
-public boolean equals(Object obj)
-public boolean equalsIgnoreCase(String str)
-```
-- Searching for Substrings
-```java
-public boolean startsWith(String prefix)
-public boolean startsWith(String prefix, int fromIndex)
-public boolean endsWith(String suffix)
-public boolean contains(CharSequence charSeq)
-```
-- Replacing Values
-```java
-public String replace(char oldChar, char newChar)
-public String replace(CharSequence target, CharSequence replacement)
-```
-- Removing Whitespace
-```java
-public String strip()
-public String stripLeading()
-public String stripTrailing()
-public String trim()
-```
-- Working with Indentation
-```java
-public String indent(int numberSpaces)
-public String stripIndent()
-```
-- Checking for Empty or Blank Strings
-```java
-public boolean isEmpty()
-public boolean isBlank()
-```
+- append
+- codePointAt
+- insert
+- delete
+- replace
+- reverse
+- equals
+- intern
 
 ### Text block
 
@@ -208,17 +151,70 @@ Fluffy""";
 
 - Length
 - Single Character
+```java
+public char charAt(int index)
+```
 - Code Points
+```java
+public int codePointAt(int index)
+public int codePointBefore(int index)
+public int codePointCount(int beginIndex, int endIndex)
+```
 - Substring
+```java
+public String substring(int beginIndex)
+public String substring(int beginIndex, int endIndex)
+```
 - Finding an Index
-- toLowerCase
-- toUpperCase
+```java
+public int indexOf(int ch)
+public int indexOf(int ch, int fromIndex)
+public int indexOf(int ch, int fromIndex, int endIndex)
+public int indexOf(String str)
+public int indexOf(String str, int fromIndex)
+public int indexOf(String str, int fromIndex, int
+endIndex)
+```
+- toLowerCase and toUpperCase
+```java
+public String toLowerCase()
+public String toUpperCase()
+```
 - Equality
+```java
+public boolean equals(Object obj)
+public boolean equalsIgnoreCase(String str)
+```
 - Searching for Substrings
+```java
+public boolean startsWith(String prefix)
+public boolean startsWith(String prefix, int fromIndex)
+public boolean endsWith(String suffix)
+public boolean contains(CharSequence charSeq)
+```
 - Replacing Values
+```java
+public String replace(char oldChar, char newChar)
+public String replace(CharSequence target, CharSequence replacement)
+```
 - Removing Whitespace
+```java
+public String strip()
+public String stripLeading()
+public String stripTrailing()
+public String trim()
+```
 - Working with Indentation
+```java
+public String indent(int numberSpaces)
+public String stripIndent()
+```
 - Checking for Empty or Blank Strings
+```java
+public boolean isEmpty()
+public boolean isBlank()
+```
+
 
 ### Text block
 
