@@ -1247,9 +1247,24 @@ Here is a rewrite of an example from Chapter 10 to use a parallel stream and par
 
 ```java
 Stream<String> ohMy = Stream.of("lions", "tigers", "bears").parallel();
-ConcurrentMap<Integer, String> map = ohMy.collect(Collectors.toConcurrentMap(String::length, k -> k,(s1, s2) -> s1 + "," + s2));
+ConcurrentMap<Integer, String> map = ohMy.collect(Collectors
+.toConcurrentMap(String::length, k -> k,(s1, s2) -> s1 + "," + s2));
 System.out.println(map); // {5=lions,bears, 6=tigers}
 System.out.println(map.getClass()); //java.util.concurrent.ConcurrentHashMap
+```
+
+We use a ConcurrentMap reference, although the actual class returned is
+likely ConcurrentHashMap. The particular class is not guaranteed; it will
+just be a class that implements the interface ConcurrentMap.
+
+Finally, we can rewrite our groupingBy() example from Chapter 10 to
+use a parallel stream and parallel reduction.
+
+```java
+var ohMy = Stream.of("lions", "tigers","bears").parallel();
+ConcurrentMap<Integer, List<String>> map = ohMy.collect(
+Collectors.groupingByConcurrent(String::length));
+System.out.println(map); // {5=[lions,bears], 6=[tigers]}
 ```
 
 ---
