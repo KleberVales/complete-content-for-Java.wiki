@@ -1118,9 +1118,139 @@ BiFunction<U,? super T,U> accumulator,
 BinaryOperator<U> combiner)
 ```
 
+We can concatenate a list of char values using the reduce() method, as
+shown in the following example:
+
+```java
+System.out.println(List.of('w', 'o', 'l', 'f')
+.parallelStream()
+.reduce("", (s1, c) -> s1 + c, (s2, s3) -> s2 + s3)); // wolf
+```
+
+On parallel streams, the reduce() method works by applying the
+reduction to pairs of elements within the stream to create intermediate
+values and then combining those intermediate values to produce a final
+result. Put another way, in a serial stream, wolf is built one character at a
+time. In a parallel stream, the intermediate values wo and lf are created
+and then combined.
+
+With parallel streams, we now have to be concerned about order. What if
+the elements of a string are combined in the wrong order to produce wlfo
+or flwo? The Stream API prevents this problem while still allowing
+streams to be processed in parallel, as long as you follow one simple rule:
+make sure that the accumulator and combiner produce the same result
+regardless of the order they are called in.
+
+While the requirements for the input arguments to the reduce() method
+hold true for both serial and parallel streams, you may not have noticed
+any problems in serial streams because the result was always ordered.
+With parallel streams, though, order is no longer guaranteed, and any
+argument that violates these rules is much more likely to produce side
+effects or unpredictable results.
+
+Let’s take a look at an example using a problematic accumulator. In
+particular, order matters when subtracting numbers; therefore, the
+following code can output different values depending on whether you use
+a serial or parallel stream. We can omit a combiner parameter in these
+examples, as the accumulator can be used when the intermediate data
+types are the same.
+
+```java
+System.out.println(List.of(1, 2, 3, 4, 5, 6)
+.parallelStream()
+.reduce(0, (a, b) -> (a - b))); // PROBLEMATIC ACCUMULATOR
+```
+
+It may output -21, 3, or some other value.
+You can see other problems if we use an identity parameter that is not
+truly an identity value. For example, what do you expect the following
+code to output?
+
+```java
+System.out.println(List.of("w","o","l","f")
+.parallelStream()
+.reduce("X", String::concat)); // XwXoXlXf
+```
+
+On a serial stream, it prints Xwolf, but on a parallel stream, the result is
+XwXoXlXf. As part of the parallel process, the identity is applied to
+multiple elements in the stream, resulting in very unexpected data.
+
+
+
+
 ### Combining Results with collect()
 
+Like reduce(), the Stream API includes a three-argument version of
+collect() that takes accumulator and combiner operators along with a
+supplier operator instead of an identity.
+
+```java
+<R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> accumulator, BiConsumer<R, R> combiner)
+```
+
+Also, like reduce(), the accumulator and combiner operations must be
+able to process results in any order. In this manner, the three-argument
+version of collect() can be performed as a parallel reduction, as shown
+in the following example:
+
+```java
+Stream<String> stream = Stream.of("w", "o", "l", "f").parallel();
+SortedSet<String> set = stream.collect(ConcurrentSkipListSet::new, Set::add, Set::addAll);
+System.out.println(set); // [f, l, o, w]
+```
+
+Recall that elements in a ConcurrentSkipListSet are sorted according
+to their natural ordering. You should use a concurrent collection to
+combine the results, ensuring that the results of concurrent threads do not
+cause a ConcurrentModificationException.
+
+Performing parallel reductions with a collector requires additional
+considerations. For example, if the collection into which you are inserting
+is an ordered data set, such as a List, the elements in the resulting
+collection must be in the same order, regardless of whether you use a
+serial or parallel stream. This may reduce performance, though, as some
+operations cannot be completed in parallel.
+
 ### Performing a Parallel Reduction on a Collector
+
+While we covered the Collector interface in Chapter 10, we didn’t go
+into detail about its properties. Every Collector instance defines a
+characteristics() method that returns a set of
+Collector.Characteristics attributes. When using a Collector to
+perform a parallel reduction, a number of properties must hold true.
+Otherwise, the collect() operation will execute in a single-threaded
+fashion.
+
+- **Requirements for Parallel Reduction with collect()**
+
+   - The stream is parallel.
+   - The parameter of the collect() operation has the Characteristics.CONCURRENT characteristic.
+   - Either the stream is unordered or the collector has the characteristic Characteristics.UNORDERED.
+
+For example, while Collectors.toSet() does have the UNORDERED
+characteristic, it does not have the CONCURRENT characteristic. Therefore,
+the following is not a parallel reduction even with a parallel stream:
+
+```java
+parallelStream.collect(Collectors.toSet()); // Not a parallel reduction
+```
+
+The Collectors class includes two sets of static methods for
+retrieving collectors, toConcurrentMap() and
+groupingByConcurrent(), both of which are UNORDERED and
+CONCURRENT. These methods produce Collector instances capable of
+performing parallel reductions efficiently. Like their nonconcurrent
+counterparts, there are overloaded versions that take additional arguments.
+
+Here is a rewrite of an example from Chapter 10 to use a parallel stream and parallel reduction:
+
+```java
+Stream<String> ohMy = Stream.of("lions", "tigers", "bears").parallel();
+ConcurrentMap<Integer, String> map = ohMy.collect(Collectors.toConcurrentMap(String::length, k -> k,(s1, s2) -> s1 + "," + s2));
+System.out.println(map); // {5=lions,bears, 6=tigers}
+System.out.println(map.getClass()); //java.util.concurrent.ConcurrentHashMap
+```
 
 ---
 
