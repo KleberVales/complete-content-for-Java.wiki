@@ -339,9 +339,99 @@ concurrently. If the pool runs out of available threads, the task will be queued
 
 ### Race Conditions
 
+A race condition is an undesirable result that occurs when two tasks that should be completed sequentially are completed at the same time. We encountered examples of race conditions earlier in the chapter when we introduced synchronization.
+
 # Thread-Safe Code
 
+In this part of the chapter, we show how to use a variety of techniques to protect data, including atomic classes, synchronized blocks, the Lock
+framework, and cyclic barriers.
+
+### Understanding Thread-Safety
+
+Imagine that our zoo has a program to count sheep, preferably one that won’t put the zoo workers to sleep! Each zoo worker runs out to a field,
+adds a new sheep to the flock, counts the total number of sheep, and runs back to us to report the results. The following shows this conceptually,
+choosing a thread pool size so that all tasks can be run concurrently:
+
+```java
+1: import java.util.concurrent.*;
+2: public class SheepManager {
+3:    private int sheepCount = 0;
+4:    private void incrementAndReport() {
+5:         System.out.print((++sheepCount) + " ");
+6:    }
+7:    public static void main(String[] args) {
+8:        try (var service = Executors.newFixedThreadPool(20)) {
+9:        SheepManager manager = new SheepManager();
+10:             for (int i = 0; i < 10; i++)
+11:                  service.submit(() -> manager.incrementAndReport());
+12:        } 
+13:    } 
+14:}
+```
+
+What does this program output? You might think it will output numbers from 1 to 10, in order, but that is far from guaranteed. It may output in a
+different order. Worse yet, it may print some numbers twice and not print some numbers at all! The following are possible outputs of this program:
+
+```text
+1 2 3 4 5 6 7 8 9 10
+1 9 8 7 3 6 6 2 4 5
+1 8 7 3 2 6 5 4 2 9
+```
+
 ### Atomic Classes
+
+In our previous SheepManager application, the same values were sometimes printed twice, with the highest counter being 9 instead of 10.
+As we saw, the increment operator ++ is not thread-safe because the operation is not atomic, carrying out two tasks, read and write, that can be
+interrupted by other threads.
+
+Atomic is the property of an operation to be carried out as a single unit of execution without any interference from another thread. A thread-safe
+atomic version of the increment operator would perform the read and write of the variable as a single operation, not allowing any other threads
+to access the variable during the operation. Figure shows the result of making the sheepCount variable atomic.
+
+In this case, any thread trying to access the sheepCount variable while an atomic operation is in process will have to wait until the atomic operation
+on the variable is complete. Conceptually, this is like setting a rule for our zoo workers that there can be only one employee in the field at a time,
+although they may not each report their results in order.
+
+Since accessing primitives and references is common in Java, the Concurrency API includes numerous useful classes in the java.util.concurrent.atomic package. 
+
+**Atomic classes**
+| Class name | Description |
+|---|---|
+| `AtomicBoolean` | A boolean value that may be updated atomically |
+| `AtomicInteger` | An int value that may be updated atomically |
+| `AtomicLong` | A long value that may be updated atomically |
+
+**Common atomic methods**
+| Method name | Description |
+|---|---|
+| `get()` | Retrieves current value |
+| `set(type newValue)` | Sets given value, equivalent to assignment = operator |
+| `getAndSet(type newValue)` | Atomically sets new value and returns old value |
+| `incrementAndGet()` | For numeric classes, atomic pre-increment operation equivalent to ++value |
+| `getAndIncrement()` | For numeric classes, atomic post-increment operation equivalent to value++ |
+| `decrementAndGet()` | For numeric classes, atomic pre-decrement operation equivalent to --value |
+| `getAndDecrement()` | For numeric classes, atomic post-decrement operation equivalent to value-- |
+
+In the following example, assume we import the atomic package and then update our SheepManager class with an AtomicInteger:
+
+```java
+3: private AtomicInteger sheepCount = new AtomicInteger(0);
+4: private void incrementAndReport() {
+5:        System.out.print(sheepCount.incrementAndGet() + " ");
+6: }
+```
+
+How does this implementation differ from our previous examples? When we run this modification, we get varying output, such as the following:
+
+```text
+2 3 1 4 5 6 7 8 9 10
+1 4 3 2 5 6 7 8 9 10
+1 4 3 5 6 2 7 8 10 9
+```
+
+
+
+
 
 ### Access with synchronized Blocks
 
