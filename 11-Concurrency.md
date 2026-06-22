@@ -361,7 +361,7 @@ choosing a thread pool size so that all tasks can be run concurrently:
 6:    }
 7:    public static void main(String[] args) {
 8:        try (var service = Executors.newFixedThreadPool(20)) {
-9:        SheepManager manager = new SheepManager();
+9:              SheepManager manager = new SheepManager();
 10:             for (int i = 0; i < 10; i++)
 11:                  service.submit(() -> manager.incrementAndReport());
 12:        } 
