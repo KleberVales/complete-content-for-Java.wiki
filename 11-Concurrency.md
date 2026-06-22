@@ -257,11 +257,73 @@ This code runs but never terminates, because the ExecutorService is never shut d
 | shutdownNow() | Stops executing tasks and cancels waiting tasks | No | true | false while tasks running<br>true when tasks complete |
 
 
-
-
 ### Scheduling Tasks
 
+Often in Java, we need to schedule a task to happen at some future time. We might even need to schedule the task to happen repeatedly, at some
+set interval. For example, imagine that we want to check the supply of food for zoo animals once an hour and fill it as needed.
+
+<img width="882" height="350" alt="Captura de tela 2026-06-22 083355" src="https://github.com/user-attachments/assets/c015bfeb-88fa-4d85-b6d0-f69b0dc6b69a" />
+
+ScheduledExecutorService, which is a subinterface of ExecutorService, can be used for just such a task.
+
+Like ExecutorService, we obtain an instance of ScheduledExecutorService using a factory method in the Executors class, as shown in the following snippet:
+
+```java
+ScheduledExecutorService service = Executors.newSingleThreadScheduledExecutor();
+```
+
+Refer to Table for our summary of ScheduledExecutorService methods. Each of these methods returns a ScheduledFuture object.
+
+**ScheduledExecutorService methods**
+| Method name | Description |
+|---|---|
+| `schedule(Callable<V> callable, long delay, TimeUnit unit)` | Creates and executes Callable task after given delay |
+| `schedule(Runnable command, long delay, TimeUnit unit)` | Creates and executes Runnable task after given delay |
+| `scheduleAtFixedRate(Runnable command, long initialDelay, long period, TimeUnit unit)` | Creates and executes Runnable task after given initial delay, creating new task every period value that passes |
+| `scheduleWithFixedDelay(Runnable command, long initialDelay, long delay, TimeUnit unit)` | Creates and executes Runnable task after given initial delay and subsequently with given delay between termination of one execution and commencement of next |
+
+In practice, these methods are among the most convenient in the Concurrency API, as they perform relatively complex tasks with a single line of code. The delay and period parameters rely on the TimeUnit argument to determine the format of the value, such as seconds or milliseconds.
+
+The first two schedule() methods in Table take a Callable or Runnable, respectively; perform the task after some delay; and return a ScheduledFuture instance. The ScheduledFuture interface is identical to the Future interface, except that it includes a getDelay() method that returns the remaining delay. The following uses the schedule() method with Callable and Runnable tasks:
+
+```java
+
+try (var service = Executors.newSingleThreadScheduledExecutor()) {
+
+     Runnable task1 = () -> System.out.println("Hello Zoo");
+     Callable<String> task2 = () -> "Monkey";
+     ScheduledFuture<?> r1 = service.schedule(task1, 10, TimeUnit.SECONDS);
+     ScheduledFuture<?> r2 = service.schedule(task2, 8, TimeUnit.MINUTES);
+}
+
+```
+
+The first task is scheduled 10 seconds in the future, whereas the second task is scheduled 8 minutes in the future.
+
 ### Increasing Concurrency with Pools
+
+All of our examples up until now have been with a single-thread executor, which, while interesting, weren’t particularly useful. After all, the name
+of this chapter is “Concurrency,” and you can’t do a lot of that with a single-thread executor!
+
+Luckily, the Executors class includes a variety of methods that act on a pool of threads. A thread pool is a group of pre-instantiated reusable
+threads that are available to perform a set of arbitrary tasks. Table includes our two previous single-thread executor methods, along with the
+new ones that you should know for the exam.
+
+**Executors factory methods**
+| Method name | Description |
+|---|---|
+| `ExecutorService newSingleThreadExecutor()` | Creates single-threaded executor that uses single worker platform thread operating off unbounded queue. Results are processed sequentially in the order in which they are submitted. |
+| `ScheduledExecutorService newSingleThreadScheduledExecutor()` | Creates single-threaded executor for platform threads that can schedule commands to run after given delay or to execute periodically. |
+| `ExecutorService newCachedThreadPool()` | Creates platform thread pool that creates new threads as needed but reuses previously constructed threads when they are available. |
+| `ExecutorService newFixedThreadPool(int)` | Creates platform thread pool that reuses fixed number of threads operating off shared unbounded queue. |
+| `ScheduledExecutorService newScheduledThreadPool(int)` | Creates platform thread pool that can schedule commands to run after given delay or execute periodically. |
+| `ExecutorService newVirtualThreadPerTaskExecutor()` | Creates thread pool that creates a new virtual thread for each task. |
+
+As shown in Table, these methods return the same instance types, ExecutorService and ScheduledExecutorService, that we used earlier in this chapter. In other words, all of our previous examples are compatible with these new pooled-thread executors!
+
+The difference between a single-thread and a pooled-thread executor is what happens when a task is already running. While a single-thread
+executor will wait for the thread to become available before running the next task, a pooled-thread executor can execute the next task
+concurrently. If the pool runs out of available threads, the task will be queued by the thread executor and wait to be completed.
 
 # Identifying Threading Problems
 
