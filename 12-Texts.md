@@ -103,9 +103,10 @@
 
 # String
 
-### Concatenating
 
-- **Create a String**
+### Create a String
+
+- Traditional form
 
 String literal and new String()
 ```java
@@ -134,6 +135,22 @@ StringBuilder sb = new StringBuilder("Java");
 
 String s = sb.toString();
 ```
+
+- Text block
+
+```java
+
+String name = """
+Fluffy""";
+
+```
+
+### Concatenating
+
+1. If both operands are numeric, + means numeric addition.
+2. If either operand is a String, + means concatenation.
+3. The expression is evaluated left to right.
+
 
 ### String Methods
 
