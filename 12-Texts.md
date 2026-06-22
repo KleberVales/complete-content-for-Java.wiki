@@ -254,6 +254,23 @@ System.out.println(block.indent(2));
 
    - Useful for "cleaning up" indentation that came from the code.
 
+```java
+String block = """
+        ola
+        oi
+        """;
+
+System.out.println(block.stripIndent());
+
+```
+
+```bash
+
+ola
+oi
+
+```
+
 
 ### Understanding Equality
 
