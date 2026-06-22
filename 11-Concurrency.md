@@ -113,6 +113,14 @@ enough thread resources available for all processes, then all threads will run a
 
 ### Creating a Thread
 
+Creating and starting a Thread
+
+| Code | Type | Description |
+|---|---|---|
+| `var builder = Thread.ofPlatform();`<br>`Thread thread =`<br>`builder.start(runnable);` | Platform | Factory |
+| `var builder = Thread.ofVirtual();`<br>`Thread thread =`<br>`builder.start(runnable);` | Virtual | Factory |
+| `Thread thread = new Thread(runnable);`<br>`thread.start();` | Platform | Constructor |
+
 ### Daemon Threads
 
 # Concurrency API
