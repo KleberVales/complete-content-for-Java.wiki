@@ -215,8 +215,17 @@ public boolean isEmpty()
 public boolean isBlank()
 ```
 
-
 ### Text block
+
+```java
+String test = """
+    text
+    text\
+    text\s
+    text\t
+""";
+```
+
 
 ### Understanding Equality
 
