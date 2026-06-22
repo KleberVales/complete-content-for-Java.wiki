@@ -830,9 +830,117 @@ instance upon completion.
 
 # Concurrent Collections
 
+Besides managing threads, the Concurrency API includes interfaces and
+classes that help you coordinate access to collections shared by multiple
+tasks. 
+
 ### Memory Consistency Errors
 
+The purpose of the concurrent collection classes is to solve common
+memory consistency errors. A memory consistency error occurs when two
+threads have inconsistent views of what should be the same data.
+Conceptually, we want writes on one thread to be available to another
+thread if it accesses the concurrent collection after the write has occurred.
+
+When two threads try to modify the same nonconcurrent collection, the
+JVM may throw a ConcurrentModificationException at runtime. In
+fact, it can happen with a single thread. Take a look at the following code
+snippet:
+
+```java
+11: var foodData = new HashMap<String, Integer>();
+12: foodData.put("penguin", 1);
+13: foodData.put("flamingo", 2);
+14: for (String key : foodData.keySet())
+15:     foodData.remove(key);
+```
+
+This snippet will throw a ConcurrentModificationException during
+the second iteration of the loop, since the iterator on keySet() is not
+properly updated after the first element is removed. Changing the first line
+to use a ConcurrentHashMap will prevent the code from throwing an
+exception at runtime.
+
+```java
+11: var foodData = new ConcurrentHashMap<String, Integer>();
+```
+
+Although we don’t usually modify a loop variable, this example
+highlights the fact that the ConcurrentHashMap is ordering read/write
+access such that all access to the class is consistent. In this code snippet,
+the iterator created by keySet() is updated as soon as an object is
+removed from the Map.
+
+The concurrent classes were created to help avoid common issues in
+which multiple threads are adding and removing objects from the same
+collections. At any given instance, all threads should have the same
+consistent view of the structure of the collection.
+
 ### Concurrent Classes
+
+You should use a concurrent collection class any time you have multiple
+threads modify a collection outside a synchronized block or method,
+even if you don’t expect a concurrency problem. Without the concurrent
+collections, multiple threads accessing a collection could result in an
+exception being thrown or, worse, corrupt data!
+
+**Concurrent collection classes**
+| Class name | Java Collections interfaces | Sorted? | Blocking? |
+|---|---|---|---|
+| `ConcurrentHashMap` | Map<br>ConcurrentMap | No | No |
+| `ConcurrentLinkedQueue` | Queue | No | No |
+| `ConcurrentSkipListMap` | Map<br>SequencedMap<br>SortedMap<br>NavigableMap<br>ConcurrentMap<br>ConcurrentNavigableMap | Yes | No |
+| `ConcurrentSkipListSet` | Set<br>SequencedSet<br>SortedSet<br>NavigableSet | Yes | No |
+| `CopyOnWriteArrayList` | List<br>SequencedCollection | No | No |
+| `CopyOnWriteArraySet` | Set | No | No |
+| `LinkedBlockingQueue` | Queue<br>BlockingQueue | No | Yes |
+
+Most of the classes in Table are just concurrent versions of their
+nonconcurrent counterpart classes, such as ConcurrentHashMap vs.
+HashMap, or ConcurrentLinkedQueue vs. LinkedList. For the exam,
+you don’t need to know any class-specific concurrent methods. You just
+need to know the inherited methods, such as get() and set() for List
+instances.
+
+The Skip classes might sound strange, but they are just “sorted” versions
+of the associated concurrent collections. When you see a class with Skip
+in the name, just think “sorted concurrent” collections, and the rest should
+follow naturally.
+
+The CopyOnWrite classes behave a little differently than the other
+concurrent data structures you have seen. These classes create a copy of
+the collection any time a reference is added, removed, or changed in the
+collection and then update the original collection reference to point to the
+copy. These classes are commonly used to ensure an iterator doesn’t see
+modifications to the collection.
+
+Let’s take a look at how this works with an example:
+
+```java
+List<Integer> favNumbers = new CopyOnWriteArrayList<>(List.of(4, 3, 42));
+
+for (var n : favNumbers) {
+    System.out.print(n + " "); // 4 3 42
+    favNumbers.add(n + 1);
+} 
+System.out.println();
+System.out.println("Size: " + favNumbers.size()); // Size: 6
+```
+
+Despite adding elements, the iterator is not modified, and the loop
+executes exactly three times. Alternatively, if we had used a regular
+ArrayList object, a ConcurrentModificationException would have
+been thrown at runtime. The CopyOnWrite classes can use a lot of
+memory, since a new collection structure is created any time the
+collection is modified. Therefore, they are commonly used in
+multithreaded environment situations where reads are far more common
+than writes.
+
+Finally, Table includes LinkedBlockingQueue, which implements
+the concurrent BlockingQueue interface. This class is just like a regular
+Queue, except that it includes overloaded versions of offer() and
+poll() that take a timeout. These methods wait (or block) up to a specific
+amount of time to complete an operation.
 
 ### Obtaining Synchronized Collections
 
