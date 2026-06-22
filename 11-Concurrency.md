@@ -329,11 +329,11 @@ concurrently. If the pool runs out of available threads, the task will be queued
 
 ### Liveness
 
-- Deadlock
+- Deadlock\
    Deadlock occurs when two or more threads are blocked forever, each waiting on the other.
-- Starvation
+- Starvation\
    Starvation occurs when a single thread is perpetually denied access to a shared resource or lock. The thread is still active, but it is unable to complete its work as a result of other threads constantly taking the resource that it is trying to access.
-- Livelock
+- Livelock\
    Livelock occurs when two or more threads are conceptually blocked forever, although they are each still active and trying to complete their task. Livelock is a special case of resource starvation in which two or more threads actively try to acquire a set of locks, are unable to do so, and restart part of the process.
    Livelock is often a result of two threads trying to resolve a deadlock.
 
