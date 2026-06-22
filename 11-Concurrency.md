@@ -143,7 +143,7 @@ try (ExecutorService service = Executors.newSingleThreadExecutor()) {
 
 ### Submitting Tasks
 
-ExecutorService methods
+**ExecutorService methods**
 | Method name | Description |
 |---|---|
 | `void execute(Runnable command)` | Executes Runnable task at some point in future. |
@@ -154,9 +154,110 @@ ExecutorService methods
 
 ### Waiting for Results
 
+The Future type is actually an interface.
+
+```java
+Future<?> future = service.submit(() -> System.out.println("Hello"));
+```
+
+**Future methods**
+| Method name | Description |
+|---|---|
+| `boolean isDone()` | Returns true if task was completed, threw exception, or was cancelled. |
+| `boolean isCancelled()` | Returns true if task was cancelled before it completed normally. |
+| `boolean cancel(boolean mayInterruptIfRunning)` | Attempts to cancel execution of task and returns true if it was successfully cancelled or false if it could not be cancelled or is complete. |
+| `V get()` | Retrieves result of task, waiting endlessly if it is not yet available. |
+| `V get(long timeout, TimeUnit unit)` | Retrieves result of task, waiting specified amount of time. If result is not ready by time timeout is reached, checked TimeoutException will be thrown. |
+
+The following uses a Future instance to wait for the results:
+```java
+import java.util.concurrent.*;
+
+public class CheckResults {
+
+   private static int counter = 0;
+
+   public static void main(String[] unused) throws Exception {
+
+      try (var service = Executors.newSingleThreadExecutor()) {
+          Future<?> result = service.submit(() -> { for (int i = 0; i < 1_000_000; i++) counter++;});
+
+          result.get(10, TimeUnit.SECONDS); // Returns null for Runnable
+
+          System.out.println("Reached!");
+
+       } catch (TimeoutException e) {
+          System.out.println("Not reached in time");
+       } 
+     } 
+}
+```
+
+The Future.get() method can take an optional value and enum type java.util.concurrent.TimeUnit. Table lists the full list of TimeUnit values since numerous methods in the Concurrency API use this enum.
+
+**TimeUnit values**
+| Enum name | Description |
+|---|---|
+| `TimeUnit.NANOSECONDS` | Time in one-billionths of a second (1/1,000,000,000) |
+| `TimeUnit.MICROSECONDS` | Time in one-millionths of a second (1/1,000,000) |
+| `TimeUnit.MILLISECONDS` | Time in one-thousandths of a second (1/1,000) |
+| `TimeUnit.SECONDS` | Time in seconds |
+| `TimeUnit.MINUTES` | Time in minutes |
+| `TimeUnit.HOURS` | Time in hours |
+| `TimeUnit.DAYS` | Time in days |
+
+
+
+
 ### Investigating Callable
 
+The java.util.concurrent.Callable functional interface is similar to Runnable except that its call() method returns a value and can throw
+a checked exception. 
+
+```java
+@FunctionalInterface 
+public interface Callable<V> {
+    V call() throws Exception;
+}
+```
+
+When Callable<V> is passed to an ExecutorService via submit(), a Future<V> object is returned. 
+
+```java
+try (var service = Executors.newSingleThreadExecutor())
+   Future<Integer> result = service.submit(() -> 30 + 11);
+   System.out.println(result.get()); // 41
+}
+```
+
 ### Shutting Down
+
+You might have noticed the ExecutorService has been declared in a try-with-resources block.
+
+A thread executor creates a non-daemon thread on the first task that is executed, so forgetting to do this will result in your application never terminating.
+
+```java
+public class MissingClose {
+
+   public static void main(String[] args) {
+       var service = Executors.newSingleThreadExecutor();
+       service.submit(() -> System.out.println("Never stops"));
+   } 
+}
+```
+
+This code runs but never terminates, because the ExecutorService is never shut down or closed.
+
+**ExecutorService states**
+| Scenario | Description | More tasks allowed | isShutdown() | isTerminated() |
+|---|---|---|---|---|
+| Active | Accepts tasks | Yes | false | false |
+| shutdown() | Runs waiting tasks to completion, but doesn’t accept more | No | true | false while tasks running<br>true when tasks complete |
+| close() | Calls shutdown() and then awaits termination of executing tasks | No | true | true |
+| shutdownNow() | Stops executing tasks and cancels waiting tasks | No | true | false while tasks running<br>true when tasks complete |
+
+
+
 
 ### Scheduling Tasks
 
