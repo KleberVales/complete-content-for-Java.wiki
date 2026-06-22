@@ -530,7 +530,7 @@ example, what if we want to check whether a lock is available and, if it is
 not, perform some other task? Furthermore, if the lock is never available
 and we synchronize on it, we might wait forever.
 
-- ** Applying a ReentrantLock**
+- **Applying a ReentrantLock**
 
 ### Orchestrating Tasks with a CyclicBarrier
 
