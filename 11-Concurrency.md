@@ -456,9 +456,79 @@ lock), the single thread will enter the block, preventing all other threads
 from entering. Once the thread finishes executing the block, it will release
 the lock, allowing one of the waiting threads to proceed.
 
+Let’s revisit our SheepManager example that used ++sheepCount and
+see whether we can improve the results so that each worker increments
+and outputs the counter in order. 
+
+```java
+1: import java.util.concurrent.*;
+2: public class SheepManager {
+3:    private int sheepCount = 0;
+4:    private void incrementAndReport() {
+5:       synchronized(this) {
+6:           System.out.print((++sheepCount) + " ");
+7:       }
+8:    }
+9:    public static void main(String[] args) {
+10:       try (var service = Executors.newFixedThreadPool(20)) {
+11:             var manager = new SheepManager();
+12:             for (int i = 0; i < 10; i++)
+13:                   service.submit(() -> manager.incrementAndReport());
+14:        } 
+15:     } 
+16: }
+```
+
+When this code executes, it will consistently output the following:
+
+```text
+1 2 3 4 5 6 7 8 9 10
+```
+
 ### Synchronizing Methods
 
+In the previous example, we established our monitor using synchronized(this) around the body of the method. Java provides a more convenient syntax for doing so. We can add the synchronized modifier to any instance method to synchronize automatically on the object itself. For example, the following two method definitions are equivalent:
+
+```java
+void sing() {
+    synchronized(this) {
+         System.out.print("La la la!");
+    } 
+}
+synchronized void sing() {
+     System.out.print("La la la!");
+}
+```
+
+The first uses a synchronized block, whereas the second uses the synchronized method modifier. Which you use is completely up to you.
+
+We can also apply the synchronized modifier to static methods. What
+object is used as the monitor when we synchronize on a static method?
+The class object, of course! For example, the following two methods are
+equivalent for static synchronization inside our SheepManager class:
+
+```java
+static void dance() {
+    synchronized(SheepManager.class) {
+         System.out.print("Time to dance!");
+     } 
+}
+static synchronized void dance() {
+     System.out.print("Time to dance!");
+}
+```
+
+As before, the first uses a synchronized block, with the second example
+using the synchronized modifier. You can use static synchronization
+if you need to order thread access across all instances rather than a single
+instance.
+
 ### Lock Framework
+
+A synchronized block supports only a limited set of functionality. For
+example, what if we want to check whether a lock is available and, if it is
+not, perform some other task? Furthermore, if the lock is never available
+and we synchronize on it, we might wait forever.
 
 ### Orchestrating Tasks with a CyclicBarrier
 
