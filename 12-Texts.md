@@ -226,6 +226,34 @@ String test = """
 """;
 ```
 
+- The indent(int numberSpaces) method
+
+   - Adds or removes spaces at the beginning of each line of the string.
+
+   - If `numberSpaces` is positive → adds spaces.
+
+   - If it is negative → removes spaces (up to the limit).
+
+```java
+String block = """
+    ola
+    oi
+    """;
+
+System.out.println(block.indent(2));
+
+```
+```bash
+  ola
+  oi
+```
+
+- The stripIndent() method
+
+   - Removes the minimum common margin of spaces on all lines.
+
+   - Useful for "cleaning up" indentation that came from the code.
+
 
 ### Understanding Equality
 
