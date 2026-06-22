@@ -207,8 +207,6 @@ The Future.get() method can take an optional value and enum type java.util.concu
 | `TimeUnit.DAYS` | Time in days |
 
 
-
-
 ### Investigating Callable
 
 The java.util.concurrent.Callable functional interface is similar to Runnable except that its call() method returns a value and can throw
@@ -429,11 +427,34 @@ How does this implementation differ from our previous examples? When we run this
 1 4 3 5 6 2 7 8 10 9
 ```
 
-
-
-
-
 ### Access with synchronized Blocks
+
+While atomic classes are great at protecting a single variable, they aren’t particularly useful if you need to execute a series of commands or call a
+method. For example, we can’t use them to update two atomic variables at the same time. How do we improve the results so that each worker is able
+to increment and report the results in order?
+
+The most common technique is to use a monitor to synchronize access. A
+monitor, also called a lock, is a structure that supports mutual exclusion,
+which is the property that at most one thread is executing a particular
+segment of code at a given time.
+
+In Java, any Object can be used as a monitor, along with the
+synchronized keyword, as shown in the following example:
+
+```java
+var manager = new SheepManager();
+synchronized(manager) {
+    // Work to be completed by one thread at a time
+}
+```
+
+This example is referred to as a synchronized block. Each thread that arrives
+will first check if any threads are already running the block. If the lock is
+not available, the thread will transition to a BLOCKED state until it can
+“acquire the lock.” If the lock is available (or the thread already holds the
+lock), the single thread will enter the block, preventing all other threads
+from entering. Once the thread finishes executing the block, it will release
+the lock, allowing one of the waiting threads to proceed.
 
 ### Synchronizing Methods
 
