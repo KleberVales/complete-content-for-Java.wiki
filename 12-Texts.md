@@ -219,10 +219,10 @@ public boolean isBlank()
 
 ```java
 String test = """
-    text
-    text\
-    text\s
-    text\t
+    text   \\ implicit line break (\n)
+    text\  \\ eliminates line breaks
+    text\s \\ implicit line break(\n) plus space(\s)
+    text\t \\ implicit line break(\n) plus space(\t)
 """;
 ```
 
