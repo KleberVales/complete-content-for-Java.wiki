@@ -944,17 +944,179 @@ amount of time to complete an operation.
 
 ### Obtaining Synchronized Collections
 
+Besides the concurrent collection classes that we have covered, the
+Concurrency API also includes methods for obtaining synchronized
+versions of existing nonconcurrent collection objects. These synchronized
+methods are defined in the Collections class. They operate on the
+inputted collection and return a reference that is the same type as the
+underlying collection. We list these static methods in Table.
+
+**Synchronized Collections methods**
+| Method name |
+|---|
+| `synchronizedCollection(Collection<T> c)` |
+| `synchronizedList(List<T> list)` |
+| `synchronizedMap(Map<K,V> m)` |
+| `synchronizedNavigableMap(NavigableMap<K,V> m)` |
+| `synchronizedNavigableSet(NavigableSet<T> s)` |
+| `synchronizedSet(Set<T> s)` |
+| `synchronizedSortedMap(SortedMap<K,V> m)` |
+| `synchronizedSortedSet(SortedSet<T> s)` |
+
 # Parallel Streams
+
+We conclude this chapter by combining what you learned in Chapter,
+“Streams,” with the concepts you learned about in this chapter. One of the
+most powerful features of the Stream API is built-in concurrency support.
+
+Up until now, all of the streams you have worked with have been serial
+streams. A serial stream is a stream in which the results are ordered, with
+only one entry being processed at a time.
+
+A parallel stream is capable of processing results concurrently, using
+multiple threads. For example, you can use a parallel stream and the
+map() operation to operate concurrently on the elements in the stream,
+vastly improving performance over processing a single element at a time.
+
+Using a parallel stream can change not only the performance of your
+application but also the expected results. As you shall see, some
+operations also require special handling to be able to be processed in a
+parallel manner.
 
 ### Creating Parallel Streams
 
+The Stream API was designed to make creating parallel streams quite
+easy. For the exam, you should be familiar with two ways of creating a
+parallel stream.
+
+```java
+Collection<Integer> collection = List.of(1, 2);
+Stream<Integer> p1 = collection.stream().parallel();
+Stream<Integer> p2 = collection.parallelStream();
+```
+
+The first way to create a parallel stream is from an existing stream. Isn’t
+this cool? Any stream can be made parallel! The second way to create a
+parallel stream is from a Java Collection class. We use both of these
+methods throughout this section.
+
 ### Performing a Parallel Decomposition
+
+A parallel decomposition is the process of taking a task, breaking it into
+smaller pieces that can be performed concurrently, and then reassembling
+the results. The more concurrent a decomposition, the greater the
+performance improvement of using parallel streams.
+
+Let’s try it out. First, let’s define a reusable function that “does work” just
+by waiting for five seconds.
+
+```java
+private static int doWork(int input) {
+
+    try {
+        Thread.sleep(5000);
+     } catch (InterruptedException e) {}
+
+      return input;
+}
+```
+
+We can pretend that in a real application, this work might involve calling
+a database or reading a file. Now let’s use this method with a serial
+stream.
+
+```java
+10: long start = System.currentTimeMillis();
+11: List.of(1, 2, 3, 4, 5)
+12: .stream()
+13: .map(w -> doWork(w))
+14: .forEach(s -> System.out.print(s + " "));
+15:
+16: System.out.println();
+17: var timeTaken = (System.currentTimeMillis() - start)/1000;
+18: System.out.println("Time: " + timeTaken + "
+seconds");
+```
+
+What do you think this code will output when executed as part of a
+main() method? Let’s take a look:
+
+```text
+1 2 3 4 5
+Time: 25 seconds
+```
+
+As you might expect, the results are ordered and predictable because we
+are using a serial stream. It also took around 25 seconds to process all five
+results, one at a time. What happens if we replace line 12 with one that
+uses a parallelStream()? The following is some sample output:
+
+```text
+3 2 1 5 4
+Time: 5 seconds
+```
+
+As you can see, the results are no longer ordered or predictable. The
+map() and forEach() operations on a parallel stream are equivalent to
+submitting multiple Runnable lambda expressions to a pooled thread
+executor and then waiting for the results.
+
+What about the time required? In this case, our system had enough CPUs
+for all of the tasks to be run concurrently. If you ran this same code on a
+computer with fewer processors, it might output 10 seconds, 15 seconds,
+or some other value. The key is that we’ve written our code to take
+advantage of parallel processing when available, so our job is done.
 
 ### Processing Parallel Reductions
 
+Besides potentially improving performance and modifying the order of
+operations, using parallel streams can impact how you write your
+application. A parallel reduction is a reduction operation applied to a
+parallel stream. The results for parallel reductions can differ from what
+you expect when working with serial streams.
+
 ### Performing Order-Based Tasks
 
+Since order is not guaranteed with parallel streams, methods such as
+findAny() on parallel streams may result in unexpected behavior.
+Consider the following example:
+
+```java
+System.out.print(List.of(1, 2, 3, 4, 5, 6)
+.parallelStream()
+.findAny()
+.get());
+```
+
+The JVM allocates a number of threads and returns the value of the first
+one to return a result, which could be 4, 2, and so on. While neither the
+serial nor the parallel stream is guaranteed to return the first value, the
+serial stream often does. With a parallel stream, the results are likely to be
+more random.
+
+What about operations that consider order, such as findFirst(),
+limit(), and skip()? Order is still preserved, but performance may
+suffer on a parallel stream as a result of a parallel processing task being
+forced to coordinate all of its threads in a synchronized-like fashion.
+
+On the plus side, the results of ordered operations on a parallel stream will
+be consistent with a serial stream. For example, calling
+skip(5).limit(2).findFirst() will return the same result on
+ordered serial and parallel streams.
+
 ### Combining Results with reduce()
+
+As you learned in Chapter 10, the stream operation reduce() combines a
+stream into a single object. Recall that the first parameter to the reduce()
+method is called the identity, the second parameter is called the
+accumulator, and the third parameter is called the combiner. The following
+is the signature for the method:
+
+```java
+<U> U reduce(U identity,
+BiFunction<U,? super T,U> accumulator,
+BinaryOperator<U> combiner)
+```
 
 ### Combining Results with collect()
 
