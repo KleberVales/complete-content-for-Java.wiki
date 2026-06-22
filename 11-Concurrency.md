@@ -595,6 +595,95 @@ The Lock interface includes four methods you should know for the exam, as listed
 
 - **Attempting to Acquire a Lock**
 
+While the ReentrantLock class allows you to wait for a lock, it so far
+suffers from the same problem as a synchronized block. A thread could
+end up waiting forever to obtain a lock. Luckily, Table 13.11 includes two
+additional methods that make the Lock interface a lot safer to use than a
+synchronized block.
+
+For convenience, we use the following printHello() method for the
+code in this section:
+
+```java
+static void printHello(Lock myLock) {
+   try {
+      myLock.lock();
+      System.out.println("Hello");
+   } finally {
+       myLock.unlock();
+   } 
+}
+```
+
+The tryLock() method will attempt to acquire a lock and immediately
+return a boolean result indicating whether the lock was obtained. Unlike
+the lock() method, it does not wait if another thread already holds the
+lock. It returns immediately, regardless of whether a lock is available.
+
+The following is a sample implementation using the tryLock() method:
+
+```java
+
+var myLock = new ReentrantLock();
+Thread.ofPlatform().start(() -> printHello(myLock));
+
+if (myLock.tryLock()) {
+    try {
+         System.out.println("Lock obtained, entering protected code");
+    } finally {
+         myLock.unlock();
+    }
+} else {
+    System.out.println("Unable to acquire lock, doing something else");
+}
+```
+
+When you run this code, it could produce either the if or else message,
+depending on the order of execution. It will always print Hello, though,
+as the call to lock() in printHello() will wait indefinitely for the lock
+to become available. A fun exercise is to insert some Thread.sleep()
+delays into this snippet to encourage a particular message to be displayed.
+
+The Lock interface includes an overloaded version of
+tryLock(long,TimeUnit) that acts like a hybrid of lock() and
+tryLock(). Like the other two methods, if a lock is available, it will
+immediately return with it. If a lock is unavailable, though, it will wait up
+to the specified time limit for the lock.
+
+- **Acquiring the Same Lock Twice**
+
+The ReentrantLock class maintains a counter of the number of times a
+lock has been successfully granted to a thread. To release the lock for
+other threads to use, unlock() must be called the same number of times
+the lock was granted. The following code snippet contains an error. Can
+you spot it?
+
+```java
+var myLock = new ReentrantLock();
+
+if (myLock.tryLock()) {
+
+   try {
+      myLock.lock();
+      System.out.println("Lock obtained, entering protected code");
+    } finally {
+          myLock.unlock();
+    } 
+}
+```
+
+The thread obtains the lock twice but releases it only once. You can verify
+this by spawning a new thread after this code runs that attempts to obtain
+a lock. The following prints false:
+
+```java
+Thread.ofPlatform().start(() -> System.out.print(myLock.tryLock()));
+```
+
+It is critical that you release a lock the same number of times it is acquired! For
+calls with tryLock(), you need to call unlock() only if the method
+returned true.
+
 ### Orchestrating Tasks with a CyclicBarrier
 
 # Concurrent Collections
