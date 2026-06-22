@@ -532,6 +532,69 @@ and we synchronize on it, we might wait forever.
 
 - **Applying a ReentrantLock**
 
+The Lock interface is pretty easy to use. When you need to protect a piece
+of code from multithreaded processing, create an instance of Lock that all
+threads have access to. Each thread then calls lock() before it enters the
+protected code and calls unlock() before it exits the protected code.
+
+For contrast, the following shows two implementations, one with a
+synchronized block and one with a Lock instance. While longer, the
+Lock solution has a number of features not available to the
+synchronized block.
+
+```java
+// Implementation #1 with a synchronized block
+var object = new Object();
+synchronized(object) {
+    // Protected code
+} 
+
+// Implementation #2 with a Lock
+var myLock = new ReentrantLock();
+try {
+     myLock.lock();
+         // Protected code
+} finally {
+     myLock.unlock();
+}
+```
+
+These two implementations are conceptually equivalent. The
+ReentrantLock class is a simple monitor that implements the Lock
+interface and supports mutual exclusion. In other words, at most one
+thread is allowed to hold a lock at any given time.
+
+The ReentrantLock class ensures that once a thread has called lock()
+and obtained the lock, all other threads that call lock() will wait until the
+first thread calls unlock(). Which thread gets the lock next depends on
+the parameters used to create the Lock object.
+
+If you need to control the order threads run, you can use the
+ReentrantLock constructor that takes a single boolean “fairness”
+parameter. In practice, you should enable fairness only when ordering is
+absolutely required, as it could lead to a significant slowdown.
+
+Besides always making sure to release a lock, you also need to be sure
+that you only release a lock that you have. If you attempt to release a lock
+that you do not have, you will get an exception at runtime.
+
+```java
+var lock = new ReentrantLock();
+lock.unlock(); // IllegalMonitorStateException
+```
+
+The Lock interface includes four methods you should know for the exam, as listed in Table.
+
+**Lock methods**
+| Method name | Description |
+|---|---|
+| `void lock()` | Requests lock and blocks until lock is acquired. |
+| `void unlock()` | Releases lock. |
+| `boolean tryLock()` | Requests lock and returns immediately. Returns boolean indicating whether lock was successfully acquired. |
+| `boolean tryLock(long timeout, TimeUnit unit)` | Requests lock and blocks for specified time or until lock is acquired. Returns boolean indicating whether lock was successfully acquired. |
+
+- **Attempting to Acquire a Lock**
+
 ### Orchestrating Tasks with a CyclicBarrier
 
 # Concurrent Collections
