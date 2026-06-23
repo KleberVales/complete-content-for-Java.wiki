@@ -375,3 +375,12 @@ var str = "Food: %d tons".formatted(2.0); // IllegalFormatConversionException
 
 # StringBuffer Class
 
+---
+
+Practice Set 1: 54\
+Practice Set 2: 20, 38, 56\
+Practice Set 3: 06, 18, 31, 57\
+Practice Set 4: 03, 04, 30, 38\
+Practice Set 5: 02, 03, 04\
+Practice Set 6: 15, 25, 36, 37, 59
+
