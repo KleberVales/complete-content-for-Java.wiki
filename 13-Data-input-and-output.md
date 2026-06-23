@@ -1563,9 +1563,9 @@ prior to requesting input.
 The readPassword() methods are similar to the readLine() method,
 with two important differences.
 
-    The text the user types is not echoed back and displayed on the screen as they are typing. Note that the password is not encrypted.
+    - The text the user types is not echoed back and displayed on the screen as they are typing. Note that the password is not encrypted.
 
-    The data is returned as a char[] instead of a String.
+    - The data is returned as a char[] instead of a String.
 
 The first feature improves security by not showing the password on the
 screen if someone happens to be sitting next to you. The second feature
