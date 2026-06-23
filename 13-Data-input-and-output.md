@@ -1084,11 +1084,279 @@ the class is serialized. We discuss that in more detail next.
 
 ### Marking Data transient
 
+The transient modifier can be used for sensitive data of the class, like a
+password. There are other objects it does not make sense to serialize, like
+the state of an in-memory Thread. If the object is part of a serializable
+object, we just mark it transient to ignore these select instance
+members.
+
+What happens to data marked transient on deserialization? It reverts to
+its default Java values, such as 0.0 for double, or null for an object.
+You see examples of this shortly when we present the object stream
+classes.
+
 ### Ensuring That a Class Is Serializable
+
+Since Serializable is a marker interface, you might think there are no
+rules to using it. Not quite! Any process attempting to serialize an object
+will throw a NotSerializableException if the class does not
+implement the Serializable interface properly.
+
+**How to Make a Class Serializable**
+
+   The class must be marked Serializable.
+
+   Every instance member of the class must be serializable, marked transient, or have a null value at the time of serialization.
+
+Be careful with the second rule. For a class to be serializable, we must
+apply the second rule recursively. Do you see why the following Cat class
+is not serializable?
+
+```java
+public class Cat implements Serializable {
+    private Tail tail = new Tail();
+} 
+public class Tail implements Serializable {
+    private Fur fur = new Fur();
+} 
+public class Fur {}
+```
+
+Cat contains an instance of Tail, and both of those classes are marked
+Serializable, so no problems there. Unfortunately, Tail contains an
+instance of Fur that is not marked Serializable.
+
+Either of the following changes fixes the problem and allows Cat to be
+serialized:
+
+```java
+public class Tail implements Serializable {
+    private transient Fur fur = new Fur();
+} 
+public class Fur implements Serializable {}
+
+```
 
 ### Storing Data with ObjectOutputStream and ObjectInputStream
 
+The ObjectInputStream class is used to deserialize an object, while the
+ObjectOutputStream is used to serialize an object. They are high-level
+streams that operate on existing I/O streams. While both of these classes
+contain a number of methods for built-in data types like primitives, the
+two methods you need to know for the exam are the ones related to
+working with objects.
+
+```java
+// ObjectInputStream
+public Object readObject() throws IOException,
+ClassNotFoundException
+
+// ObjectOutputStream
+public void writeObject(Object obj) throws IOException
+```
+
+Note the parameters, return types, and exceptions thrown. We now
+provide a sample method that serializes a List of Gorilla objects to a
+file:
+
+```java
+void saveToFile(List<Gorilla> gorillas, File dataFile)
+throws IOException {
+   try (var out = new ObjectOutputStream( new BufferedOutputStream(
+   new FileOutputStream(dataFile)))) {
+       for (Gorilla gorilla : gorillas)
+           out.writeObject(gorilla);
+    }
+}
+```
+
+Pretty easy, right? Notice that we start with a file stream, wrap it in a
+buffered I/O stream to improve performance, and then wrap that with an
+object stream. Serializing the data is as simple as passing it to
+writeObject().
+
+Once the data is stored in a file, we can deserialize it by using the
+following method:
+
+```java
+List<Gorilla> readFromFile(File dataFile) throws
+IOException,
+
+ClassNotFoundException {
+    var gorillas = new ArrayList<Gorilla>();
+    try (var in = new ObjectInputStream(
+    new BufferedInputStream(new FileInputStream(dataFile)))) {
+        while (true) {
+            var object = in.readObject();
+            if (object instanceof Gorilla g)
+                gorillas.add(g);
+        }
+     } catch (EOFException e) {
+         // File end reached
+     }
+     return gorillas;
+}
+```
+
+Ah, not as simple as our save method, was it? When calling
+readObject(), null and -1 do not have any special meaning, as
+someone might have serialized objects with those values. Unlike our
+earlier techniques for reading methods from an input stream, we need to
+use an infinite loop to process the data, which throws an EOFException
+when the end of the I/O stream is reached.
+
+Since the return type of readObject() is Object, we need to check the
+type before obtaining access to our Gorilla properties. Notice that
+readObject() declares a checked ClassNotFoundException since the
+class might not be available on deserialization.
+
+The following code snippet shows how to call the serialization methods:
+
+```java
+var gorillas = new ArrayList<Gorilla>();
+gorillas.add(new Gorilla("Grodd", 5, false));
+gorillas.add(new Gorilla("Ishmael", 8, true));
+File dataFile = new File("gorilla.ser");
+
+saveToFile(gorillas, dataFile);
+var gorillasFromDisk = readFromFile(dataFile);
+System.out.print(gorillasFromDisk);
+```
+
+Assuming that the toString() method was properly overridden in the
+Gorilla class, this prints the following at runtime:
+
+```text
+[[name=Grodd, age=5, friendly=false],
+[name=Ishmael, age=8, friendly=true]]
+```
+
 ### Understanding the Deserialization Creation Process
+
+For the exam, you need to understand how a deserialized object is created.
+When you deserialize an object, the constructor of the serialized class, along
+with any instance initializers, is not called when the object is created. Java will
+call the no-arg constructor of the first nonserializable parent class it can
+find in the class hierarchy. In our Gorilla example, this would just be the
+no-arg constructor of Object.
+
+As we stated earlier, any static or transient fields are ignored. Values
+that are not provided will be given their default Java value, such as null
+for String, or 0 for int values.
+
+Let’s take a look at a new Chimpanzee class which has a parent class that
+is not Serializable. This time we do list the constructors to illustrate
+which is used on deserialization.
+
+```java
+// Mammal.java
+public class Mammal {
+   private int id;
+   public Mammal() {
+      this.id = 4;
+   }
+// Getters/Setters/toString() omitted
+} 
+
+```java
+// Chimpanzee.java
+import java.io.Serializable;
+public class Chimpanzee extends Mammal implements Serializable {
+   private static final long serialVersionUID = 2L;
+   private transient String name;
+   private transient int age = 10;
+   private static char type = 'C';
+   
+   { this.age = 14; }
+
+   public Chimpanzee() {
+       this("Unknown", 12, 'Q');
+   }
+
+   public Chimpanzee(String name, int age, char type) {
+      this.name = name;
+      this.age = age;
+      this.type = type;
+      setId(9);
+}
+// Getters/Setters/toString() omitted
+}
+```
+
+Assuming we rewrite our previous serialization and deserialization
+methods to process a Chimpanzee object instead of a Gorilla object,
+what do you think the following prints?
+
+```java
+var chimpanzees = List.of(new Chimpanzee("Ham", 2, ’A’),
+   new Chimpanzee("Enos", 3, ’B’));
+File dataFile = new File("chimpanzee.ser");
+System.out.println("Original: " + chimpanzees);
+
+saveToFile(chimpanzees, dataFile);
+var chimpanzeesFromDisk = readFromFile(dataFile);
+System.out.println("From Disk: " + chimpanzeesFromDisk);
+```
+
+Think about it. Go on, we’ll wait.
+
+Ready for the answer? Well, for starters, none of the instance members is
+serialized to a file. The name and age variables are both marked
+transient, while the type variable is static. We purposely accessed
+the type variable using this to see whether you were paying attention.
+
+Upon deserialization, none of the constructors in Chimpanzee is called.
+Even the no-arg constructor that sets the values [name=Unknown,
+age=12, type=Q, id=8] is ignored. The instance initializer that sets
+age to 14 is also not executed.
+
+In this case, the name variable is initialized to null since that’s the
+default value for String in Java. Likewise, the age variable is initialized
+to 0.
+
+However, the superclass of Mammal is not Serializable so the default
+constructor is called and id is set to 4. The program prints the following,
+assuming the toString() method is implemented:
+
+```text
+Original: [[name=Ham, age=2, type=B, id=9, [name=Enos, age=3, type=B, id=9]
+
+From Disk: [[name=null, age=0, type=B, id=4, [name=null, age=0, type=B, id=4]
+```
+
+What about the type variable? Since it’s static, it will display whatever
+value was set last. If the data is serialized and deserialized within the
+same execution, it will display B, since that was the last Chimpanzee we
+created. On the other hand, if the program performs the deserialization
+and print on startup, it will print C, since that is the value the class is
+initialized with.
+
+For the exam, make sure you understand that the constructor and any
+instance initializations defined in the serialized class are ignored during
+the deserialization process. Java only calls the constructor of the first non-
+serializable parent class in the class hierarchy.
+
+Finally, let’s add a subclass:
+
+```java
+public class BabyChimpanzee extends Chimpanzee {
+   private static final long serialVersionUID = 3L;
+   private String mother = "Mom";
+
+   public BabyChimpanzee() { super(); }
+
+   public BabyChimpanzee(String name, char type) {
+      super(name, 0, type);
+   }
+   // Getters/Setters/toString() omitted
+}
+```
+
+Notice that this subclass BabyChimpanzee is serializable because the
+superclass Chimpanzee has implemented Serializable. We now have
+an additional instance variable. The code to serialize and deserialize
+remains the same. We can even still cast to Chimpanzee because this is a
+subclass.
 
 # Interacting with Users
 
