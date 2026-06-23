@@ -992,9 +992,93 @@ Performing manual recovery
 
 ### Combining with newBufferedReader() and newBufferedWriter()
 
+Sometimes you need to mix I/O streams and NIO.2. Conveniently, Files
+includes two convenience methods for getting I/O streams.
+
+```java
+private void copyPath(Path input, Path output) throws
+IOException {
+    try (var reader = Files.newBufferedReader(input);
+    var writer = Files.newBufferedWriter(output)) {
+         String line = null;
+         while ((line = reader.readLine()) != null) {
+             writer.write(line);
+             writer.newLine();
+          } 
+     } 
+}
+```
+
+You can wrap I/O stream constructors to produce the same effect,
+although it’s a lot easier to use the factory method. The first method,
+newBufferedReader(), reads the file specified at the Path location
+using a BufferedReader object.
+
 # Serializing Data
 
+Throughout this book, we have been managing our data model using
+classes, so it makes sense that we would want to save these objects
+between program executions. Data about our zoo animals’ health
+wouldn’t be particularly useful if it had to be entered every time the
+program runs!
+
+You can certainly use the I/O stream classes you’ve learned about so far
+to store text and binary data, but you still have to figure out how to put the
+data in the I/O stream and then decode it later. There are various file
+formats like XML and CSV you can standardize to, but you often have to
+build the translation yourself.
+
+Alternatively, we can use serialization to solve the problem of how to
+convert objects to/from an I/O stream. Serialization is the process of
+converting an in-memory object to a byte stream. Likewise, deserialization
+is the process of converting from a byte stream into an object.
+Serialization often involves writing an object to a stored or transmittable
+format, while deserialization is the reciprocal process.
+
+Figure shows a visual representation of serializing and deserializing
+a Giraffe object to and from a giraffe.ser file.
+
+<img width="751" height="326" alt="Captura de tela 2026-06-23 152143" src="https://github.com/user-attachments/assets/0180a0c6-e7bb-448d-916f-a6a49e1fd602" />
+
+
 ### Applying the Serializable Interface
+
+To serialize an object using the I/O API, the object must implement the
+java.io.Serializable interface. The Serializable interface is a
+marker interface, which means it does not have any methods. Any class
+can implement the Serializable interface since there are no required
+methods to implement.
+
+The purpose of using the Serializable interface is to inform any
+process attempting to serialize the object that you have taken the proper
+steps to make the object serializable. All Java primitives and many of the
+built-in Java classes that you have worked with throughout this book are
+Serializable. For example, this class can be serialized:
+
+```java
+import java.io.Serializable;
+
+public class Gorilla implements Serializable {
+
+   private static final long serialVersionUID = 1L;
+   private String name;
+   private int age;
+   private Boolean friendly;
+   private transient String favoriteFood;
+
+   // Constructors/Getters/Setters/toString() omitted
+
+}
+```
+
+In this example, the Gorilla class contains three instance members
+(name, age, friendly) that will be saved to an I/O stream if the class is
+serialized. Note that since Serializable is not part of the java.lang
+package, it must be imported or referenced with the package name.
+
+What about the favoriteFood field that is marked transient? Any
+field that is marked transient will not be saved to an I/O stream when
+the class is serialized. We discuss that in more detail next.
 
 - Externalizable
 
