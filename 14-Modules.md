@@ -1,30 +1,40 @@
-# Introducing Modules
+# 1. Introducing Modules
 
-### Exploring a Module
+## 1.1 Exploring a Module
 
-### Benefits of Modules
+## 1.2 Benefits of Modules
 
-# Creating and Running a Modular Program
+# 2. Creating and Running a Modular Program
 
-### Creating the Files
+## 2.1 Creating the Files
 
-### Compiling Our First Module
+## 2.2 Compiling Our First Module
 
-### Running Our First Module
+## 2.3 Running Our First Module
 
-### Packaging Our First Module
+## 2.4 Packaging Our First Module
 
-# Multiple Modules
+# 3. Updating Our Example for Multiple Modules
 
-### Updating the Feeding Module
+## 3.1 Updating the Feeding Module
 
-### Creating a Care Module
+## 3.2 Creating a Care Module
 
-### Creating the Talks Module
+## 3.3 Creating the Talks Module
 
-### Creating the Staff Module
+## 3.4 Creating the Staff Module
 
-# Diving into the Module Declaration
+# 4. Diving into the Module Declaration
+
+## 4.1 Exporting a Package
+
+## 4.2 Requiring a Module Transitively
+
+## 4.3 Effects of requires transitive
+
+## 4.4 Duplicate requires Statements
+
+## 4.5 Opening a Package
 
 - exports
 - requires
@@ -33,21 +43,41 @@
 - uses
 - provides
 
-# Creating a Service
+# 5. Creating a Service
 
-### Declaring the Service Provider Interface
+## 5.1 Declaring the Service Provider Interface
 
-### Creating a Service Locator
+## 5.2 Creating a Service Locator
 
-### Invoking from a Consumer
+## 5.3 Invoking from a Consumer
 
-### Adding a Service Provider
+## 5.4 Adding a Service Provider
 
-# Discovering Modules
+# 6. Discovering Modules
 
-### Identifying Built-in Modules
+## 6.1 Identifying Built-in Modules
 
-### Comands
+## 6.2 Getting Details with java
+
+### 6.2.1 Describing a Module
+
+### 6.2.2 Listing Available Modules
+
+### 6.2.3 Showing Module Resolution
+
+## 6.3 Describing with jar
+
+## 6.4 Learning About Dependencies with jdeps
+
+## 6.5 Using the --jdk-internals Flag
+
+## 6.6 Using Module Files with jmod
+
+## 6.7 Creating Java Runtime Images with jlink
+
+## 6.8 Creating Self-Contained Java Applications with jpackage
+
+## 6.9 Comands
 
 - java: Describing a Module; Listing Available Modules; Showing Module Resolution
 - jar
@@ -57,13 +87,31 @@
 - jpackage
 - jimage
 
-# Comparing Types of Modules
+# 7. Comparing Types of Modules
 
-- Named Modules
-- Automatic Modules
-- Unnamed Modules
+## 7.1 Named Modules
 
-# Migrating an Application
+## 7.2 Automatic Modules
+
+## 7.3 Unnamed Modules
+
+# 8. Migrating an Application
+
+## 8.1 Determining the Order
+
+## 8.2 Exploring a Bottom-Up Migration Strategy
+
+## 8.3 Exploring a Top-Down Migration Strategy
+
+## 8.4 Splitting a Big Project into Modules
+
+## 8.5 Failing to Compile with a Cyclic Dependency
+
+
+
+
+
+
 
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
