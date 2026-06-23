@@ -1,5 +1,7 @@
 # String
 
+### Create a String
+
 ### Concatenating
 
 ### String Methods
