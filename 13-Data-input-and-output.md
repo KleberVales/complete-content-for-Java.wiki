@@ -99,9 +99,49 @@
 
 ### Creating a File
 
+The File class is created by calling its constructor. This code shows three
+different constructors:
+
+```java
+File zooFile1 = new File("/home/tiger/data/stripes.txt");
+File zooFile2 = new File("/home/tiger", "data/stripes.txt");
+
+File parent = new File("/home/tiger");
+File zooFile3 = new File(parent, "data/stripes.txt");
+
+System.out.println(zooFile1.exists());
+```
+
 ### Creating a Path
 
+Since Path is an interface, we can’t create an instance directly. After all,
+interfaces don’t have constructors! The most common way to create a
+Path is the following:
+
+```java
+public static Path of(String first, String… more)
+```
+
+The following two examples reference the same file on disk:
+
+```java
+Path zooPath1 = Path.of("/home/tiger/data/stripes.txt");
+Path zooPath2 = Path.of("/home", "tiger", "data","stripes.txt");
+
+System.out.println(Files.exists(zooPath1));
+```
+
 ### Switching Between File and Path
+
+Since File and Path both reference locations on disk, it is helpful to be
+able to convert between them. Luckily, Java makes this easy by providing
+methods to do just that:
+
+```java
+File file = new File("rabbit");
+Path newPath = file.toPath();
+File backToFile = newPath.toFile();
+```
 
 # Operating on File and Path
 
