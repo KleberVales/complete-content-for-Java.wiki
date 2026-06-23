@@ -362,7 +362,51 @@ The examples print the following:
 
 ### Normalizing a Path
 
+```java
+var p1 = Path.of("./armadillo/../shells.txt");
+System.out.println(p1.normalize()); // shells.txt
+var p2 = Path.of("/cats/../panther/food");
+System.out.println(p2.normalize()); // /panther/food
+var p3 = Path.of("../../fish.txt");
+System.out.println(p3.normalize()); // ../../fish.txt
+```
+
 ### Retrieving the Real File System Path
+
+While working with theoretical paths is useful, sometimes you want to
+verify that the path exists within the file system using toRealPath().
+This method is similar to normalize() in that it eliminates any
+redundant path symbols. It is also similar to toAbsolutePath(), in that
+it will join the path with the current working directory if the path is
+relative.
+
+Unlike those two methods, though, toRealPath() will throw an
+exception if the path does not exist. In addition, it will follow symbolic
+links, with an optional LinkOption varargs parameter to ignore them.
+
+Let’s say that we have a file system in which we have a symbolic link
+from /zebra to /horse. What do you think the following will print,
+given a current working directory of /horse/schedule?
+
+```java
+System.out.println(Path.of("/zebra/food.txt").toRealPath());
+System.out.println(Path.of(".././food.txt").toRealPath());
+```
+
+The output of both lines is the following:
+
+```text
+/horse/food.txt
+```
+
+In this example, the absolute and relative paths both resolve to the same
+absolute file, as the symbolic link points to a real file within the file
+system. We can also use the toRealPath() method to gain access to the
+current working directory as a Path object.
+
+```java
+System.out.println(Path.of(".").toRealPath());
+```
 
 ### Creating, Moving, and Deleting Files and Directories
 
