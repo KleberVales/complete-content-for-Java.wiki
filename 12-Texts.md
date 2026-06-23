@@ -256,7 +256,7 @@ public int hashCode()
 
 ```
 
-- **equals() vs ==**
+**equals() vs ==**
 
 == compares references:
 ```java
@@ -275,7 +275,7 @@ System.out.println(a.equals(b));
 ```text
 true
 ```
-- **String Pool**
+**String Pool**
 
 The String Pool (also called the String Constant Pool) is a special area in Java memory where Java stores unique String literals to reuse them instead of creating duplicate objects.
 
@@ -306,58 +306,4 @@ The String Pool (also called the String Constant Pool) is a special area in Java
 
 
 # StringBuffer Class
-
-
-<br> <br> <br>
-
----
-
-<br> <br> <br>
-
-# Creating and Manipulating Strings
-
-### Concatenating
-
-### Important String Methods
-
-- **Determining the Length**
-- **Getting a Single Character**
-- **Working with Code Points**
-- **Getting a Substring**
-- **Finding an Index**
-- **Adjusting Case**
-- **Checking for Equality**
-- **Searching for Substrings**
-- **Replacing Values**
-- **Removing Whitespace**
-- **Working with Indentation**
-- **Checking for Empty or Blank Strings**
-- **Formatting Values**
-
-### Method Chaining
-
-# Using the StringBuilder Class
-
-### Mutability and Chaining
-
-### Creating a StringBuilder
-
-### Important StringBuilder Methods
-
-- **Using Common Methods**
-- **Appending Values**
-- **Applying Code Points**
-- **Inserting Data**
-- **Deleting Contents**
-- **Replacing Portions**
-- **Reversing**
-
-# StringBuffer Class
-
----
-
-**Text block**\
-Practice Set 4: 30
-
-
 
