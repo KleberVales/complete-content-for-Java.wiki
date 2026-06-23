@@ -1,54 +1,6 @@
-# String
+# Creating and Manipulating Strings
 
 ### Create a String
-
-### Concatenating
-
-### String Methods
-
-- append
-- codePointAt
-- insert
-- delete
-- replace
-- reverse
-- equals
-- intern
-
-### Text block
-
-### Understanding Equality
-
-### Method Chaining
-
-# StringBuilder Class
-
-### Mutability and Chaining
-
-### Creating a StringBuilder
-
-### StringBuilder Methods
-
-- append
-- codePointAt
-- insert
-- delete
-- replace
-- reverse
-- equals
-- intern
-
-
-# StringBuffer Class
-
-
-<br> <br> <br>
-
----
-
-<br> <br> <br>
-
-# Creating and Manipulating Strings
 
 ### Concatenating
 
@@ -60,13 +12,16 @@
 - **Getting a Substring**
 - **Finding an Index**
 - **Adjusting Case**
-- **Checking for Equality**
 - **Searching for Substrings**
 - **Replacing Values**
 - **Removing Whitespace**
 - **Working with Indentation**
 - **Checking for Empty or Blank Strings**
 - **Formatting Values**
+
+### Checking for Equality
+
+### Formatting Values
 
 ### Method Chaining
 
