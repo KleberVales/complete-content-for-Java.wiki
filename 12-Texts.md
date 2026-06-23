@@ -231,6 +231,60 @@ oi
 
 ### Understanding Equality
 
+equals(Object): The equals(Object) method is used to
+compare objects, with the default implementation just using
+the == operator. You should override the equals(Object)
+method any time you want to conveniently compare elements
+for equality, especially if this requires checking numerous
+fields.
+
+hashCode(): Any time you override equals(Object), you
+must override hashCode() to be consistent. This means that
+for any two objects, if a.equals(b) is true, then
+a.hashCode()==b.hashCode() must also be true. If they
+are not consistent, this could lead to invalid data and side
+effects in hash-based collections such as HashMap and
+HashSet.
+
+**Method signature**
+```java
+
+public boolean equals(Object obj)
+public boolean equalsIgnoreCase(String str)
+
+public int hashCode()
+
+```
+
+- **equals() vs ==**
+
+== compares references:
+```java
+String a = "Java";
+String b = new String("Java");
+
+System.out.println(a == b);
+```
+```text
+false
+```
+equals() compares content:
+```java
+System.out.println(a.equals(b));
+```
+```text
+true
+```
+- **String Pool**
+
+The String Pool (also called the String Constant Pool) is a special area in Java memory where Java stores unique String literals to reuse them instead of creating duplicate objects.
+
+- String literal goes to the pool
+- Using new String() creates a different object
+- Compile-time concatenation uses the pool
+- Runtime concatenation does NOT use the pool automatically
+- intern() puts a String into the pool
+
 ### Method Chaining
 
 # StringBuilder Class
