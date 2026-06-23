@@ -68,17 +68,17 @@
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
-# Introducing Modules
+# 1. Introducing Modules
 
-### Exploring a Module
+## 1.1 Exploring a Module
 
-### Benefits of Modules
+## 1.2 Benefits of Modules
 
-# Creating and Running a Modular Program
+# 2. Creating and Running a Modular Program
 
-### Creating the Files
+## 2.1 Creating the Files
 
-### Compiling Our First Module
+## 2.2 Compiling Our First Module
 
 example:
 
@@ -142,17 +142,17 @@ java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 
 -C -> changes the directory before adding files.
 
-# Multiple Modules
+# 3. Multiple Modules
 
-### Updating the Feeding Module
+## 3.1 Updating the Feeding Module
 
-### Creating a Care Module
+## 3.2 Creating a Care Module
 
-### Creating the Talks Module
+## 3.3 Creating the Talks Module
 
-### Creating the Staff Module
+## 3.4 Creating the Staff Module
 
-# Diving into the Module Declaration
+# 4. Diving into the Module Declaration
 
 - exports
 - requires
@@ -161,21 +161,21 @@ java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 - uses
 - provides
 
-# Creating a Service
+# 5. Creating a Service
 
-### Declaring the Service Provider Interface
+## 5.1 Declaring the Service Provider Interface
 
-### Creating a Service Locator
+## 5.2 Creating a Service Locator
 
-### Invoking from a Consumer
+## 5.3 Invoking from a Consumer
 
-### Adding a Service Provider
+## 5.4 Adding a Service Provider
 
-# Discovering Modules
+# 6. Discovering Modules
 
-### Identifying Built-in Modules
+## 6.1 Identifying Built-in Modules
 
-### Comands
+## 6.2 Comands
 
 - java: Describing a Module; Listing Available Modules; Showing Module Resolution
 - jar
@@ -185,13 +185,23 @@ java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 - jpackage
 - jimage
 
-# Comparing Types of Modules
+# 7. Comparing Types of Modules
 
 - Named Modules
 - Automatic Modules
 - Unnamed Modules
 
-# Migrating an Application
+# 8. Migrating an Application
+
+## 8.1 Determining the Order
+
+## 8.2 Exploring a Bottom-Up Migration Strategy
+
+## 8.3 Exploring a Top-Down Migration Strategy
+
+## 8.4 Splitting a Big Project into Modules
+
+## 8.5 Failing to Compile with a Cyclic Dependency
 
 
 
