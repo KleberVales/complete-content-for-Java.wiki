@@ -147,21 +147,218 @@ File backToFile = newPath.toFile();
 
 ### Using Shared Functionality
 
+**Common File and Path operations**
+| Description | I/O File instance method | NIO.2 Path instance method |
+|---|---|---|
+| Gets name of file/directory | `getName()` | `getFileName()` |
+| Retrieves parent directory or null if there is none | `getParent()` | `getParent()` |
+| Checks if file/directory is absolute path | `isAbsolute()` | `isAbsolute()` |
+| Retrieves absolute path of file/directory | `getAbsolutePath()` | `toAbsolutePath()` |
+
+**Common File and Files operations**
+| Description | I/O File instance method | NIO.2 Files static method |
+|---|---|---|
+| Deletes file/directory | `delete()` | `deleteIfExists(Path p)`<br>`throws IOException` |
+| Checks if file/directory exists | `exists()` | `exists(Path p, LinkOption… o)` |
+| Checks if resource is directory | `isDirectory()` | `isDirectory(Path p, LinkOption… o)` |
+| Checks if resource is file | `isFile()` | `isRegularFile(Path p, LinkOption… o)` |
+| Returns the time the file was last modified | `lastModified()` | `getLastModifiedTime(Path p,LinkOption… o)`<br>`throws IOException` |
+| Retrieves number of bytes in file | `length()` | `size(Path p)`<br>`throws IOException` |
+| Lists contents of directory | `listFiles()` | `list(Path p)`<br>`throws IOException` |
+| Creates directory | `mkdir()` | `createDirectory(Path p,FileAttribute… a)`<br>`throws IOException` |
+| Creates directory including any nonexistent parent directories | `mkdirs()` | `createDirectories(Path p,FileAttribute… a)`<br>`throws IOException` |
+| Renames file/directory denoted | `renameTo(File dest)` | `move(Path src, Path dest,CopyOption… o)`<br>`throws IOException` |
+
 ### Handling Methods That Declare IOException
 
+Many of the methods presented in this chapter declare IOException.
+Common causes of a method throwing this exception include the
+following:
+
+   Loss of communication to the underlying file system.
+
+   File or directory exists but cannot be accessed or modified.
+
+   File exists but cannot be overwritten.
+
+   File or directory is required but does not exist.
+
 ### Providing NIO.2 Optional Parameters
+
+Many of the NIO.2 methods in this chapter include a varargs that takes an
+optional list of values.
+
+**Common NIO.2 method arguments**
+| Enum type | Interface inherited | Enum value | Details |
+|---|---|---|---|
+| `LinkOption` | `CopyOption`<br>`OpenOption` | `NOFOLLOW_LINKS` | Do not follow symbolic links. |
+| `StandardCopyOption` | `CopyOption` | `ATOMIC_MOVE` | Move file as atomic file system operation. |
+| `StandardCopyOption` | `CopyOption` | `COPY_ATTRIBUTES` | Copy existing attributes to new file. |
+| `StandardCopyOption` | `CopyOption` | `REPLACE_EXISTING` | Overwrite file if it already exists. |
+| `StandardOpenOption` | `OpenOption` | `APPEND` | If file is already open for write, append to the end. |
+| `StandardOpenOption` | `OpenOption` | `CREATE` | Create new file if it does not exist. |
+| `StandardOpenOption` | `OpenOption` | `CREATE_NEW` | Create new file only if it does not exist; fail otherwise. |
+| `StandardOpenOption` | `OpenOption` | `READ` | Open for read access. |
+| `StandardOpenOption` | `OpenOption` | `TRUNCATE_EXISTING` | If file is already open for write, erase file and append to beginning. |
+| `StandardOpenOption` | `OpenOption` | `WRITE` | Open for write access. |
+| `FileVisitOption` | `N/A` | `FOLLOW_LINKS` | Follow symbolic links. |
+
+For example, can you figure
+out what the following call to Files.exists() with the LinkOption
+does in the following code snippet?
+
+```java
+Path path = Path.of("schedule.xml");
+boolean exists = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
+```
+
+For example, the
+Files.move() method takes a CopyOption vararg so it can take enums
+of different types, and more options can be added over time.
+
+```java
+void move(Path source, Path target) throws IOException {
+Files.move(source, target, LinkOption.NOFOLLOW_LINKS,
+StandardCopyOption.ATOMIC_MOVE);
+}
+```
 
 ### Interacting with NIO.2 Paths
 
 ### Viewing the Path
 
+```java
+
+Path path = Path.of("/land/hippo/harry.happy");
+System.out.println("The Path is: " + path);
+
+for(int i=0; i<path.getNameCount(); i++)
+    System.out.println(" Element " + i + " is: " + path.getName(i));
+
+```
+
+Notice that we didn’t call toString() explicitly on the second line.
+Remember, Java calls toString() on any Object as part of string
+concatenation. We use this feature throughout the examples in this
+chapter.
+
+The code prints the following:
+
+```text
+The Path is: /land/hippo/harry.happy
+   Element 0 is: land
+   Element 1 is: hippo
+   Element 2 is: harry.happy
+```
+
 ### Creating Part of the Path
+
+```java
+
+var p = Path.of("/mammal/omnivore/raccoon.image");
+System.out.println("Path is: " + p);
+
+for (int i = 0; i < p.getNameCount(); i++) {
+    System.out.println(" Element " + i + " is: " + p.getName(i));
+}
+
+System.out.println();
+System.out.println("subpath(0,3): " + p.subpath(0, 3));
+System.out.println("subpath(1,2): " + p.subpath(1, 2));
+System.out.println("subpath(1,3): " + p.subpath(1, 3));
+
+```
+
+The output of this code snippet is the following:
+
+```text
+Path is: /mammal/omnivore/raccoon.image
+   Element 0 is: mammal
+   Element 1 is: omnivore
+   Element 2 is: raccoon.image
+subpath(0,3): mammal/omnivore/raccoon.image
+subpath(1,2): omnivore
+subpath(1,3): omnivore/raccoon.image
+```
+
+Like getNameCount() and getName(), subpath() is zero-indexed and
+does not include the root. Also like getName(), subpath() throws an
+exception if invalid indices are provided.
+
+var q = p.subpath(0, 4); // IllegalArgumentException\
+var x = p.subpath(1, 1); // IllegalArgumentException
 
 ### Accessing Path Elements
 
+```java
+public void printPathInformation(Path path) {
+    System.out.println("Filename is: " + path.getFileName());
+    System.out.println(" Root is: " + path.getRoot());
+    Path currentParent = path;
+
+    while((currentParent = currentParent.getParent()) != null)
+        System.out.println(" Current parent is: " + currentParent);
+
+    System.out.println();
+}
+```
+
+The while loop in the printPathInformation() method continues
+until getParent() returns null. We apply this method to the following
+three paths:
+
+```java
+printPathInformation(Path.of("zoo"));
+printPathInformation(Path.of("/zoo/armadillo/shells.txt"));
+printPathInformation(Path.of("./armadillo/../shells.txt"));
+```
+
+This sample application produces the following output:
+
+```text
+Filename is: zoo
+    Root is: null
+Filename is: shells.txt
+    Root is: /
+    Current parent is: /zoo/armadillo
+    Current parent is: /zoo
+    Current parent is: /
+Filename is: shells.txt
+    Root is: null
+    Current parent is: ./armadillo/..
+    Current parent is: ./armadillo
+    Current parent is: .
+```
+
 ### Resolving Paths
 
+```java
+Path path1 = Path.of("/cats/../panther");
+Path path2 = Path.of("food");
+System.out.println(path1.resolve(path2));
+```
+
+The code snippet generates the following output:
+
+```text
+/cats/../panther/food
+```
+
 ### Relativizing a Path
+
+```java
+var path1 = Path.of("fish.txt");
+var path2 = Path.of("friendly/birds.txt");
+System.out.println(path1.relativize(path2));
+System.out.println(path2.relativize(path1));
+```
+
+The examples print the following:
+
+```text
+../friendly/birds.txt
+../../fish.txt
+```
 
 ### Normalizing a Path
 
