@@ -432,6 +432,118 @@ System.out.println(Path.of(".").toRealPath());
 
 ### Creating, Moving, and Deleting Files and Directories
 
+Since creating, moving, and deleting have some nuance, we flesh them
+out in this section.
+
+**Making Directories**
+
+To create a directory, we use these Files methods:
+```java
+public static Path createDirectory(Path dir,
+FileAttribute<?>… attrs) throws IOException
+
+public static Path createDirectories(Path dir,
+FileAttribute<?>… attrs) throws IOException
+```
+
+The following shows how to create directories:
+
+```java
+Files.createDirectory(Path.of("/bison/field"));
+Files.createDirectories(Path.of("/bison/field/pasture/green"));
+```
+
+**Copying Files**
+
+The Files class provides a method for copying files and directories
+within the file system.
+
+```java
+public static Path copy(Path source, Path target,
+CopyOption… options) throws IOException
+
+```
+
+The method copies a file or directory from one location to another using
+Path objects. The following shows an example of copying a file and a
+directory:
+
+```java
+Files.copy(Path.of("/panda/bamboo.txt"), Path.of("/
+panda-save/bamboo.txt"));
+Files.copy(Path.of("/turtle"), Path.of("/turtleCopy"));
+```
+
+When directories are copied, the copy is shallow. A shallow copy means
+that the files and subdirectories within the directory are not copied. A deep
+copy means that the entire tree is copied, including all of its content and
+subdirectories. A deep copy typically requires recursion, where a method
+calls itself.
+
+```java
+public void copyPath(Path source, Path target) {
+   try {
+       Files.copy(source, target);
+       if(Files.isDirectory(source))
+       try (Stream<Path> s = Files.list(source)) {
+            s.forEach(p -> copyPath(p,
+               target.resolve(p.getFileName())));
+       }
+    } catch(IOException e) {
+        // Handle exception
+    }
+}
+```
+
+**Copying and Replacing Files**
+**Copying Files into a Directory**
+
+**Moving or Renaming Paths with move()**
+
+The Files class provides a useful method for moving or renaming files
+and directories.
+
+```java
+public static Path move(Path source, Path target,
+CopyOption… options) throws IOException
+```
+
+The following sample code uses the move() method:
+
+```java
+Files.move(Path.of("C:\\zoo"), Path.of("C:\\zoo-new"));
+
+Files.move(Path.of("C:\\user\\addresses.txt"),
+Path.of("C:\\zoo-new\\addresses2.txt"));
+```
+
+The first example renames the zoo directory to a zoo-new directory,
+keeping all of the original contents from the source directory. The second
+example moves the addresses.txt file from the directory user to the
+directory zoo-new and renames it addresses2.txt.
+
+**Similarities between move() and copy()**
+
+**Performing an Atomic Move**
+
+**Deleting a File with delete() and deleteIfExists()**
+
+The Files class includes two methods that delete a file or empty
+directory within the file system.
+
+```java
+public static void delete(Path path) throws IOException
+
+public static boolean deleteIfExists(Path path) throws
+IOException
+```
+
+Here we provide sample code that performs delete() operations:
+
+```java
+Files.delete(Path.of("/vulture/feathers.txt"));
+Files.deleteIfExists(Path.of("/pigeon"));
+```
 ### Comparing Files with isSameFile() and mismatch()
 
 # I/O Streams
