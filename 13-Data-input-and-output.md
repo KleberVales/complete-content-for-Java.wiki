@@ -1,4 +1,4 @@
-# Files and Directories
+# 1. Files and Directories
 
 ### Conceptualizing the File System
 
@@ -8,7 +8,7 @@
 
 ### Switching Between File and Path
 
-# Operating on File and Path
+# 2. Operating on File and Path
 
 ### Using Shared Functionality
 
@@ -36,7 +36,7 @@
 
 ### Comparing Files with isSameFile() and mismatch()
 
-# I/O Streams
+# 3. I/O Streams
 
 ### Understanding I/O Stream Fundamentals
 
@@ -52,7 +52,7 @@
 
 ### Decoding I/O Class Names
 
-# Reading and Writing Files
+# 4. Reading and Writing Files
 
 ### Using I/O Streams
 
@@ -60,7 +60,7 @@
 
 ### Combining with newBufferedReader() and newBufferedWriter()
 
-# Serializing Data
+# 5. Serializing Data
 
 ### Applying the Serializable Interface
 
@@ -74,7 +74,7 @@
 
 ### Understanding the Deserialization Creation Process
 
-# Interacting with Users
+# 6. Interacting with Users
 
 ### Printing Data to the User
 
@@ -86,14 +86,14 @@
 
 ### Obtaining Underlying I/O Streams
 
-# Working with Advanced APIs
+# 7. Working with Advanced APIs
 
 ---
 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 ---
 
-# Files and Directories
+# 1. Files and Directories
 
 ### Conceptualizing the File System
 
@@ -143,7 +143,7 @@ Path newPath = file.toPath();
 File backToFile = newPath.toFile();
 ```
 
-# Operating on File and Path
+# 2. Operating on File and Path
 
 ### Using Shared Functionality
 
@@ -1572,6 +1572,26 @@ screen if someone happens to be sitting next to you. The second feature
 involves preventing passwords from entering the String pool.
 
 # Working with Advanced APIs
+
+## Manipulating Input Streams
+### Marking Data
+### Skipping Data
+
+## Discovering File Attributes
+### Checking for Symbolic Links
+### Checking File Accessibility
+
+## Improving Attribute Access
+### Understanding Attribute and View Types
+### Retrieving Attributes
+### Modifying Attributes
+
+## Traversing a Directory Tree
+### Selecting a Search Strategy
+### Walking a Directory
+### Applying a Depth Limit
+### Avoiding Circular Paths
+### Searching a Directory
 
 ---
 
