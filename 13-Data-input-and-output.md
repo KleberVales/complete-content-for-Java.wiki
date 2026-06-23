@@ -546,6 +546,64 @@ Files.deleteIfExists(Path.of("/pigeon"));
 ```
 ### Comparing Files with isSameFile() and mismatch()
 
+Since a path may include path symbols and symbolic links within a file
+system, the equals() method can’t be relied on to know if two Path
+instances refer to the same file. Luckily, there is the isSameFile()
+method. This method takes two Path objects as input, resolves all path
+symbols, and follows symbolic links. Despite the name, the method can
+also be used to determine whether two Path objects refer to the same
+directory.
+
+While most uses of isSameFile() will trigger an exception if the paths
+do not exist, there is a special case in which it does not. If the two path
+objects are equal in terms of equals(), the method will just return true
+without checking whether the file exists.
+
+<img width="603" height="597" alt="Captura de tela 2026-06-23 134828" src="https://github.com/user-attachments/assets/4e6bf59a-d467-44ac-bdf9-5bbdd04bda37" />
+
+Given the structure defined in Figure 14.3, what does the following
+output?
+
+```java
+System.out.println(Files.isSameFile(Path.of("/animals/cobra"),
+Path.of("/animals/snake")));
+
+System.out.println(Files.isSameFile(Path.of("/animals/monkey/ears.png"),
+Path.of("/animals/wolf/ears.png")));
+```
+
+Since snake is a symbolic link to cobra, the first example outputs true.
+In the second example, the paths refer to different files, so false is
+printed.
+
+Sometimes you want to compare the contents of the file rather than
+whether it is physically the same file. For example, we could have two
+files with text hello. The mismatch() method was introduced in Java 12
+to help us out here. It takes two Path objects as input. The method returns
+-1 if the files are the same; otherwise, it returns the index of the first
+position in the file that differs.
+
+```java
+System.out.println(Files.mismatch(
+Path.of("/animals/monkey.txt"),
+Path.of("/animals/wolf.txt")));
+```
+
+Suppose monkey.txt contains the name Harold and wolf.txt contains
+the name Howler. The previous code prints 1 in that case because the
+second position is different, and we use zero-based indexing in Java.
+Given those values, what do you think this code prints?
+
+```java
+System.out.println(Files.mismatch(
+Path.of("/animals/wolf.txt"),
+Path.of("/animals/monkey.txt")));
+```
+
+The answer is the same as the previous example. The code prints 1 again.
+The mismatch() method is symmetric and returns the same result
+regardless of the order of the parameters.
+
 # I/O Streams
 
 ### Understanding I/O Stream Fundamentals
