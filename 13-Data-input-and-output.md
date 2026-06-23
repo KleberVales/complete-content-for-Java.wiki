@@ -786,7 +786,209 @@ chapter.
 
 ### Using I/O Streams
 
+I/O streams are all about reading/writing data, so it shouldn’t be a surprise
+that the most important methods are read() and write(). Both
+InputStream and Reader declare a read() method to read byte data
+from an I/O stream. Likewise, OutputStream and Writer both define a
+write() method to write a byte to the stream.
+
+The following copyStream() methods show an example of reading all of
+the values of an InputStream and Reader and writing them to an
+OutputStream and Writer, respectively. In both examples, -1 is used to
+indicate the end of the stream.
+
+```java
+void copyStream(InputStream in, OutputStream out) throws
+IOException {
+
+    int b;
+
+    while ((b = in.read()) != -1) {
+       out.write(b);
+    } 
+
+}
+void copyStream(Reader in, Writer out) throws
+IOException {
+
+    int b;
+
+    while ((b = in.read()) != -1) {
+        out.write(b);
+    }
+}
+```
+
+Hold on. We said we are reading and writing bytes, so why do the
+methods use int instead of byte? Remember, the byte data type has a
+range of 256 characters. They needed an extra value to indicate the end of
+an I/O stream. The authors of Java decided to use a larger data type, int,
+so that special values like -1 would indicate the end of an I/O stream. The
+output stream classes use int as well, to be consistent with the input
+stream classes.
+
+Reading and writing one byte at a time isn’t a particularly efficient way of
+doing this. Luckily, there are overloaded methods for reading and writing
+multiple bytes at a time. The offset and length values are applied to
+the array itself. For example, an offset of 3 and length of 5 indicates
+that the stream should read up to five bytes/characters of data and put
+them into the array starting with position 3. Let’s look at an example:
+
+```java
+10: void copyStream(InputStream in, OutputStream out)throws IOException {
+11:    int batchSize = 1024;
+12:    var buffer = new byte[batchSize];
+13:    int lengthRead;
+14:    while ((lengthRead = in.read(buffer, 0, batchSize))> 0) {
+15:        out.write(buffer, 0, lengthRead);
+16:        out.flush();
+17:    }
+```
+
+Instead of reading the data one byte at a time, we read and write up to
+1024 bytes at a time on lines 14–15. The return value lengthRead is
+critical for determining whether we are at the end of the stream and
+knowing how many bytes we should write into our output stream.
+
+Equivalent methods exist on Reader and Writer, but they use char
+rather than byte, making the equivalent copyStream() method very
+similar.
+
+The previous example makes reading and writing a file look like a lot to
+think about. That’s because it uses only low-level I/O streams. Let’s try
+again using high-level streams.
+
+```java
+26: void copyTextFile(File src, File dest) throws IOException {
+27:     try (var reader = new BufferedReader(new FileReader(src));
+28:         var writer = new BufferedWriter(new FileWriter(dest))) {
+29:            String line = null;
+30:            while ((line = reader.readLine()) != null) {
+31:                writer.write(line);
+32:                writer.newLine();
+33: } } }
+```
+
+The key is to choose the most useful high-level classes. In this case, we
+are dealing with a File, so we want to use a FileReader and
+FileWriter. Both classes have constructors that can take either a
+String representing the location or a File directly.
+
+If the source file does not exist, a FileNotFoundException, which
+inherits IOException, will be thrown. If the destination file already
+exists, this implementation will overwrite it. We can pass an optional
+boolean second parameter to FileWriter for an append flag if we want
+to change this behavior.
+
+We also chose to use a BufferedReader and BufferedWriter so we
+can read a whole line at a time. This gives us the benefits of reading
+batches of characters on line 30 without having to write custom logic.
+Line 31 writes out the whole line of data at once. Since reading a line
+strips the line breaks, we add those back on line 32. Lines 27 and 28
+demonstrate chaining constructors. The try-with-resources takes care of
+closing all the objects in the chain.
+
+Now imagine that we wanted byte data instead of characters. We would
+need to choose different high-level classes: BufferedInputStream,
+BufferedOutputStream, FileInputStream, and FileOuputStream.
+We would call readAllBytes() instead of readLine() and store the
+result in a byte[] instead of a String. Finally, we wouldn’t need to
+handle new lines since the data is binary.
+
+We can do a little better than BufferedOutputStream and
+BufferedWriter by using a PrintStream and PrintWriter. These
+classes contain four key methods. The print() and println() methods
+print data with and without a new line, respectively. There are also the
+format() and printf() methods, which we describe in the section on
+user interactions.
+
+```java
+void copyTextFile(File src, File dest) throws IOException {
+
+   try (var reader = new BufferedReader(new FileReader(src));
+      var writer = new PrintWriter(new FileWriter(dest))) {
+          String line = null;
+          while ((line = reader.readLine()) != null)
+          writer.println(line);
+    }
+}
+```
+While we used a String, there are numerous overloaded versions of
+println(), which take everything from primitives and String values to
+objects. Under the covers, these methods often just perform
+String.valueOf().
+
 ### Enhancing with Files
+
+The NIO.2 APIs provide even easier ways to read and write a file using
+the Files class. Let’s start by looking at three ways of copying a file by
+reading in the data and writing it back:
+
+```java
+private void copyPathAsString(Path input, Path output)
+throws IOException {
+   String string = Files.readString(input);
+   Files.writeString(output, string);
+} 
+private void copyPathAsBytes(Path input, Path output)
+throws IOException {
+   byte[] bytes = Files.readAllBytes(input);
+   Files.write(output, bytes);
+}
+private void copyPathAsLines(Path input, Path output)
+throws IOException {
+   List<String> lines = Files.readAllLines(input);
+   Files.write(output, lines);
+}
+```
+
+That’s pretty concise! You can read a Path as a String, a byte array, or
+a List. Be aware that the entire file is read at once for all three of these,
+thereby storing all of the contents of the file in memory at the same time.
+If the file is significantly large, you may trigger an OutOfMemoryError
+when trying to load all of it into memory. Luckily, there is an alternative.
+This time, we print out the file as we read it.
+
+```java
+private void readLazily(Path path) throws IOException {
+   try (Stream<String> s = Files.lines(path)) {
+      s.forEach(System.out::println);
+   }
+}
+```
+
+Now the contents of the file are read and processed lazily, which means
+that only a small portion of the file is stored in memory at any given time.
+Taking things one step further, we can leverage other stream methods for
+a more powerful example.
+
+```java
+try (var s = Files.lines(path)) {
+   s.filter(f -> f.startsWith("WARN:"))
+   .map(f -> f.substring(5))
+   .forEach(System.out::println);
+}
+```
+
+This sample code searches a log for lines that start with WARN:, outputting
+the text that follows. Assuming that the input file sharks.log is as
+follows:
+
+```text
+INFO:Server starting
+DEBUG:Processes available = 10
+WARN:No database could be detected
+DEBUG:Processes available reset to 0
+WARN:Performing manual recovery
+INFO:Server successfully started
+```
+
+Then the sample output would be the following:
+
+```text
+No database could be detected
+Performing manual recovery
+```
 
 ### Combining with newBufferedReader() and newBufferedWriter()
 
