@@ -187,9 +187,11 @@ java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 
 # 7. Comparing Types of Modules
 
-- Named Modules
-- Automatic Modules
-- Unnamed Modules
+## 7.1 Named Modules
+
+## 7.2 Automatic Modules
+
+## 7.3 Unnamed Modules
 
 # 8. Migrating an Application
 
