@@ -103,7 +103,7 @@ javac -p mods -d feeding feeding/zoo/animal/feeding/Task.java feeding/*.java
 | Directory for class files | -d <dir> | n/a |
 | Module path | -p <path> |--module-path <path> |
 
-### Running Our First Module
+## 2.3 Running Our First Module
 
 <img width="950" height="220" alt="Captura de tela 2026-06-19 083757" src="https://github.com/user-attachments/assets/91b2ffca-d234-43f3-be30-c3a336392fd3" />
 
@@ -122,7 +122,7 @@ java -p feeding -m zoo.animal.feeding/zoo.animal.feeding.Task
 | Module name | -m <name> | --module <name> |
 | Module path | -p <path> | --module-path <path> |
 
-### Packaging Our First Module
+## 2.4 Packaging Our First Module
 
 Example:
 
@@ -142,7 +142,8 @@ java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 
 -C -> changes the directory before adding files.
 
-# 3. Multiple Modules
+
+# 3. Updating Our Example for Multiple Modules
 
 ## 3.1 Updating the Feeding Module
 
@@ -153,6 +154,16 @@ java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 ## 3.4 Creating the Staff Module
 
 # 4. Diving into the Module Declaration
+
+## 4.1 Exporting a Package
+
+## 4.2 Requiring a Module Transitively
+
+## 4.3 Effects of requires transitive
+
+## 4.4 Duplicate requires Statements
+
+## 4.5 Opening a Package
 
 - exports
 - requires
@@ -175,7 +186,27 @@ java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 
 ## 6.1 Identifying Built-in Modules
 
-## 6.2 Comands
+## 6.2 Getting Details with java
+
+### 6.2.1 Describing a Module
+
+### 6.2.2 Listing Available Modules
+
+### 6.2.3 Showing Module Resolution
+
+## 6.3 Describing with jar
+
+## 6.4 Learning About Dependencies with jdeps
+
+## 6.5 Using the --jdk-internals Flag
+
+## 6.6 Using Module Files with jmod
+
+## 6.7 Creating Java Runtime Images with jlink
+
+## 6.8 Creating Self-Contained Java Applications with jpackage
+
+## 6.9 Comands
 
 - java: Describing a Module; Listing Available Modules; Showing Module Resolution
 - jar
