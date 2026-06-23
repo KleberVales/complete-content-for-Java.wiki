@@ -371,6 +371,28 @@ var p3 = Path.of("../../fish.txt");
 System.out.println(p3.normalize()); // ../../fish.txt
 ```
 
+The first two examples apply the path symbols to remove the
+redundancies, but what about the last one? That is as simplified as it can
+be. The normalize() method does not remove all of the path symbols,
+only the ones that can be reduced.
+
+The normalize() method also allows us to compare equivalent paths.
+Consider the following example:
+
+```java
+var p1 = Path.of("/pony/../weather.txt");
+var p2 = Path.of("/weather.txt");
+System.out.println(p1.equals(p2));// false
+System.out.println(p1.normalize().equals(p2.normalize()));// true
+```
+
+The equals() method returns true if two paths represent the same
+value. In the first comparison, the path values are different. In the second
+comparison, the path values have both been reduced to the same
+normalized value, /weather.txt. This is the primary function of the
+normalize() method: to allow us to better compare different paths.
+
+
 ### Retrieving the Real File System Path
 
 While working with theoretical paths is useful, sometimes you want to
