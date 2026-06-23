@@ -604,7 +604,7 @@ The answer is the same as the previous example. The code prints 1 again.
 The mismatch() method is symmetric and returns the same result
 regardless of the order of the parameters.
 
-# I/O Streams
+# 3. I/O Streams
 
 ### Understanding I/O Stream Fundamentals
 
@@ -782,7 +782,7 @@ chapter.
 | `PrintStream` | High | Writes formatted representations of Java objects to binary stream |
 | `PrintWriter` | High | Writes formatted representations of Java objects to character stream |
 
-# Reading and Writing Files
+# 4. Reading and Writing Files
 
 ### Using I/O Streams
 
@@ -1014,7 +1014,7 @@ although it’s a lot easier to use the factory method. The first method,
 newBufferedReader(), reads the file specified at the Path location
 using a BufferedReader object.
 
-# Serializing Data
+# 5. Serializing Data
 
 Throughout this book, we have been managing our data model using
 classes, so it makes sense that we would want to save these objects
@@ -1358,7 +1358,7 @@ an additional instance variable. The code to serialize and deserialize
 remains the same. We can even still cast to Chimpanzee because this is a
 subclass.
 
-# Interacting with Users
+# 6. Interacting with Users
 
 ### Printing Data to the User
 
@@ -1571,27 +1571,27 @@ The first feature improves security by not showing the password on the
 screen if someone happens to be sitting next to you. The second feature
 involves preventing passwords from entering the String pool.
 
-# Working with Advanced APIs
+# 7. Working with Advanced APIs
 
-## Manipulating Input Streams
-### Marking Data
-### Skipping Data
+## 7.1 Manipulating Input Streams
+### 7.1.1 Marking Data
+### 7.1.2 Skipping Data
 
-## Discovering File Attributes
-### Checking for Symbolic Links
-### Checking File Accessibility
+## 7.2 Discovering File Attributes
+### 7.2.1 Checking for Symbolic Links
+### 7.2.2 Checking File Accessibility
 
-## Improving Attribute Access
-### Understanding Attribute and View Types
-### Retrieving Attributes
-### Modifying Attributes
+## 7.3 Improving Attribute Access
+### 7.3.1 Understanding Attribute and View Types
+### 7.3.2 Retrieving Attributes
+### 7.3.3 Modifying Attributes
 
-## Traversing a Directory Tree
-### Selecting a Search Strategy
-### Walking a Directory
-### Applying a Depth Limit
-### Avoiding Circular Paths
-### Searching a Directory
+## 7.4 Traversing a Directory Tree
+### 7.4.1 Selecting a Search Strategy
+### 7.4.2 Walking a Directory
+### 7.4.3 Applying a Depth Limit
+### 7.4.4 Avoiding Circular Paths
+### 7.4.5 Searching a Directory
 
 ---
 
