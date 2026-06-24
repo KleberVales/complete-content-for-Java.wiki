@@ -1,66 +1,57 @@
-# Returning an Optional
+# 1. Returning an Optional
 
-### Creating an Optional
+## 1.1 Creating an Optional
+## 1.2 Dealing with an Empty Optional
 
-### Dealing with an Empty Optional
+# 2. Using Streams
 
-# Using Streams
+## 2.1 Understanding the Pipeline Flow
+## 2.2 Creating Stream Sources
 
-### Understanding the Pipeline Flow
+### 2.2.1 Creating Finite Streams
+### 2.2.2
 
-### Creating Stream Sources
+## 2.3 Using Common Terminal Operations
 
-- Creating Finite Streams
-- Creating Infinite Streams
+### 2.3.1 Counting
+### 2.3.2 Finding the Minimum and Maximum
+### 2.3.3 Finding a Value
+### 2.3.4 Matching
+### 2.3.5 Iterating
+### 2.3.6 Reducing
+### 2.3.7 Collecting
 
-### Using Common Terminal Operations
+## 2.4 Using Common Intermediate Operations
 
-- Counting
-- Finding the Minimum and Maximum
-- Finding a Value
-- Matching
-- Iterating
-- Reducing
-- Collecting
+### 2.4.1 Filtering
+### 2.4.2 Removing Duplicates
+### 2.4.3 Restricting by Position
+### 2.4.4 Mapping
+### 2.4.5 Using flatMap
+### 2.4.6 Sorting
+### 2.4.7 Taking a Peek
 
-### Using Common Intermediate Operations
+## 2.5 Putting Together the Pipeline
 
-- Filtering
-- Removing Duplicates
-- Restricting by Position
-- Mapping
-- Using flatMap
-- Sorting
-- Taking a Peek
-- Putting Together the Pipeline
+# 3. Working with Primitive Streams
 
-# Working with Primitive Streams
+## 3.1 Creating Primitive Streams
+## 3.2 Mapping Streams
+## 3.3 Using Optional with Primitive Streams
+## 3.4 Summarizing Statistics
 
-### Creating Primitive Streams
+# 4. Working with Advanced Stream Pipeline Concepts
 
-### Mapping Streams
+## 4.1 Linking Streams to the Underlying Data
+## 4.2 Chaining Optionals
+## 4.3 Collecting Results
+## 4.4 Using Basic Collectors
+## 4.5 Collecting into Maps
+## 4.6 Grouping, Partitioning, and Mapping
+## 4.7 Teeing Collectors
+## 4.8 Using a Spliterator
 
-### Using Optional with Primitive Streams
 
-### Summarizing Statistics
-
-# Working with Advanced Stream Pipeline Concepts
-
-### Linking Streams to the Underlying Data
-
-### Chaining Optionals
-
-### Collecting Results
-
-### Using Basic Collectors
-
-### Collecting into Maps
-
-### Grouping, Partitioning, and Mapping
-
-### Teeing Collectors
-
-### Using a Spliterator
 
 
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
@@ -68,22 +59,22 @@
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
-# Returning an Optional
+# 1. Returning an Optional
 
-### Creating an Optional
+## 1.1 Creating an Optional
 
-### Dealing with an Empty Optional
+## 1.2 Dealing with an Empty Optional
 
-# Using Streams
+# 2. Using Streams
 
-### Understanding the Pipeline Flow
+## 2.1 Understanding the Pipeline Flow
 
-### Creating Stream Sources
+## 2.2 Creating Stream Sources
 
 - Creating Finite Streams
 - Creating Infinite Streams
 
-### Using Common Terminal Operations
+## 2.3 Using Common Terminal Operations
 
 - Counting
 - Finding the Minimum and Maximum
@@ -96,7 +87,7 @@ public void forEach(Consumer<? super T> action)
 - Reducing
 - Collecting
 
-### Using Common Intermediate Operations
+## 2.4 Using Common Intermediate Operations
 
 - Filtering
 - Removing Duplicates
