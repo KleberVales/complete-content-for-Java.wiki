@@ -62,58 +62,48 @@
 # 1. Returning an Optional
 
 ## 1.1 Creating an Optional
-
 ## 1.2 Dealing with an Empty Optional
 
 # 2. Using Streams
 
 ## 2.1 Understanding the Pipeline Flow
-
 ## 2.2 Creating Stream Sources
 
-- Creating Finite Streams
-- Creating Infinite Streams
+### 2.2.1 Creating Finite Streams
+### 2.2.2
 
 ## 2.3 Using Common Terminal Operations
 
-- Counting
-- Finding the Minimum and Maximum
-- Finding a Value
-- Matching
-- Iterating
-
-public void forEach(Consumer<? super T> action)
-
-- Reducing
-- Collecting
+### 2.3.1 Counting
+### 2.3.2 Finding the Minimum and Maximum
+### 2.3.3 Finding a Value
+### 2.3.4 Matching
+### 2.3.5 Iterating
+### 2.3.6 Reducing
+### 2.3.7 Collecting
 
 ## 2.4 Using Common Intermediate Operations
 
-- Filtering
-- Removing Duplicates
-- Restricting by Position
-- Mapping
-- Using flatMap
-- Sorting
-- Taking a Peek
+### 2.4.1 Filtering
+### 2.4.2 Removing Duplicates
+### 2.4.3 Restricting by Position
+### 2.4.4 Mapping
+### 2.4.5 Using flatMap
+### 2.4.6 Sorting
+### 2.4.7 Taking a Peek
 
-public Stream<T> peek(Consumer<? super T> action)
+## 2.5 Putting Together the Pipeline
 
-- Putting Together the Pipeline
+# 3. Working with Primitive Streams
 
-# Working with Primitive Streams
+## 3.1 Creating Primitive Streams
+## 3.2 Mapping Streams
+## 3.3 Using Optional with Primitive Streams
+## 3.4 Summarizing Statistics
 
-### Creating Primitive Streams
+# 4. Working with Advanced Stream Pipeline Concepts
 
-### Mapping Streams
-
-### Using Optional with Primitive Streams
-
-### Summarizing Statistics
-
-# Working with Advanced Stream Pipeline Concepts
-
-### Linking Streams to the Underlying Data
+## 4.1 Linking Streams to the Underlying Data
 
 What do you think this outputs?
 
@@ -133,7 +123,7 @@ streams are lazily evaluated. This means the stream isn’t created on line
 needed. On line 29, the List gets a new element. On line 30, the stream
 pipeline sees three elements when it runs giving us that count.
 
-### Chaining Optionals
+## 4.2 Chaining Optionals
 
 By now, you are familiar with the benefits of chaining operations in a
 stream pipeline. A few of the intermediate operations for streams are
@@ -235,7 +225,7 @@ This one works because flatMap removes the unnecessary layer. In other
 words, it flattens the result. Chaining calls to flatMap() is useful when
 you want to transform one Optional type to another.
 
-### Collecting Results
+## 4.3 Collecting Results
 
 You’re almost finished learning about streams. The last topic builds on
 what you’ve learned so far to group the results. Early in the chapter, you
@@ -277,7 +267,7 @@ generic types for simplicity.
 | toMap(Function k, Function v, BinaryOperator m, Supplier s) | Creates map using functions to map keys, values, optional merge function, and optional map type supplier | Map |
 
 
-### Using Basic Collectors
+## 4.4 Using Basic Collectors
 
 Luckily, many of these collectors work the same way. Let’s look at an
 example:
@@ -338,7 +328,7 @@ written Collectors.toSet(), instead.
 At this point, you should be able to use all of the Collectors in Table except groupingBy(), mapping(), partitioningBy(),
 toMap(), and teeing().
 
-### Collecting into Maps
+## 4.5 Collecting into Maps
 
 Code using Collectors involving maps can get quite long. We will
 build it up slowly. Make sure that you understand each example before
@@ -421,7 +411,7 @@ This time we get the type that we specified. With us so far? This code is
 long but not particularly complicated. We did promise you that the code
 would be long!
 
-### Grouping, Partitioning, and Mapping
+## 4.6 Grouping, Partitioning, and Mapping
 
 Great job getting this far. The exam creators like asking about
 groupingBy() and partitioningBy(), so make sure you understand
@@ -579,9 +569,9 @@ The code does the same thing as in the previous example. This means it is
 important to recognize the collector names because you might not have
 the Collectors class name to call your attention to it.
 
-### Teeing Collectors
+## 4.7 Teeing Collectors
 
-### Using a Spliterator
+## 4.8 Using a Spliterator
 
 ---
 
