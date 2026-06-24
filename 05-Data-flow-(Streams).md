@@ -571,7 +571,128 @@ the Collectors class name to call your attention to it.
 
 ## 4.7 Teeing Collectors
 
+Suppose you want to return two things. As we’ve learned, this is
+problematic with streams because you only get one pass. The summary
+statistics are good when you want those operations. Luckily, you can use
+teeing() to return multiple values of your own.
+
+First, define the return type. We use a record here:
+
+```java
+record Separations(String spaceSeparated, String commaSeparated) {}
+```
+
+Now we write the stream. As you read, pay attention to the number of
+Collectors:
+
+```java
+var list = List.of("x", "y", "z");
+Separations result = list.stream()
+   .collect(Collectors.teeing(
+       Collectors.joining(" "),
+       Collectors.joining(","),
+(s, c) -> new Separations(s, c)));
+System.out.println(result);
+```
+
+When executed, the code prints the following:
+
+```bash
+Separations[spaceSeparated=x y z, commaSeparated=x,y,z]
+```
+
+There are three Collectors in this code. Two of them are for joining()
+and produce the values we want to return. The third is teeing(), which
+combines the results into the single object we want to return. This way,
+Java is happy because only one object is returned, and we are happy
+because we don’t have to go through the stream twice.
+
 ## 4.8 Using a Spliterator
+
+Suppose you buy a bag of food so two children can feed the animals at the
+petting zoo. To avoid arguments, you have come prepared with an extra
+empty bag. You take roughly half the food out of the main bag and put it
+into the bag you brought from home. The original bag still exists with the
+other half of the food.
+
+A Spliterator provides this level of control over processing. It starts
+with a Collection or a stream—that is your bag of food. You call
+trySplit() to take some food out of the bag. The rest of the food stays
+in the original Spliterator object.
+
+The characteristics of a Spliterator depend on the underlying data
+source. A Collection data source is a basic Spliterator. By contrast,
+when using a Stream data source, the Spliterator can be parallel or
+even infinite. The Stream itself is executed lazily rather than when the
+Spliterator is created.
+
+Implementing your own Spliterator can get complicated and is
+conveniently not on the exam. You do need to know how to work with
+some of the common methods declared on this interface. The simplified
+methods you need to know are in Table.
+
+**Spliterator methods**
+| Method | Description |
+|---|---|
+| Spliterator<T> trySplit() | Returns Spliterator containing ideally half of the data, which is removed from the current Spliterator. This method can be called multiple times and will eventually return null when data is no longer splittable. |
+| void forEachRemaining(Consumer<T> c) | Processes remaining elements in Spliterator. |
+| boolean tryAdvance(Consumer<T> c) | Processes a single element from Spliterator if any remain. Returns whether element was processed. |
+
+Now let’s look at an example where we divide the bag into three:
+
+```java
+12: var stream = List.of("bird-", "bunny-", "cat-", "dog-", "fish-", "lamb-",
+13: "mouse-");
+14: Spliterator<String> originalBagOfFood = stream.spliterator();
+15: Spliterator<String> emmasBag = originalBagOfFood.trySplit();
+16: emmasBag.forEachRemaining(System.out::print); //bird-bunny-cat-
+17:
+18: Spliterator<String> jillsBag = originalBagOfFood.trySplit();
+19: jillsBag.tryAdvance(System.out::print); //
+dog-
+20: jillsBag.forEachRemaining(System.out::print); //fish-
+21:
+22:originalBagOfFood.forEachRemaining(System.out::print); // lamb-mouse-
+
+```
+
+On lines 12 and 13, we define a List. Lines 14 and 15 create two
+Spliterator references. The first is the original bag, which contains all
+seven elements. The second is our split of the original bag, putting
+roughly half of the elements at the front into Emma’s bag. We then print
+the three contents of Emma’s bag on line 16.
+
+Our original bag of food now contains four elements. We create a new
+Spliterator on line 18 and put the first two elements into Jill’s bag. We
+use tryAdvance() on line 19 to output a single element, and then line 20
+prints all remaining elements (just one left!).
+
+We started with seven elements, removed three, and then removed two
+more. This leaves us with two elements in the original bag created on line
+14. These two items are output on line 22.
+
+Now let’s try an example with a Stream. This is a complicated way to
+print out 123:
+
+```java
+var originalBag = Stream.iterate(1, n -> ++n)
+   .spliterator();
+Spliterator<Integer> newBag = originalBag.trySplit();
+newBag.tryAdvance(System.out::print); // 1
+newBag.tryAdvance(System.out::print); // 2
+newBag.tryAdvance(System.out::print); // 3
+```
+
+You might have noticed that this is an infinite stream. No problem! The
+Spliterator recognizes that the stream is infinite and doesn’t attempt to
+give you half. Instead, newBag contains a large number of elements. We
+get the first three since we call tryAdvance() three times. It would be a
+bad idea to call forEachRemaining() on an infinite stream!
+
+Note that a Spliterator can have a number of characteristics such as
+CONCURRENT, ORDERED, SIZED, and SORTED. You will only see a
+straightforward Spliterator on the exam. For example, our infinite
+stream was not SIZED.
 
 ---
 
