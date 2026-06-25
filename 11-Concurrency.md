@@ -84,6 +84,143 @@
 
 ---
 
+# 1. Introducing Threads
+
+## 1.1 Comparing to Virtual Threads
+
+## 1.2 Understanding Thread Concurrency
+
+The property of executing multiple threads and processes at the same time is referred to as concurrency. A thread scheduler determines which threads
+should be currently executing. For example, a thread scheduler may employ a round-robin schedule in which each available thread receives an equal number of CPU cycles with which to execute, with threads visited in a circular order.
+
+When a thread’s allotted time is complete but the thread has not finished processing, a context switch occurs. A context switch is the process of storing a thread’s current state and later restoring the state of the thread to continue execution. Since there’s a cost to context switch due to lost time and having to reload a thread’s state, intelligent thread schedulers do their best to minimize the number of context switches while keeping an application running smoothly.
+
+Finally, a thread can interrupt or supersede another thread if it has a higher thread priority. A thread priority is a numeric value associated with
+a thread that the thread scheduler considers when determining which threads should execute. The priority can be set from 1 (Thread.MIN_PRIORITY) to 10 (Thread.MAX_PRIORITY), either before a thread is started or while it is running.
+
+```java
+var thread1 = new Thread(() -> System.out.print("Super Important"));
+thread1.setPriority(Thread.MAX_PRIORITY);
+thread1.start();
+
+var thread2 = new Thread(() -> System.out.print("Less Important"));
+thread2.start();
+thread2.setPriority(2);
+```
+
+Note that thread priority is just a suggestion and the JVM does not guarantee the order that the threads will execute. For example, if there are
+enough thread resources available for all processes, then all threads will run at the same time.
+
+
+## 1.3 Creating a Thread
+
+Creating and starting a Thread
+
+| Code | Type | Description |
+|---|---|---|
+| `var builder = Thread.ofPlatform();`<br>`Thread thread =`<br>`builder.start(runnable);` | Platform | Factory |
+| `var builder = Thread.ofVirtual();`<br>`Thread thread =`<br>`builder.start(runnable);` | Virtual | Factory |
+| `Thread thread = new Thread(runnable);`<br>`thread.start();` | Platform | Constructor |
+
+## 1.4 Working with Daemon Threads
+
+## 1.5 Managing a Thread’s Life Cycle
+
+# 2. Concurrency API
+
+Java includes the java.util.concurrent package. The Concurrency API includes the ExecutorService interface, which defines services that create and manage threads.
+
+## 2.1 Introducing the Single-Thread Executor
+
+The Concurrency API includes the Executors factory class that can be used to create instances of the ExecutorService object.
+
+```java
+try (ExecutorService service = Executors.newSingleThreadExecutor()) {
+    System.out.println("begin");
+    service.execute(printInventory);
+    service.execute(printRecords);
+    service.execute(printInventory);
+    System.out.println("end");
+}
+```
+
+## 2.2 Submitting Tasks
+
+**ExecutorService methods**
+| Method name | Description |
+|---|---|
+| `void execute(Runnable command)` | Executes Runnable task at some point in future. |
+| `Future<?> submit(Runnable task)` | Executes Runnable task at some point in future and returns Future representing task. |
+| `<T> Future<T> submit(Callable<T> task)` | Executes Callable task at some point in future and returns Future representing pending results of task. |
+| `<T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> tasks)` | Executes given tasks and waits for all tasks to complete. Returns List of Future instances in the same order in which they were in original collection. |
+| `<T> T invokeAny(Collection<? extends Callable<T>> tasks)` | Executes given tasks and waits for at least one to complete. |
+
+## 2.3 Waiting for Results
+
+## 2.4 Investigating Callable
+
+## 2.5 Shutting Down a Thread Executor
+
+## 2.6 Scheduling Tasks
+
+## 2.7 Increasing Concurrency with Pools
+
+# 3. Identifying Threading Problems
+
+## 3.1 Liveness
+
+### 3.1.1 Deadlock
+### 3.1.2 Livelock
+### 3.1.3 Starvation
+
+## 3.2 Race Conditions
+
+# 4. Thread-Safe Code
+
+## 4.1 Understanding Thread-Safety
+
+## 4.2 Protecting Data with Atomic Classes
+
+## 4.3 Improving Access with synchronized Blocks
+
+## 4.4 Synchronizing Methods
+
+## 4.5 Lock Framework
+
+### 4.5.1 Applying a ReentrantLock
+### 4.5.2 Attempting to Acquire a Lock
+### 4.5.3 Acquiring the Same Lock Twice
+
+## 4.6 Orchestrating Tasks with a CyclicBarrier
+
+# 5. Concurrent Collections
+
+## 5.1 Understanding Memory Consistency Errors
+
+## 5.2 Working with Concurrent Classes
+
+## 5.3 Obtaining Synchronized Collections
+
+# 6. Parallel Streams
+
+## 6.1 Creating Parallel Streams
+
+## 6.2 Performing a Parallel Decomposition
+
+## 6.3 Processing Parallel Reductions
+
+## 6.4 Performing Order-Based Tasks
+
+## 6.5 Combining Results with reduce()
+
+## 6.6 Combining Results with collect()
+
+## 6.7 Performing a Parallel Reduction on a Collector
+
+
+
+
+
 # Threads
 
 ### Introducing Threads
