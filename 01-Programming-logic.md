@@ -393,9 +393,81 @@ var secondCall = SeasonWithVisitors.SUMMER; // Doesn't print anything
 System.out.print("end");
 ```
 
+This program prints the following:
+
+begin,constructing,constructing,constructing,constructing,middle,end
+
+If the SeasonWithVisitors enum was used earlier in the program (and
+therefore initialized sooner), then the line that declares the firstCall
+variable would not print anything.
+
 
 ## 5.7 Writing Enum Methods
 
+Like a class, an enum can contain static and instance methods. An
+enum can even implement an interface as we saw on lines 21–22 of our
+SeasonWithVisitors enum. We include the @Override annotation on
+line 31 to make it clear it is an inherited method.
+
+How do we call an enum instance method? That’s easy, too: we just use
+the enum value followed by the method call.
+
+```java
+SeasonWithVisitors.SUMMER.printVisitors();
+```
+
+Sometimes you want to define different methods for each enum. For
+example, our zoo has different seasonal hours. It is cold and gets dark
+early in the winter. We can keep track of the hours through instance
+variables, or we can let each enum value manage hours itself.
+
+```java
+public enum SeasonWithTimes {
+    WINTER {
+        public String getHours() { return "10am-3pm"; }
+    },
+    SPRING {
+        public String getHours() { return "9am-5pm"; }
+    },
+    SUMMER {
+        public String getHours() { return "9am-7pm"; }
+    },
+    FALL {
+        public String getHours() { return "9am-5pm"; }
+    };
+    public abstract String getHours();
+}
+```
+
+What’s going on here? It looks like we created an abstract class and a
+bunch of tiny subclasses. In a way, we are. The enum itself has an
+abstract method. This means that each and every enum value is
+required to implement this method. If we forget to implement the method
+for one of the values, we get a compiler error:
+
+The enum constant WINTER must implement the abstract
+method getHours()
+
+But what if we don’t want each and every enum value to have a method?
+No problem. We can create an implementation for all values and override
+it only for the special cases.
+
+```java
+public enum SeasonWithTimes {
+    WINTER {
+        public String getHours() { return "10am-3pm"; }
+    },
+    SUMMER {
+        public String getHours() { return "9am-7pm"; }
+    },
+    SPRING, FALL;
+
+    public String getHours() { return "9am-5pm"; }
+}
+```
+
+This looks better. We only code the special cases and let the others use the
+enum-provided implementation.
 
 # 6. Records
 
