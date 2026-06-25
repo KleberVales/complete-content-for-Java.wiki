@@ -626,11 +626,11 @@ regardless of the order of the parameters.
 
 # 3. I/O Streams
 
-### Understanding I/O Stream Fundamentals
+## 3.1 Understanding I/O Stream Fundamentals
 
-### Storing Data as Bytes
+## 3.2 Storing Data as Bytes
 
-### Byte Streams vs. Character Streams
+## 3.3 Byte Streams vs. Character Streams
 
 The java.io API defines two sets of I/O stream classes for reading and
 writing I/O streams: byte I/O streams and character I/O streams. We use
@@ -668,7 +668,7 @@ character, such as UTF-16. For the exam, you don’t need to memorize the
 character encodings, but you should be familiar with the names.
 
 
-### Input vs. Output Streams
+## 3.4 Input vs. Output Streams
 
 Most InputStream classes have a corresponding OutputStream class,
 and vice versa. For example, the FileOutputStream class writes data
@@ -686,7 +686,7 @@ the PrintStream is an OutputStream that has no corresponding
 InputStream class. It also does not have Output in its name. We discuss
 these classes later in this chapter.
 
-### Low-Level vs. High-Level Streams
+## 3.5 Low-Level vs. High-Level Streams
 
 Another way that you can familiarize yourself with the java.io API is
 by segmenting I/O streams into low-level and high-level streams.
@@ -735,7 +735,7 @@ improve performance. Finally, the entire object is wrapped by another
 high-level ObjectInputStream, which allows us to interpret the data as
 a Java object.
 
-### Stream Base Classes
+## 3.6 Stream Base Classes
 
 The java.io library defines four abstract classes that are the parents of
 all I/O stream classes defined within the API: InputStream,
@@ -776,7 +776,7 @@ their names. The PrintWriter class is also special in that it can take an
 OutputStream or a Writer. We’ll cover PrintWriter more later in the
 chapter.
 
-### Decoding I/O Class Names
+## 3.7 Decoding I/O Class Names
 
 **The java.io abstract stream base classes**
 | Class name | Description |
@@ -804,7 +804,7 @@ chapter.
 
 # 4. Reading and Writing Files
 
-### Using I/O Streams
+## 4.1 Using I/O Streams
 
 I/O streams are all about reading/writing data, so it shouldn’t be a surprise
 that the most important methods are read() and write(). Both
@@ -938,7 +938,7 @@ println(), which take everything from primitives and String values to
 objects. Under the covers, these methods often just perform
 String.valueOf().
 
-### Enhancing with Files
+## 4.2 Enhancing with Files
 
 The NIO.2 APIs provide even easier ways to read and write a file using
 the Files class. Let’s start by looking at three ways of copying a file by
@@ -1010,7 +1010,7 @@ No database could be detected
 Performing manual recovery
 ```
 
-### Combining with newBufferedReader() and newBufferedWriter()
+## 4.3 Combining with newBufferedReader() and newBufferedWriter()
 
 Sometimes you need to mix I/O streams and NIO.2. Conveniently, Files
 includes two convenience methods for getting I/O streams.
@@ -1061,7 +1061,7 @@ a Giraffe object to and from a giraffe.ser file.
 <img width="751" height="326" alt="Captura de tela 2026-06-23 152143" src="https://github.com/user-attachments/assets/0180a0c6-e7bb-448d-916f-a6a49e1fd602" />
 
 
-### Applying the Serializable Interface
+## 5.1 Applying the Serializable Interface
 
 To serialize an object using the I/O API, the object must implement the
 java.io.Serializable interface. The Serializable interface is a
@@ -1102,7 +1102,7 @@ the class is serialized. We discuss that in more detail next.
 
 - Externalizable
 
-### Marking Data transient
+## 5.2 Marking Data transient
 
 The transient modifier can be used for sensitive data of the class, like a
 password. There are other objects it does not make sense to serialize, like
@@ -1115,7 +1115,7 @@ its default Java values, such as 0.0 for double, or null for an object.
 You see examples of this shortly when we present the object stream
 classes.
 
-### Ensuring That a Class Is Serializable
+## 5.3 Ensuring That a Class Is Serializable
 
 Since Serializable is a marker interface, you might think there are no
 rules to using it. Not quite! Any process attempting to serialize an object
@@ -1157,7 +1157,7 @@ public class Fur implements Serializable {}
 
 ```
 
-### Storing Data with ObjectOutputStream and ObjectInputStream
+## 5.4 Storing Data with ObjectOutputStream and ObjectInputStream
 
 The ObjectInputStream class is used to deserialize an object, while the
 ObjectOutputStream is used to serialize an object. They are high-level
@@ -1251,7 +1251,7 @@ Gorilla class, this prints the following at runtime:
 [name=Ishmael, age=8, friendly=true]]
 ```
 
-### Understanding the Deserialization Creation Process
+## 5.5 Understanding the Deserialization Creation Process
 
 For the exam, you need to understand how a deserialized object is created.
 When you deserialize an object, the constructor of the serialized class, along
@@ -1380,7 +1380,7 @@ subclass.
 
 # 6. Interacting with Users
 
-### Printing Data to the User
+## 6.1 Printing Data to the User
 
 Java includes two PrintStream instances for providing information to
 the user: System.out and System.err. While System.out should be
@@ -1403,7 +1403,7 @@ working in an integrated development environment (IDE), they might
 print the System.err text in a different color. Finally, if the code is being
 run on a server, the System.err stream might write to a different log file.
 
-### Reading Input as an I/O Stream
+## 6.2 Reading Input as an I/O Stream
 
 The System.in returns an InputStream and is used to retrieve text
 input from the user. It is commonly wrapped with a BufferedReader via
@@ -1419,7 +1419,7 @@ When executed, this application first fetches text from the user until the
 user presses the Enter key. It then outputs the text the user entered to the
 screen.
 
-### Closing System Streams
+## 6.3 Closing System Streams
 
 You might have noticed that we never created or closed System.out,
 System.err, and System.in when we used them. In fact, these are the
@@ -1466,7 +1466,7 @@ It prints an exception at runtime. Unlike the PrintStream class, most
 InputStream implementations will throw an exception if you try to
 operate on a closed I/O stream.
 
-### Acquiring Input with Console
+## 6.4 Acquiring Input with Console
 
 The java.io.Console class is specifically designed to handle user
 interactions. After all, System.in and System.out are just raw streams,
@@ -1506,7 +1506,7 @@ result. The flush() is to ensure the output gets written. As you might
 have noticed, this example is similar to our earlier example of reading
 user input with System.in and System.out.
 
-### Obtaining Underlying I/O Streams
+## 6.5 Obtaining Underlying I/O Streams
 
 The Console class includes access to two streams for reading and writing
 data.
@@ -1521,7 +1521,7 @@ System.out directly, although they use character streams rather than
 byte streams. In this manner, they are more appropriate for handling text
 data.
 
-### Formatting Console Data
+## 6.6 Formatting Console Data
 
 In Chapter 4, you learned about the format() method on String; and in
 Chapter 11, “Exceptions and Localization,” you worked with formatting
@@ -1563,7 +1563,7 @@ It has 391 animals and employs 25 people
 The zoo spans 128.9 acres.
 ```
 
-### Reading Console Data
+## 6.7 Reading Console Data
 
 The Console class includes four methods for retrieving regular text data
 from the user.
