@@ -1326,6 +1326,12 @@ In other words, it is like a top-level class except for the following:
 
 - The enclosing class can refer to the fields and methods of the static nested class.
 
+### 9.2.1 Instantiating an Instance of an Static nested Class
+
+```java
+Outer.Inner inner = new Outer.Inner();
+```
+
 ## 9.3 Writing a Local Class
 
 A local class is a nested class defined within a method. Like local
