@@ -1265,6 +1265,18 @@ sealed classes and now records. Don’t worry; we’re covering them soon!
 
 # 9. Nested Classes
 
+A nested class is a class that is defined within another class. A nested class
+can come in one of four flavors, with all supporting instance and static
+variables as members.
+
+- Inner class: A non-static type defined at the member level of a class
+
+- Static nested class: A static type defined at the member level of a class
+
+- Local class: A class defined within a method body
+
+- Anonymous class: A special case of a local class that does not have a name
+
 ## 9.1 Declaring an Inner Class
 ## 9.2 Instantiating an Instance of an Inner Class
 ## 9.3 Referencing Members of an Inner Class
