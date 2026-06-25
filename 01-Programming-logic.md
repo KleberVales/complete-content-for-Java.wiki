@@ -1,48 +1,48 @@
 # Pseudocode
 
 
-# Classes
+# 1. Classes
 
-### - Variables
-### - Constructor
-### - Main method
-### - methods
-### - Initialization block
-### - Static Block
-### - Syncronized Block
-
-
-# Abstract classes
-
-### - Introducing Abstract Classes
-### - Declaring Abstract Methods
-### - Creating a Concrete Class
-### - Creating Constructors in Abstract Classes
-### - Spotting Invalid Declarations
-### - abstract and final Modifiers
-### - abstract and private Modifiers
+## 1.1 Variables
+## 1.2 Constructor
+## 1.3 Main method
+## 1.4 methods
+## 1.5 Initialization block
+## 1.6 Static Block
+## 1.7 Syncronized Block
 
 
-# Anonymous classes
+# 2. Abstract classes
 
-### - Defining an Anonymous Class
+## 2.1 Introducing Abstract Classes
+## 2.2 Declaring Abstract Methods
+## 2.3 Creating a Concrete Class
+## 2.4 Creating Constructors in Abstract Classes
+## 2.5 Spotting Invalid Declarations
+## 2.6 Abstract and final Modifiers
+## 2.7 Abstract and private Modifiers
 
 
-# Interface
+# 3. Anonymous classes
 
-### - Declaring and Using an Interface
-### - Extending an Interface
-### - Inheriting an Interface
-### - Mixing Class and Interface Keywords
-### - Inheriting Duplicate Abstract Methods
-### - Inserting Implicit Modifiers
-### - Conflicting Modifiers
-### - Differences between Interfaces and Abstract Classes
-### - Declaring Concrete Interface Methods
-### - Inheriting Duplicate default Methods
-### - Calling a default Method
-### - Declaring static Interface Methods
-### - Reusing Code with private Interface Methods
+## 3.1 Defining an Anonymous Class
+
+
+# 4. Interface
+
+## 4.1 Declaring and Using an Interface
+## 4.2 Extending an Interface
+## 4.3 Inheriting an Interface
+## 4.4 Mixing Class and Interface Keywords
+## 4.5 Inheriting Duplicate Abstract Methods
+## 4.6 Inserting Implicit Modifiers
+## 4.7 Conflicting Modifiers
+## 4.8 Differences between Interfaces and Abstract Classes
+## 4.9 Declaring Concrete Interface Methods
+## 4.10 Inheriting Duplicate default Methods
+## 4.11 Calling a default Method
+## 4.12 Declaring static Interface Methods
+## 4.13 Reusing Code with private Interface Methods
 
 
 # Enum
