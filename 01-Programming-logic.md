@@ -1296,7 +1296,21 @@ Inner classes have the following properties:
 - Can access members of the outer class, including private members
 
 ### 9.1.1 Instantiating an Instance of an Inner Class
+
+- instance variable
+
+```java
+Outer outer = new Outer();
+Outer.Inner inner = outer.new Inner();
+```
+
+```java
+Outer.Inner obj = outerObject.new Inner();
+```
+- local variable
+
 ### 9.1.2 Referencing Members of an Inner Class
+
 ## 9.2 Creating a static Nested Class
 
 A static nested class is a static type defined at the member level. Unlike
