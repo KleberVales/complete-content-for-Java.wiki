@@ -1,14 +1,14 @@
-# Loading Properties
+# 1. Loading Properties with Resource Bundles
 
-# Creating a Resource Bundle
+## 1.1 Creating a Resource Bundle
 
-# Picking a Resource Bundle
+## 1.2 Picking a Resource Bundle
 
-# Selecting Resource Bundle Values
+## 1.3 Selecting Resource Bundle Values
 
-# Formatting Messages
+## 1.4 Formatting Messages
 
-# Using the Properties Class
+## 1.5 Using the Properties Class
 
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
@@ -16,7 +16,7 @@
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 
-# Loading Properties with Resource Bundles
+# 1. Loading Properties with Resource Bundles
 
 A resource bundle contains the locale-specific objects to be used by a
 program. It is like a map with keys and values. The resource bundle is
@@ -39,7 +39,7 @@ equal sign (=) or colon (:). To keep things simple, we use an equal sign
 throughout this chapter. We also look at how Java determines which
 resource bundle to use.
 
-# Creating a Resource Bundle
+## 1.1 Creating a Resource Bundle
 
 ```java
 var us = Locale.of("en", "US");
@@ -48,7 +48,7 @@ ResourceBundle rb = ResourceBundle.getBundle("Zoo", us);
 rb.keySet().stream().map(k -> k + ": " + rb.getString(k)).forEach(System.out::println);
 ```
 
-# Picking a Resource Bundle
+## 1.2 Picking a Resource Bundle
 
 There are two methods for obtaining a resource bundle that you should be familiar with for the exam.
 
@@ -63,9 +63,9 @@ learn these steps:
 2. For each locale, check the language/country, followed by just the language.
 3. Use the default resource bundle if no matching locale can be found.
 
-# Selecting Resource Bundle Values
+## 1.3 Selecting Resource Bundle Values
 
-# Formatting Messages
+## 1.4 Formatting Messages
 
 Often we just want to output the text data from a resource bundle, but sometimes you want to format that data with parameters. In real programs, it is common to substitute variables in the middle of a resource bundle string. The convention is to use a number inside braces such as {0}, {1}, etc. The number indicates the order in which the parameters will be passed. Although resource bundles don’t support this directly, the MessageFormat class does.
 
@@ -90,7 +90,7 @@ This will print the following:
 Hello, Tammy and Henry
 ```
 
-# Using the Properties Class
+## 1.5 Using the Properties Class
 
 When working with the ResourceBundle class, you may also come across the Properties class. It functions like the HashMap class that you learned about in Chapter 9, “Collections and Generics,” except that it uses String values for the keys and values. Let’s create one and set some values.
 
