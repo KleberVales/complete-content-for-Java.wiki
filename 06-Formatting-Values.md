@@ -18,7 +18,7 @@
 
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
-# Formatting Numbers
+# 1. Formatting Numbers
 
 | Symbol | Meaning | Examples |
 |--------|----------|---------|
@@ -39,10 +39,10 @@ These examples should help illuminate how these symbols work:
 20: System.out.println(f3.format(d)); // Your Balance $1,234.57
 ```
 
-### NumberFormat
-### DecimalFormat
-### CompactNumberFormat
-### Localizing Numbers
+## 1.1 NumberFormat
+## 1.2 DecimalFormat
+## 1.3 CompactNumberFormat
+## 1.4 Localizing Numbers
 
 Factory methods to get a NumberFormat
 
@@ -55,9 +55,9 @@ Factory methods to get a NumberFormat
 | Rounds decimal values before displaying | `NumberFormat.getIntegerInstance()`<br>`NumberFormat.getIntegerInstance(Locale locale)` |
 | Returns compact number formatter | `NumberFormat.getCompactNumberInstance()`<br>`NumberFormat.getCompactNumberInstance(Locale locale, NumberFormat.Style formatStyle)` |
 
-# Calculating with Math APIs
+# 2. Calculating with Math APIs
 
-### Finding the Minimum and Maximum
+## 2.1 Finding the Minimum and Maximum
 
 The method signatures for Math.min() are as follows:
 
@@ -68,7 +68,7 @@ public static int min(int a, int b)
 public static long min(long a, long b)
 ```
 
-### Rounding Numbers
+## 2.2 Rounding Numbers
 
 The method signatures for Math.round() are as follows:
 
@@ -83,7 +83,7 @@ int fromFloat = Math.round(123.45f); // 123
 
 ```
 
-### Determining the Ceiling and Floor
+## 2.3 Determining the Ceiling and Floor
 
 The method signatures are as follows:
 
@@ -99,7 +99,7 @@ double c = Math.ceil(3.14); // 4.0
 double f = Math.floor(3.14); // 3.0
 ```
 
-### Calculating Exponents
+## 2.4 Calculating Exponents
 
 The method signature is as follows:
 
@@ -113,13 +113,13 @@ The following shows how to use this method:
 double squared = Math.pow(5, 2); // 25.0
 ```
 
-### Generating Random Numbers
+## 2.5 Generating Random Numbers
 
 ```java
 public static double random()
 ```
 
-### Using BigInteger and BigDecimal
+## 2.6 Using BigInteger and BigDecimal
 
 **BigInteger**
 
