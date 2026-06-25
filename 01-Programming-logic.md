@@ -61,17 +61,16 @@
 ## 6.1 Understanding Encapsulation
 ## 6.2 Applying Records
 ## 6.3 Declaring Constructors
-## 6.4 The Long Constructor
-## 6.5 Compact Constructors
-## 6.6 Transforming Parameters
-## 6.7 Overloaded Constructors
-## 6.8 Understanding Record Immutability
-## 6.9 Using Pattern Matching with Records
-## 6.10 Matching Records
-## 6.11 Nesting Record Patterns
-## 6.12 Matching Records with var and Generics
-## 6.13 Applying Pattern Matching Records to Switch
-## 6.14 Customizing Records
+### 6.3.1 The Long Constructor
+### 6.3.2 Compact Constructors
+### 6.3.3 Overloaded Constructors
+## 6.4 Understanding Record Immutability
+## 6.5 Using Pattern Matching with Records
+## 6.6 Matching Records
+## 6.7 Nesting Record Patterns
+## 6.8 Matching Records with var and Generics
+## 6.9 Applying Pattern Matching Records to Switch
+## 6.10 Customizing Records
 
 # 7. Within the class
 
