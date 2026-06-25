@@ -53,10 +53,9 @@
 ---
 
 
-# String
+# 1. Creating and Manipulating Strings
 
-
-### Create a String
+## 1.1 Create a String
 
 - Traditional form
 
@@ -97,32 +96,32 @@ Fluffy""";
 
 ```
 
-### Concatenating
+## 1.2 Concatenating
 
 1. If both operands are numeric, + means numeric addition.
 2. If either operand is a String, + means concatenation.
 3. The expression is evaluated left to right.
 
 
-### String Methods
+## 1.3 Important String Methods
 
-- Length
-- Single Character
+### 1.3.1 Length
+### 1.3.2 Single Character
 ```java
 public char charAt(int index)
 ```
-- Code Points
+### 1.3.3 Code Points
 ```java
 public int codePointAt(int index)
 public int codePointBefore(int index)
 public int codePointCount(int beginIndex, int endIndex)
 ```
-- Substring
+### 1.3.4 Substring
 ```java
 public String substring(int beginIndex)
 public String substring(int beginIndex, int endIndex)
 ```
-- Finding an Index
+### 1.3.5 Finding an Index
 ```java
 public int indexOf(int ch)
 public int indexOf(int ch, int fromIndex)
@@ -132,41 +131,41 @@ public int indexOf(String str, int fromIndex)
 public int indexOf(String str, int fromIndex, int
 endIndex)
 ```
-- toLowerCase and toUpperCase
+### 1.3.6 toLowerCase and toUpperCase
 ```java
 public String toLowerCase()
 public String toUpperCase()
 ```
-- Equality
+### 1.3.7 Equality
 ```java
 public boolean equals(Object obj)
 public boolean equalsIgnoreCase(String str)
 ```
-- Searching for Substrings
+### 1.3.8 Searching for Substrings
 ```java
 public boolean startsWith(String prefix)
 public boolean startsWith(String prefix, int fromIndex)
 public boolean endsWith(String suffix)
 public boolean contains(CharSequence charSeq)
 ```
-- Replacing Values
+### 1.3.9 Replacing Values
 ```java
 public String replace(char oldChar, char newChar)
 public String replace(CharSequence target, CharSequence replacement)
 ```
-- Removing Whitespace
+### 1.3.10 Removing Whitespace
 ```java
 public String strip()
 public String stripLeading()
 public String stripTrailing()
 public String trim()
 ```
-- Working with Indentation
+### 1.3.11 Working with Indentation
 ```java
 public String indent(int numberSpaces)
 public String stripIndent()
 ```
-- Checking for Empty or Blank Strings
+### 1.3.12 Checking for Empty or Blank Strings
 ```java
 public boolean isEmpty()
 public boolean isBlank()
