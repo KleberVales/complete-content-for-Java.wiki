@@ -1,92 +1,112 @@
 # 1. Files and Directories
 
-### Conceptualizing the File System
+## 1.1 Conceptualizing the File System
 
-### Creating a File
+## 1.2 Creating a File
 
-### Creating a Path
+## 1.3 Creating a Path
 
-### Switching Between File and Path
+## 1.4 Switching Between File and Path
 
 # 2. Operating on File and Path
 
-### Using Shared Functionality
+## 2.1 Using Shared Functionality
 
-### Handling Methods That Declare IOException
+## 2.2 Handling Methods That Declare IOException
 
-### Providing NIO.2 Optional Parameters
+## 2.3 Providing NIO.2 Optional Parameters
 
-### Interacting with NIO.2 Paths
+## 2.4 Interacting with NIO.2 Paths
 
-### Viewing the Path
+## 2.5 Viewing the Path
 
-### Creating Part of the Path
+## 2.6 Creating Part of the Path
 
-### Accessing Path Elements
+## 2.7 Accessing Path Elements
 
-### Resolving Paths
+## 2.8 Resolving Paths
 
-### Relativizing a Path
+## 2.9 Relativizing a Path
 
-### Normalizing a Path
+## 2.10 Normalizing a Path
 
-### Retrieving the Real File System Path
+## 2.11 Retrieving the Real File System Path
 
-### Creating, Moving, and Deleting Files and Directories
+## 2.12 Creating, Moving, and Deleting Files and Directories
 
-### Comparing Files with isSameFile() and mismatch()
+## 2.13 Comparing Files with isSameFile() and mismatch()
 
 # 3. I/O Streams
 
-### Understanding I/O Stream Fundamentals
+## 3.1 Understanding I/O Stream Fundamentals
 
-### Storing Data as Bytes
+## 3.2 Storing Data as Bytes
 
-### Byte Streams vs. Character Streams
+## 3.3 Byte Streams vs. Character Streams
 
-### Input vs. Output Streams
+## 3.4 Input vs. Output Streams
 
-### Low-Level vs. High-Level Streams
+## 3.5 Low-Level vs. High-Level Streams
 
-### Stream Base Classes
+## 3.6 Stream Base Classes
 
-### Decoding I/O Class Names
+## 3.7 Decoding I/O Class Names
 
 # 4. Reading and Writing Files
 
-### Using I/O Streams
+## 4.1 Using I/O Streams
 
-### Enhancing with Files
+## 4.2 Enhancing with Files
 
-### Combining with newBufferedReader() and newBufferedWriter()
+## 4.3 Combining with newBufferedReader() and newBufferedWriter()
 
 # 5. Serializing Data
 
-### Applying the Serializable Interface
+## 5.1 Applying the Serializable Interface
 
 - Externalizable
 
-### Marking Data transient
+## 5.2 Marking Data transient
 
-### Ensuring That a Class Is Serializable
+## 5.3 Ensuring That a Class Is Serializable
 
-### Storing Data with ObjectOutputStream and ObjectInputStream
+## 5.4 Storing Data with ObjectOutputStream and ObjectInputStream
 
-### Understanding the Deserialization Creation Process
+## 5.5 Understanding the Deserialization Creation Process
 
 # 6. Interacting with Users
 
-### Printing Data to the User
+## 6.1 Printing Data to the User
 
-### Reading Input as an I/O Stream
+## 6.2 Reading Input as an I/O Stream
 
-### Closing System Streams
+## 6.3 Closing System Streams
 
-### Acquiring Input with Console
+## 6.4 Acquiring Input with Console
 
-### Obtaining Underlying I/O Streams
+## 6.5 Obtaining Underlying I/O Streams
 
 # 7. Working with Advanced APIs
+
+## 7.1 Manipulating Input Streams
+### 7.1.1 Marking Data
+### 7.1.2 Skipping Data
+
+## 7.2 Discovering File Attributes
+### 7.2.1 Checking for Symbolic Links
+### 7.2.2 Checking File Accessibility
+
+## 7.3 Improving Attribute Access
+### 7.3.1 Understanding Attribute and View Types
+### 7.3.2 Retrieving Attributes
+### 7.3.3 Modifying Attributes
+
+## 7.4 Traversing a Directory Tree
+### 7.4.1 Selecting a Search Strategy
+### 7.4.2 Walking a Directory
+### 7.4.3 Applying a Depth Limit
+### 7.4.4 Avoiding Circular Paths
+### 7.4.5 Searching a Directory
 
 ---
 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
