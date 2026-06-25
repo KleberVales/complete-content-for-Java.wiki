@@ -1,19 +1,19 @@
-# Supporting Internationalization and Localization
+# 1. Supporting Internationalization and Localization
 
-### Picking a Locale
+## 1.1 Picking a Locale
 
-### Localizing Numbers
+## 1.2 Localizing Numbers
 
-### Localizing Dates
+## 1.3 Localizing Dates
 
-### Specifying a Locale Category
+## 1.4 Specifying a Locale Category
 
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
 
-# Supporting Internationalization and Localization
+# 1. Supporting Internationalization and Localization
 
-### Picking a Locale
+## 1.1 Picking a Locale
 
 ```java
 Locale locale1 = Locale.getDefault();
@@ -62,7 +62,7 @@ EN // Language must be lowercase
 
 The corrected versions are en and en_US.
 
-### Localizing Numbers
+## 1.2 Localizing Numbers
 
 Factory methods to get a NumberFormat
 
@@ -75,7 +75,7 @@ Factory methods to get a NumberFormat
 | Rounds decimal values before displaying | `NumberFormat.getIntegerInstance()`<br>`NumberFormat.getIntegerInstance(Locale locale)` |
 | Returns compact number formatter | `NumberFormat.getCompactNumberInstance()`<br>`NumberFormat.getCompactNumberInstance(Locale locale, NumberFormat.Style formatStyle)` |
 
-### Localizing Dates
+## 1.3 Localizing Dates
 
 Factory methods to get a DateTimeFormatter
 
@@ -106,7 +106,7 @@ public static void main(String[] args) {
 }
 ```
 
-### Specifying a Locale Category
+## 1.4 Specifying a Locale Category
 
 When you call Locale.setDefault() with a locale, several display and formatting options are internally selected. If you require finer-grained
 control of the default locale, Java subdivides the underlying formatting options into distinct categories with the Locale.Category enum.
