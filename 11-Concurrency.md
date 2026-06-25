@@ -837,14 +837,13 @@ in. In this example, we used two different constructors for our
 CyclicBarrier objects, the latter of which executes a Runnable
 instance upon completion.
 
-
-# Concurrent Collections
+# 5. Concurrent Collections
 
 Besides managing threads, the Concurrency API includes interfaces and
 classes that help you coordinate access to collections shared by multiple
 tasks. 
 
-### Memory Consistency Errors
+## 5.1 Understanding Memory Consistency Errors
 
 The purpose of the concurrent collection classes is to solve common
 memory consistency errors. A memory consistency error occurs when two
@@ -886,7 +885,7 @@ which multiple threads are adding and removing objects from the same
 collections. At any given instance, all threads should have the same
 consistent view of the structure of the collection.
 
-### Concurrent Classes
+## 5.2 Working with Concurrent Classes
 
 You should use a concurrent collection class any time you have multiple
 threads modify a collection outside a synchronized block or method,
@@ -952,7 +951,7 @@ Queue, except that it includes overloaded versions of offer() and
 poll() that take a timeout. These methods wait (or block) up to a specific
 amount of time to complete an operation.
 
-### Obtaining Synchronized Collections
+## 5.3 Obtaining Synchronized Collections
 
 Besides the concurrent collection classes that we have covered, the
 Concurrency API also includes methods for obtaining synchronized
@@ -973,7 +972,7 @@ underlying collection. We list these static methods in Table.
 | `synchronizedSortedMap(SortedMap<K,V> m)` |
 | `synchronizedSortedSet(SortedSet<T> s)` |
 
-# Parallel Streams
+# 6. Parallel Streams
 
 We conclude this chapter by combining what you learned in Chapter,
 “Streams,” with the concepts you learned about in this chapter. One of the
@@ -993,7 +992,7 @@ application but also the expected results. As you shall see, some
 operations also require special handling to be able to be processed in a
 parallel manner.
 
-### Creating Parallel Streams
+## 6.1 Creating Parallel Streams
 
 The Stream API was designed to make creating parallel streams quite
 easy. For the exam, you should be familiar with two ways of creating a
@@ -1010,7 +1009,7 @@ this cool? Any stream can be made parallel! The second way to create a
 parallel stream is from a Java Collection class. We use both of these
 methods throughout this section.
 
-### Performing a Parallel Decomposition
+## 6.2 Performing a Parallel Decomposition
 
 A parallel decomposition is the process of taking a task, breaking it into
 smaller pieces that can be performed concurrently, and then reassembling
@@ -1077,7 +1076,7 @@ computer with fewer processors, it might output 10 seconds, 15 seconds,
 or some other value. The key is that we’ve written our code to take
 advantage of parallel processing when available, so our job is done.
 
-### Processing Parallel Reductions
+## 6.3 Processing Parallel Reductions
 
 Besides potentially improving performance and modifying the order of
 operations, using parallel streams can impact how you write your
@@ -1085,7 +1084,7 @@ application. A parallel reduction is a reduction operation applied to a
 parallel stream. The results for parallel reductions can differ from what
 you expect when working with serial streams.
 
-### Performing Order-Based Tasks
+## 6.4 Performing Order-Based Tasks
 
 Since order is not guaranteed with parallel streams, methods such as
 findAny() on parallel streams may result in unexpected behavior.
@@ -1114,7 +1113,7 @@ be consistent with a serial stream. For example, calling
 skip(5).limit(2).findFirst() will return the same result on
 ordered serial and parallel streams.
 
-### Combining Results with reduce()
+## 6.5 Combining Results with reduce()
 
 As you learned in Chapter 10, the stream operation reduce() combines a
 stream into a single object. Recall that the first parameter to the reduce()
@@ -1186,10 +1185,7 @@ On a serial stream, it prints Xwolf, but on a parallel stream, the result is
 XwXoXlXf. As part of the parallel process, the identity is applied to
 multiple elements in the stream, resulting in very unexpected data.
 
-
-
-
-### Combining Results with collect()
+## 6.6 Combining Results with collect()
 
 Like reduce(), the Stream API includes a three-argument version of
 collect() that takes accumulator and combiner operators along with a
@@ -1222,7 +1218,7 @@ collection must be in the same order, regardless of whether you use a
 serial or parallel stream. This may reduce performance, though, as some
 operations cannot be completed in parallel.
 
-### Performing a Parallel Reduction on a Collector
+## 6.7 Performing a Parallel Reduction on a Collector
 
 While we covered the Collector interface in Chapter 10, we didn’t go
 into detail about its properties. Every Collector instance defines a
