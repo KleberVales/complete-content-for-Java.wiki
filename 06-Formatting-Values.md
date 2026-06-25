@@ -192,6 +192,8 @@ BigInteger.TWO
 
 ### 2.6.2 BigDecimal (java.math.BigDecimal)
 
+#### 2.6.2.1 creation
+
 Accepts long and double
 
 ```java
@@ -205,7 +207,7 @@ BigDecimal a = new BigDecimal("10.50");
 BigDecimal b = new BigDecimal("2.00");
 ```
 
-- Arithmetic
+#### 2.6.2.2 Arithmetic
 
    - Same methods:
       ```java
