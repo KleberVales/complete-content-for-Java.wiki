@@ -261,6 +261,47 @@ System.out.println(s == Season.SUMMER); // true
 ```
 
 ## 5.2 Calling Common Enum Methods
+
+An enum provides a values() method to get an array of all of the values.
+You can use this like any normal array, including in a for-each loop. In
+addition, each enum value includes two methods, name() and
+ordinal(). The following shows all three methods:
+
+```java
+for(var season: Season.values()) {
+   System.out.println(season.name() + " " + season.ordinal());
+}
+```
+
+The ordinal() method returns an int value, which denotes the order in
+which the value is declared in the enum:
+
+```text
+WINTER 0
+SPRING 1
+SUMMER 2
+FALL 3
+```
+
+An enum provides a useful valueOf() method for converting from a
+String to an enum value. This is helpful when working with older code
+or parsing user input. The String passed in must match the enum value
+exactly, though.
+
+```java
+Season s = Season.valueOf("SUMMER"); // SUMMER
+Season t = Season.valueOf("summer"); // IllegalArgumentException
+```
+The first statement works and assigns the proper enum value to s. Note
+that this line is not creating an enum value, at least not directly. Each
+enum value is created once when the enum is first loaded. Once the enum
+has been loaded, it retrieves the single enum value with the matching
+name.
+
+The second statement encounters a problem. There is no enum value with
+the lowercase name summer. Java throws up its hands in defeat and
+throws an IllegalArgumentException.
+
 ## 5.3 Using Enums in switch Statements
 ## 5.4 Working with Complex Enums
 ## 5.5 Creating Enum Variables
