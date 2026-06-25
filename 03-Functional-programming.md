@@ -1,105 +1,112 @@
-# Writing Simple Lambdas
+# 1. Writing Simple Lambdas
 
-### Looking at a Lambda Example
+## 1.1 Looking at a Lambda Example
 
-### Learning Lambda Syntax
+## 1.2 Learning Lambda Syntax
 
-# Coding Functional Interfaces
+# 2. Coding Functional Interfaces
 
-### Defining a Functional Interface
+## 2.1 Defining a Functional Interface
 - parameter type
 - method: compose, andThen;
 
-### Adding Object Methods
+## 2.2 Adding Object Methods
 
-# Using Method References
+# 3 Using Method References
 
-### Calling static Methods
+## 3.1 Calling static Methods
 
-### Calling Instance Methods on a Particular Object
+## 3.2 Calling Instance Methods on a Particular Object
 
-### Calling Instance Methods on a Parameter
+## 3.3 Calling Instance Methods on a Parameter
 
-### Calling Constructors
+## 3.4 Calling Constructors
 
-# Built-in Functional Interfaces
+# 4. Built-in Functional Interfaces
 
-### Implementing Supplier
+## 4.1 Implementing Supplier
 
-### Implementing Consumer and BiConsumer
+## 4.2 Implementing Consumer and BiConsumer
 
-### Implementing Predicate and BiPredicate
+## 4.3 Implementing Predicate and BiPredicate
 
-### Implementing Function and BiFunction
+## 4.4 Implementing Function and BiFunction
 
-### Implementing UnaryOperator and BinaryOperator
+## 4.5 Implementing UnaryOperator and BinaryOperator
 
-### Checking Functional Interfaces
+## 4.6 Checking Functional Interfaces
 
-### Using Convenience Methods on Functional Interfaces
+## 4.7 Using Convenience Methods on Functional Interfaces
 
-### Learning the Functional Interfaces for Primitives
+## 4.8 Learning the Functional Interfaces for Primitives
 
-# Variables in Lambdas
+### 4.8.1 Functional Interfaces for boolean
+### 4.8.2 Functional Interfaces for double, int, and long
 
-### Listing Parameters
+# 5. Variables in Lambdas
 
-### Using Local Variables Inside a Lambda Body
+## 5.1 Listing Parameters
 
-### Referencing Variables from the Lambda Body
+## 5.2 Using Local Variables Inside a Lambda Body
 
+## 5.3 Referencing Variables from the Lambda Body
+
+---
 
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
-# Writing Simple Lambdas
+---
 
-### Looking at a Lambda Example
+# 1. Writing Simple Lambdas
 
-### Learning Lambda Syntax
+## 1.1 Looking at a Lambda Example
 
-# Coding Functional Interfaces
+## 1.2 Learning Lambda Syntax
 
-### Defining a Functional Interface
+# 2. Coding Functional Interfaces
+
+## 2.1 Defining a Functional Interface
 - parameter type
 - method: compose, andThen;
 
-### Adding Object Methods
+## 2.2 Adding Object Methods
 
-# Using Method References
+# 3 Using Method References
 
-### Calling static Methods
+## 3.1 Calling static Methods
 
-### Calling Instance Methods on a Particular Object
+## 3.2 Calling Instance Methods on a Particular Object
 
-### Calling Instance Methods on a Parameter
+## 3.3 Calling Instance Methods on a Parameter
 
-### Calling Constructors
+## 3.4 Calling Constructors
 
-# Built-in Functional Interfaces
+# 4. Built-in Functional Interfaces
 
-### Implementing Supplier
+## 4.1 Implementing Supplier
 
-### Implementing Consumer and BiConsumer
+## 4.2 Implementing Consumer and BiConsumer
 
-### Implementing Predicate and BiPredicate
+## 4.3 Implementing Predicate and BiPredicate
 
-### Implementing Function and BiFunction
+## 4.4 Implementing Function and BiFunction
 
-### Implementing UnaryOperator and BinaryOperator
+## 4.5 Implementing UnaryOperator and BinaryOperator
 
-### Checking Functional Interfaces
+## 4.6 Checking Functional Interfaces
 
-### Using Convenience Methods on Functional Interfaces
+## 4.7 Using Convenience Methods on Functional Interfaces
 
-### Learning the Functional Interfaces for Primitives
+## 4.8 Learning the Functional Interfaces for Primitives
 
-# Variables in Lambdas
+### 4.8.1 Functional Interfaces for boolean
+### 4.8.2 Functional Interfaces for double, int, and long
 
-### Listing Parameters
+# 5. Variables in Lambdas
 
-### Using Local Variables Inside a Lambda Body
+## 5.1 Listing Parameters
 
-### Referencing Variables from the Lambda Body
+## 5.2 Using Local Variables Inside a Lambda Body
 
-
+## 5.3 Referencing Variables from the Lambda Body
