@@ -18,23 +18,23 @@
 
 ## 2.4 Interacting with NIO.2 Paths
 
-## 2.5 Viewing the Path
+### 2.4.1 Viewing the Path
 
-## 2.6 Creating Part of the Path
+### 2.4.2 Creating Part of the Path
 
-## 2.7 Accessing Path Elements
+### 2.4.3 Accessing Path Elements
 
-## 2.8 Resolving Paths
+### 2.4.4 Resolving Paths
 
-## 2.9 Relativizing a Path
+### 2.4.5 Relativizing a Path
 
-## 2.10 Normalizing a Path
+### 2.4.6 Normalizing a Path
 
-## 2.11 Retrieving the Real File System Path
+### 2.4.7 Retrieving the Real File System Path
 
-## 2.12 Creating, Moving, and Deleting Files and Directories
+## 2.5 Creating, Moving, and Deleting Files and Directories
 
-## 2.13 Comparing Files with isSameFile() and mismatch()
+## 2.6 Comparing Files with isSameFile() and mismatch()
 
 # 3. I/O Streams
 
@@ -115,9 +115,9 @@
 
 # 1. Files and Directories
 
-### Conceptualizing the File System
+## 1.1 Conceptualizing the File System
 
-### Creating a File
+## 1.2 Creating a File
 
 The File class is created by calling its constructor. This code shows three
 different constructors:
@@ -132,7 +132,7 @@ File zooFile3 = new File(parent, "data/stripes.txt");
 System.out.println(zooFile1.exists());
 ```
 
-### Creating a Path
+## 1.3 Creating a Path
 
 Since Path is an interface, we can’t create an instance directly. After all,
 interfaces don’t have constructors! The most common way to create a
@@ -151,7 +151,7 @@ Path zooPath2 = Path.of("/home", "tiger", "data","stripes.txt");
 System.out.println(Files.exists(zooPath1));
 ```
 
-### Switching Between File and Path
+## 1.4 Switching Between File and Path
 
 Since File and Path both reference locations on disk, it is helpful to be
 able to convert between them. Luckily, Java makes this easy by providing
@@ -165,7 +165,7 @@ File backToFile = newPath.toFile();
 
 # 2. Operating on File and Path
 
-### Using Shared Functionality
+## 2.1 Using Shared Functionality
 
 **Common File and Path operations**
 | Description | I/O File instance method | NIO.2 Path instance method |
@@ -189,7 +189,7 @@ File backToFile = newPath.toFile();
 | Creates directory including any nonexistent parent directories | `mkdirs()` | `createDirectories(Path p,FileAttribute… a)`<br>`throws IOException` |
 | Renames file/directory denoted | `renameTo(File dest)` | `move(Path src, Path dest,CopyOption… o)`<br>`throws IOException` |
 
-### Handling Methods That Declare IOException
+## 2.2 Handling Methods That Declare IOException
 
 Many of the methods presented in this chapter declare IOException.
 Common causes of a method throwing this exception include the
@@ -203,7 +203,7 @@ following:
 
    File or directory is required but does not exist.
 
-### Providing NIO.2 Optional Parameters
+## 2.3 Providing NIO.2 Optional Parameters
 
 Many of the NIO.2 methods in this chapter include a varargs that takes an
 optional list of values.
@@ -243,7 +243,7 @@ StandardCopyOption.ATOMIC_MOVE);
 }
 ```
 
-### Interacting with NIO.2 Paths
+## 2.4 Interacting with NIO.2 Paths
 
 ### Viewing the Path
 
