@@ -660,17 +660,520 @@ come up on the exam.
 
 
 ## 6.3 Declaring Constructors
-## 6.4 The Long Constructor
-## 6.5 Compact Constructors
-## 6.6 Transforming Parameters
-## 6.7 Overloaded Constructors
+
+### 6.3.1 The Long Constructor
+First, we can just declare the constructor the compiler normally inserts
+automatically, which we refer to as the long constructor.
+
+```java
+
+public record Crane(int numberEggs, String name) {
+   public Crane(int numberEggs, String name) {
+      if (numberEggs < 0) throw new IllegalArgumentException();
+          this.numberEggs = numberEggs;
+      this.name = name;
+   }
+}
+
+```
+The compiler will not insert a constructor if you define one with the same
+list of parameters in the same order. Since each field is final, the
+constructor must set every field. For example, this record does not
+compile:
+
+```java
+public record Crane(int numberEggs, String name) {
+   public Crane(int numberEggs, String name) {} // DOES NOT COMPILE
+}
+```
+
+While being able to declare a constructor is a nice feature of records, it’s
+also problematic. If we have 20 fields, we’ll need to declare assignments
+for every one, introducing the boilerplate we sought to remove. Oh,
+bother!
+
+### 6.3.2 Compact Constructors
+
+Luckily, the authors of Java added the ability to define a compact
+constructor for records. A compact constructor is a special type of
+constructor used for records to process validation and transformations
+succinctly. It takes no parameters and implicitly sets all fields. Figure 7.7
+shows an example of a compact constructor.
+
+<img width="731" height="250" alt="Captura de tela 2026-06-25 090947" src="https://github.com/user-attachments/assets/0b68d6da-5aee-44cd-9d28-9f57dc9c2c8a" />
+
+Great! Now we can check the values we want, and we don’t have to list
+all the constructor parameters and trivial assignments. Java will execute
+the full constructor after the compact constructor. You should also
+remember that a compact constructor is declared without parentheses, as
+the exam might try to trick you on this. As shown in Figure 7.7, we can
+even transform constructor parameters as we discuss more in the next
+section.
+
+- **Transforming Parameters**
+
+Compact constructors give you the opportunity to apply transformations
+to any of the input values. See if you can figure out what the following
+compact constructor does:
+
+```java
+public record Crane(int numberEggs, String name) {
+   public Crane {
+      if (name == null || name.length() < 1)
+           throw new IllegalArgumentException();
+      name = name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase();
+   }
+}
+```
+Give up? It validates the string, then formats it such that only the first
+letter is capitalized. As before, Java calls the full constructor after the
+compact constructor but with the modified constructor parameters.
+
+While compact constructors can modify the constructor parameters, they
+cannot modify the fields of the record. For example, this does not compile:
+
+```java
+public record Crane(int numberEggs, String name) {
+   public Crane {
+      this.numberEggs = 10; // DOES NOT COMPILE
+   }
+}
+```
+Removing the this reference allows the code to compile, as the
+constructor parameter is modified instead.
+
+### 6.3.3 Overloaded Constructors
+
+You can also create overloaded constructors that take a completely
+different list of parameters. They are more closely related to the long-form
+constructor and don’t use any of the syntactical features of compact
+constructors.
+
+```java
+public record Crane(int numberEggs, String name) {
+   public Crane(String firstName, String lastName) {
+      this(0, firstName + " " + lastName);
+   }
+}
+```
+
+The first line of an overloaded constructor must be an explicit call to
+another constructor via this(). If there are no other constructors, the
+long constructor must be called. Contrast this with what you learned about
+in Chapter 6, where calling super() or this() was often optional in
+constructor declarations. Also, unlike compact constructors, you can only
+transform the data on the first line. After the first line, all of the fields will
+already be assigned, and the object is immutable.
+
+```java
+public record Crane(int numberEggs, String name) {
+   public Crane(int numberEggs, String firstName, String lastName) {
+       this(numberEggs + 1, firstName + " " + lastName);
+       numberEggs = 10; // NO EFFECT (applies to parameter, not instance field)
+       this.numberEggs = 20; // DOES NOT COMPILE
+   } 
+}
+```
+
+As you saw in Chapter 6, you also can’t declare two record constructors
+that call each other infinitely or as a cycle.
+
+```java
+public record Crane(int numberEggs, String name) {
+   public Crane(String name) {
+      this(1); // DOES NOT COMPILE
+   }
+   public Crane(int numberEggs) {
+      this(""); // DOES NOT COMPILE
+   }
+}
+```
 ## 6.8 Understanding Record Immutability
+
+As you saw, records don’t have setters. Every field is inherently final
+and cannot be modified after it has been written in the constructor. To
+“modify” a record, you have to make a new object and copy all of the data
+you want to preserve.
+
+```java
+var cousin = new Crane(3, "Jenny");
+var friend = new Crane(cousin.numberEggs(), "Janeice");
+```
+Just as interfaces are implicitly abstract, records are also implicitly
+final. The final modifier is optional but assumed.
+
+```java
+public final record Crane(int numberEggs, String name){}
+```
+
+Like enums, that means you can’t extend or inherit a record.
+
+```java
+public record BlueCrane() extends Crane {} // DOES NOT COMPILE
+```
+
+Also like enums, a record can implement a regular or sealed interface,
+provided it implements all of the abstract methods.
+
+```java
+public interface Bird {}
+public record Crane(int numberEggs, String name)
+implements Bird {}
+```
+
+While instance members of a record are final, the static members are
+not required to be. For example, the following defines an immutable
+record in which a static value is updated every time a record is created.
+
+```java
+public record WhoopingCrane(String name, int position) {
+   private static int counter = 0;
+   public WhoopingCrane(String name) {
+      this(name, counter++);
+   }
+}
+```
+
 ## 6.9 Using Pattern Matching with Records
+
+New to Java 21, records have been updated to support pattern matching.
+Initially, you might think this is not actually something new. After all, we
+could use records with pattern matching in Java 17. The new feature is
+really about the members of the record, rather than the record itself. Let’s try
+an example:
+
+```java
+1: record Monkey(String name, int age) {}
+2:
+3: public class Zoo {
+4:    public static void main(String[] args) {
+5:
+6:       Object animal = new Monkey("George", 3);
+7:
+8:       if(animal instanceof Monkey(String name, int myAge)) {
+9:           System.out.println("Hello " + name);
+10:          System.out.println("Your age is " + myAge);
+11:       } 
+12:    } 
+13:}
+```
+
+Wait, what’s going on in line 8? It looks like we redeclared the
+declaration of the record. Don’t worry, we didn’t! What we did do,
+though, is define a pattern that is compatible with the Monkey record. We
+also named two elements, name and myAge. Like the pattern matching you
+saw in Chapter 3, this allows us to use them as local variables on line 9
+and 10, without a reference variable.
+
+For the exam, you should be aware of the following rules when working
+with pattern matching and records:
+
+- If any field declared in the record is included, then all fields must be included.
+- The order of fields must be the same as in the record.
+- The names of the fields do not have to match.
+- At compile time, the type of the field must be compatible with the type declared in the record.
+- The pattern may not match at runtime if the record supports elements of various types.
+
+Working with records and pattern matching has some similarities to
+casting. For example, the compiler will disallow things that it knows to be
+invalid. There are some differences, though, that we will get to shortly.
+
+Quiz time! Given our previous Monkey record, which of the following
+lines of code do not compile?
+
+```java
+11: if(animal instanceof Monkey myMonkey) {}
+12: if(animal instanceof Monkey(String n, int a) myMonkey) {}
+13: if(animal instanceof Monkey(String n, long a)) {}
+14: if(animal instanceof Monkey(Object n, int a)) {}
+```
+
+The first example compiles, as this is just simple pattern matching that we
+saw in Chapter 3. Line 12 does not compile, though. You can name the
+record or its fields, but not both. Line 13 also does not compile, as
+numeric promotion is not supported. The last line does compile, as
+String is compatible with Object.
+
 ## 6.10 Matching Records
+
+The last two rules for record matching warrant a bit more discussion.
+Pattern matching for records include matching both the type of the record
+and the type of each field. Given the five pattern matching statements, what
+does the following code print?
+
+```java
+1: record Fish(Object type) {}
+2: public class Veterinarian {
+3:    public static void main(String[] args) {
+4:       Fish f1 = new Fish("Nemo");
+5:       Fish f2 = new Fish(Integer.valueOf(1));
+6:
+7:       if(f1 instanceof Fish(Object t)) {
+8:           System.out.print("Match1-");
+9:       }
+10:      if(f1 instanceof Fish(String t)) {
+11:          System.out.print("Match2-");
+12:      }
+13:      if(f1 instanceof Fish(Integer t)) {
+14:          System.out.print("Match3-");
+15:       }
+16:       if(f2 instanceof Fish(String t)) {
+17:          System.out.print("Match4-");
+18:       }
+19:       if(f2 instanceof Fish(Integer x)) {
+20:          System.out.print("Match5");
+21:       } 
+22:   } 
+23:}
+```
+
+The first and second pattern matching statements match because "Nemo"
+can be implicitly cast to Object and String, respectively. The third
+statement compiles but does not match, as "Nemo" cannot be cast to
+Integer. Likewise, the fourth statement compiles but does not match, as
+the numeric value cannot be cast to String. Finally, the last statement
+matches as the type of both is Integer. The code compiles and prints the
+following at runtime:
+
+```bash
+Match1-Match2-Match5
+```
+
+What happens if we change the declaration of Fish to the following?
+
+```java
+1: record Fish(Integer type) {}
+```
+
+First off, our f1 variable declared on line 4 would no longer compile!
+Assuming we fix the variable declaration, though, lines 10 and 16 would
+not compile. The compiler is smart enough to know that no instance of
+Fish is capable of matching an Integer to a String.
+
 ## 6.11 Nesting Record Patterns
+
+If a record includes other record values as members, then you can
+optionally pattern match the fields within the record. Ready to see how this
+works? Let’s start with two records.
+
+```java
+record Bear(String name, List<String> favoriteThings) {}
+record Couple(Bear a, Bear b) {}
+```
+Now, let’s say we define a Couple instance within a method.
+
+```java
+var c = new Couple(new Bear("Yogi",
+List.of("PicnicBaskets")),
+new Bear("Fozzie", List.of("BadJokes")));
+```
+
+Which of the following pattern matching statements compile?
+
+```java
+
+if(c instanceof Couple(Bear a, Bear b)) {
+   System.out.print(a.name() + " " + b.name());
+} 
+if(c instanceof Couple(Bear(String firstName, List<String> f),
+Bear b)) {
+   System.out.print(firstName + " " + b.name());
+} 
+if(c instanceof Couple(Bear(String name, List<String> f1),
+   Bear(String name, List<String> f2))) {
+      System.out.print(name + " " + name);
+}
+
+```
+The first pattern matching statement compiles and uses Couple without
+expanding the nested Bear records. The second example expands the first
+Bear record, making firstName and b local variables within the pattern
+matching statement. The third pattern matching statement does not
+compile. Although you can expand both records, you have to give them
+distinct names. We can fix this, though, by expanding the nested types to
+have unique names.
+if(c instanceof Couple(Bear(String name1, List<String>
+f1),
+Bear(String name2, List<String> f2))) {
+System.out.print(name1 + " " + name2);
+}
 ## 6.12 Matching Records with var and Generics
+
+You can also use var in a pattern matching record. Let’s apply this to our
+previous examples.
+
+```java
+var c = new Couple(new Bear("Yogi", List.of("PicnicBaskets")),
+new Bear("Fozzie", List.of("BadJokes")));
+if (c instanceof Couple(var a, var b)) {
+   System.out.print(a.name() + " " + b.name());
+} 
+if (c instanceof Couple(Bear(var firstName, List<String>
+f), var b)) {
+   System.out.print(firstName + " " + b.name());
+}
+```
+As you can see, you can replace any element reference type with var.
+When var is used for one of the elements of the record, the compiler
+assumes the type to be the exact match for the type in the record.
+
+Pattern matching generics within records follow the similar rules for
+overloading generic methods. Don’t worry if you haven’t seen
+overloading generics before, we’ll be covering it in Chapter 9,
+“Collections and Generics.” Let’s try a few examples, though, to see the
+kinds of things that exam might throw at you. Each of the following
+compiles without issue:
+
+```java
+if(c instanceof Couple(Bear(var n, Object f), var b)) {}
+if(c instanceof Couple(Bear(var n, List f),  var b)) {}
+if(c instanceof Couple(Bear(var n, List<?> f), var b)) {}
+if(c instanceof Couple(Bear(var n, List<? extends Object> f), var b)) {}
+if(c instanceof Couple(Bear(var n, ArrayList<String> f), var b)) {}
+```
+
+There are limits, though. For example, the following two examples do not
+compile:
+
+```java
+if(c instanceof Couple(Bear(var n, List<> f), var b)) {}
+if(c instanceof Couple(Bear(var n, List<Object> f), var b)) {}
+```
+
+The first example does not compile because the diamond operator (<>)
+cannot be used for pattern matching (nor overloading generics). The
+second example does not compile because List<Object> is not
+compatible with List<String>. This would also not compile if these
+types were applied to method parameters of inherited methods, due to
+type erasure. Again, we’ll be covering generics and type erasure in much
+more detail in Chapter 9.
+
+In these examples, remember that f is the pattern type, not the original
+List<String>. Given this, can you deduce why this code does not
+compile?
+
+```java
+if(c instanceof Couple(Bear(var n, List f), var b)
+&& f.getFirst().toLowerCase().contains("p")) { // DOES NOT COMPILE
+    System.out.print("Yummy");
+}
+```
+
+The reference type of f is List, not List<String>, therefore
+f.getFirst() returns an Object reference, not a String reference.
+Since toLowerCase() is not defined on Object, the code does not
+compile. To compile you would either have to explicitly cast it to a
+String or use a different pattern matching type.
+
 ## 6.13 Applying Pattern Matching Records to Switch
+
+It might not be a surprise that you can use switch with pattern matching
+and records. The rules are the same as you’ve already learned, we’re just
+combing the switch pattern matching rules you learned about in Chapter
+3 with what we covered in this chapter.
+
+Let’s say we have a Snake record as follows:
+
+```java
+record Snake(Object data) {}
+```
+Next, let’s construct a method that operates on an instance of Snake.
+
+```java
+long showData(Snake snake) {
+   return switch(snake) {
+      case Snake(Long hiss) -> hiss + 1;
+      case Snake(Integer nagina) -> nagina + 10;
+      case Snake(Number crowley) -> crowley.intValue() + 100;
+      case Snake(Object kaa) -> -1;
+   };
+}
+```
+
+As you might recall from Chapter 3, a default clause is not required if
+all types are covered in the pattern matching expression. Given this code,
+see if you can follow the output generated by each of these examples:
+
+```java
+System.out.println(showData(new Snake(1))); // 11
+System.out.println(showData(new Snake(2L))); // 3
+System.out.println(showData(new Snake(3.0))); // 103
+```
+
+Remember, the type matters for any associated when clauses. For
+example, the following does not compile since kaa is of type Object,
+which does not have a doubleValue() method:
+
+```java
+long showData(Snake snake) {
+    return switch(snake) {
+        case Snake(Object kaa) when kaa.doubleValue() > 0 -> -1;
+        default -> 1_000;
+    };
+}
+```
+
+Congrats, you’ve learned everything you need to know about pattern
+matching with records for the exam. Since it’s a new feature, expect to see
+at least one question on it!
+
 ## 6.14 Customizing Records
+
+Since records are data-oriented, we’ve focused on the features of records
+you are likely to use. Records actually support many of the same features
+as a class. Here are some of the members that records can include and that
+you should be familiar with for the exam:
+
+- Overloaded and compact constructors
+
+- Instance methods including overriding any provided methods (accessors, equals(), hashCode(), toString())
+
+- Nested classes, interfaces, annotations, enums, and records
+
+As an illustrative example, the following overrides two instance methods
+using the optional @Override annotation:
+
+```java
+public record Crane(int numberEggs, String name) {
+   @Override public int numberEggs() { return 10; }
+   @Override public String toString() { return name; }
+}
+```
+
+While you can add methods, static fields, and other data types, you
+cannot add instance fields outside the record declaration, even if they are
+private and final. Doing so defeats the purpose of using a record and
+could break immutability!
+
+```java
+public record Crane(int numberEggs, String name) {
+   private static int TYPE = 10;
+   public int size; // DOES NOT COMPILE
+   private final boolean friendly = true; // DOES NOT COMPILE
+}
+```
+
+Records also do not support instance initializers. All initialization for the
+fields of a record must happen in a constructor. They do support static
+initializers, though.
+
+```java
+public record Crane(int numberEggs, String name) {
+
+   static { System.out.print("Hello Bird!"); }
+
+   { System.out.print("Goodbye Bird!"); } // DOES NOT COMPILE
+
+   { this.name = "Big"; } // DOES NOT  COMPILE
+
+}
+```
+
+In this example, the first initializer compiles because it is static, while
+the second and third do not because they are instance initializers.
+
+This is the second time we’ve mentioned nested types, the first being with
+sealed classes and now records. Don’t worry; we’re covering them soon!
 
 # 7. Within the class
 
