@@ -245,7 +245,7 @@ StandardCopyOption.ATOMIC_MOVE);
 
 ## 2.4 Interacting with NIO.2 Paths
 
-### Viewing the Path
+### 2.4.1 Viewing the Path
 
 ```java
 
@@ -271,7 +271,7 @@ The Path is: /land/hippo/harry.happy
    Element 2 is: harry.happy
 ```
 
-### Creating Part of the Path
+### 2.4.2 Creating Part of the Path
 
 ```java
 
@@ -308,7 +308,7 @@ exception if invalid indices are provided.
 var q = p.subpath(0, 4); // IllegalArgumentException\
 var x = p.subpath(1, 1); // IllegalArgumentException
 
-### Accessing Path Elements
+### 2.4.3 Accessing Path Elements
 
 ```java
 public void printPathInformation(Path path) {
@@ -350,7 +350,7 @@ Filename is: shells.txt
     Current parent is: .
 ```
 
-### Resolving Paths
+### 2.4.4 Resolving Paths
 
 ```java
 Path path1 = Path.of("/cats/../panther");
@@ -364,7 +364,7 @@ The code snippet generates the following output:
 /cats/../panther/food
 ```
 
-### Relativizing a Path
+### 2.4.5 Relativizing a Path
 
 ```java
 var path1 = Path.of("fish.txt");
@@ -380,7 +380,7 @@ The examples print the following:
 ../../fish.txt
 ```
 
-### Normalizing a Path
+### 2.4.6 Normalizing a Path
 
 ```java
 var p1 = Path.of("./armadillo/../shells.txt");
@@ -413,7 +413,7 @@ normalized value, /weather.txt. This is the primary function of the
 normalize() method: to allow us to better compare different paths.
 
 
-### Retrieving the Real File System Path
+### 2.4.7 Retrieving the Real File System Path
 
 While working with theoretical paths is useful, sometimes you want to
 verify that the path exists within the file system using toRealPath().
@@ -450,7 +450,7 @@ current working directory as a Path object.
 System.out.println(Path.of(".").toRealPath());
 ```
 
-### Creating, Moving, and Deleting Files and Directories
+## 2.5 Creating, Moving, and Deleting Files and Directories
 
 Since creating, moving, and deleting have some nuance, we flesh them
 out in this section.
@@ -564,7 +564,7 @@ Here we provide sample code that performs delete() operations:
 Files.delete(Path.of("/vulture/feathers.txt"));
 Files.deleteIfExists(Path.of("/pigeon"));
 ```
-### Comparing Files with isSameFile() and mismatch()
+## 2.6 Comparing Files with isSameFile() and mismatch()
 
 Since a path may include path symbols and symbolic links within a file
 system, the equals() method can’t be relied on to know if two Path
