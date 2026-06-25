@@ -123,7 +123,7 @@ public static double random()
 
 ### 2.6.1 BigInteger
 
-- Creating
+#### 2.6.1.1 Creating
 
 Only accepts a long
 ```java
@@ -136,7 +136,7 @@ BigInteger a = new BigInteger("100");
 BigInteger b = new BigInteger("20");
 ```
 
-- Arithmetic methods
+#### 2.6.1.2 Arithmetic methods
    - addition
       ```java
       a.add(b);   // 120
@@ -157,8 +157,12 @@ BigInteger b = new BigInteger("20");
       ```java
       a.remainder(b); // 0
       ```
+   - Power
+     ```java
+     pow()
+     ```
 
-- Comparison
+#### 2.6.1.3 Comparison
 
 ```java
    compareTo()
@@ -172,18 +176,7 @@ Returns:
  1 → greater
 ```
 
-- Power
-```java
-pow()
-```
-Example:
-```java
-BigInteger x = BigInteger.TWO;
-
-x.pow(3); // 8
-```
-
-- Constants
+#### 2.6.1.4 Constants
 ```java
 BigInteger.ZERO
 BigInteger.ONE
@@ -262,7 +255,7 @@ BigDecimal b = new BigDecimal("2.00");
       ```text
       2
       ```
-   - Comparison
+#### 2.6.2.3 Comparison
       - Same:
       ```java
        compareTo()
@@ -284,7 +277,7 @@ BigDecimal b = new BigDecimal("2.00");
       ```bash
       true
       ```
-   - Conversion methods
+#### 2.6.2.4 Conversion methods
    Both:
    ```java
    intValue()
