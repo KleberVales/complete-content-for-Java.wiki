@@ -121,7 +121,7 @@ public static double random()
 
 ## 2.6 Using BigInteger and BigDecimal
 
-**BigInteger**
+### 2.6.1 BigInteger
 
 - Creating
 
@@ -190,7 +190,7 @@ BigInteger.ONE
 BigInteger.TWO
 ```
 
-**BigDecimal (java.math.BigDecimal)**
+### 2.6.2 BigDecimal (java.math.BigDecimal)
 
 Accepts long and double
 
