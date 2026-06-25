@@ -1,47 +1,47 @@
-# Creating and Manipulating Strings
+# 1. Creating and Manipulating Strings
 
-### Create a String
+## 1.1 Create a String
 
-### Concatenating
+## 1.2 Concatenating
 
-### Important String Methods
+## 1.3 Important String Methods
 
-- **Determining the Length**
-- **Getting a Single Character**
-- **Working with Code Points**
-- **Getting a Substring**
-- **Finding an Index**
-- **Adjusting Case**
-- **Searching for Substrings**
-- **Replacing Values**
-- **Removing Whitespace**
-- **Working with Indentation**
-- **Checking for Empty or Blank Strings**
-- **Formatting Values**
+### 1.3.1 Determining the Length
+### 1.3.2 Getting a Single Character
+### 1.3.3 Working with Code Points
+### 1.3.4 Getting a Substring
+### 1.3.5 Finding an Index
+### 1.3.6 Adjusting Case
+### 1.3.7 Searching for Substrings
+### 1.3.8 Replacing Values
+### 1.3.9 Removing Whitespace
+### 1.3.10 Working with Indentation
+### 1.3.11 Checking for Empty or Blank Strings
+### 1.3.12 Formatting Values
 
-### Checking for Equality
+## 1.4 Checking for Equality
 
-### Formatting Values
+## 1.5 Formatting Values
 
-### Method Chaining
+## 1.6 Method Chaining
 
-# Using the StringBuilder Class
+# 2. Using the StringBuilder Class
 
-### Mutability and Chaining
+## 2.1 Mutability and Chaining
 
-### Creating a StringBuilder
+## 2.2 Creating a StringBuilder
 
-### Important StringBuilder Methods
+## 2.3 Important StringBuilder Methods
 
-- **Using Common Methods**
-- **Appending Values**
-- **Applying Code Points**
-- **Inserting Data**
-- **Deleting Contents**
-- **Replacing Portions**
-- **Reversing**
+### 2.3.1 Using Common Methods
+### 2.3.2 Appending Values
+### 2.3.3 Applying Code Points
+### 2.3.4 Inserting Data
+### 2.3.5 Deleting Contents
+### 2.3.6 Replacing Portions
+### 2.3.7 Reversing
 
-# StringBuffer Class
+# 3. StringBuffer Class
 
 ---
 
