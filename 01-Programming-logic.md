@@ -303,9 +303,97 @@ the lowercase name summer. Java throws up its hands in defeat and
 throws an IllegalArgumentException.
 
 ## 5.3 Using Enums in switch Statements
+
+As we saw in Chapter 3, “Making Decisions,” enums can be used in
+switch statements and expressions. Enums have the unique property that
+they do not require a default branch for an exhaustive switch if all
+enum values are handled.
+
+```java
+String getWeather(Season value) {
+
+   return switch (value) {
+      case SUMMER -> "Too hot";
+      case Season.WINTER -> "Too cold";
+      case SPRING, FALL -> "Just right";
+};
+
+}
+```
+A default branch can also be added but is not required, so long as all
+values are handled. Also notice that within each case clause, the name of
+the enum, Season, is now optional. In previous versions of Java, the
+name of the enum was disallowed.
+
 ## 5.4 Working with Complex Enums
+
+While a simple enum is composed of just a list of values, we can define a
+complex enum with additional elements. Let’s say our zoo wants to keep
+track of traffic patterns to determine which seasons get the most visitors.
+
+```java
+21: interface Visitors { void printVisitors(); }
+22: enum SeasonWithVisitors implements Visitors {
+23:     WINTER("Low"), SPRING("Medium"), SUMMER("High"), FALL("Medium");
+24:
+25:     private final String visitors;
+26:     public static final String DESCRIPTION = "Weather enum";
+27:     private SeasonWithVisitors(String visitors) {
+28:         System.out.print("constructing,");
+29:         this.visitors = visitors;
+30:     }
+31:     @Override public void printVisitors() {
+32:         System.out.println(visitors);
+33:      } 
+34:}
+```
+
+There are a few things to notice here. On line 23, the list of enum values
+ends with a semicolon (;). While this is optional for a simple enum, it is
+required if there is anything in the enum besides the values. Lines 25–33
+are regular Java code. We have instance and static variables (lines 25–
+26), a constructor (lines 27–30), and a method (lines 31–33).
+
 ## 5.5 Creating Enum Variables
+
+An enum declaration can include both static and instance variables. In
+our SeasonWithVisitors implementation (lines 25–26), we mark the
+variables final, so that our enum properties cannot be modified.
+
+Although it is possible to create an enum with instance variables that can
+be modified, it is a very poor practice to do so since they are shared within
+the JVM. When designing enum values, they should be immutable.
+
 ## 5.6 Declaring Enum Constructors
+
+All enum constructors are implicitly private, with the modifier being
+optional. This is reasonable since you can’t extend an enum and the
+constructors can be called only within the enum itself. In fact, an enum
+constructor will not compile if it contains a public or protected
+modifier.
+
+```java
+27: public SeasonWithVisitors(String visitors) { // DOES NOT COMPILE
+```
+
+What about all of the parentheses on line 23 of our
+SeasonWithVisitors enum? Those are constructor calls, but without
+the new keyword normally used for objects. The first time we ask for any
+of the enum values, Java constructs all of the enum values. After that,
+Java just returns the already constructed enum values.
+
+Given this explanation, you can see why this code snippet calls each
+constructor only once:
+
+```java
+System.out.print("begin,");
+var firstCall = SeasonWithVisitors.SUMMER; // Prints 4 times
+System.out.print("middle,");
+var secondCall = SeasonWithVisitors.SUMMER; // Doesn't print anything
+System.out.print("end");
+```
+
+
 ## 5.7 Writing Enum Methods
 
 
