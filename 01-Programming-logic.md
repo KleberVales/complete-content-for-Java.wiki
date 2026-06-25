@@ -243,7 +243,23 @@
 
 # 5. Enum
 
+In programming, it is common to have a type that can only have a finite
+set of values, such as days of the week, seasons of the year, primary
+colors, and so on. An enumeration, or enum for short, is like a fixed set of
+constants.
+
 ## 5.1 Creating Simple Enums
+
+<img width="567" height="287" alt="Captura de tela 2026-06-25 074920" src="https://github.com/user-attachments/assets/bd92d766-5991-45a6-8f4f-bf37b658ddc1" />
+
+Using an enum is super easy.
+
+```java
+var s = Season.SUMMER;
+System.out.println(Season.SUMMER); // SUMMER
+System.out.println(s == Season.SUMMER); // true
+```
+
 ## 5.2 Calling Common Enum Methods
 ## 5.3 Using Enums in switch Statements
 ## 5.4 Working with Complex Enums
