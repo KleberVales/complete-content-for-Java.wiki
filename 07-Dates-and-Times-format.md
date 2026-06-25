@@ -1,35 +1,35 @@
-# Working with Dates and Times
+# 1. Working with Dates and Times
 
-### Creating Dates and Times
+## 1.1 Creating Dates and Times
 
-### Manipulating Dates and Times
+## 1.2 Manipulating Dates and Times
 
-### Working with Periods
+## 1.3 Working with Periods
 
-### Working with Durations
+## 1.4 Working with Durations
 
-### Period vs. Duration
+## 1.5 Period vs. Duration
 
-### Working with Instants
+## 1.6 Working with Instants
 
-### Accounting for Daylight Saving Time
+## 1.7 Accounting for Daylight Saving Time
 
-# Formatting Dates and Times
+# 2. Formatting Dates and Times
 
-### Customizing the Date/Time Format
+## 2.1 Customizing the Date/Time Format
 
-### Learning the Standard Date/Time Symbols
+## 2.2 Learning the Standard Date/Time Symbols
 
-### Selecting a format() Method
+## 2.3 Selecting a format() Method
 
-### Adding Custom Text Values
+## 2.4 Adding Custom Text Values
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 
 
-# Working with Dates and Times
+# 1. Working with Dates and Times
 
-### Creating Dates and Times
+## 1.1 Creating Dates and Times
 
 **LocalDate** Contains just a date—no time and no time zone. A good example of LocalDate is your birthday this year. It is your birthday for a full day, regardless of what time it is.
 
@@ -70,7 +70,7 @@
 - localDateTime.atZone(...)
 - localDate.atStartOfDay(zone)
 
-### Manipulating Dates and Times
+## 1.2 Manipulating Dates and Times
 
 **- LocalDate**
 
@@ -143,7 +143,7 @@ All methods of LocalDate and LocalTime
 
 All of the above
 
-### Working with Periods
+## 1.3 Working with Periods
 
 Period.ofYears(1)\
 Period.ofMonths(3)\
@@ -156,7 +156,7 @@ Period.between(oldYears, newYears) //P7D   ->  Period.between(newYears, oldYears
 date.plus(period)\
 dateTime.plus(period)
 
-### Working with Durations
+## 1.4 Working with Durations
 
 Duration.ofDays(1); // PT24H\
 Duration.ofHours(1); // PT1H\
@@ -185,9 +185,9 @@ long hours = ChronoUnit.HOURS.between(start, end);
 System.out.println(hours);
 ```
 
-### Period vs. Duration
+## 1.5 Period vs. Duration
 
-### Working with Instants
+## 1.6 Working with Instants
 
 Instant.now()
 
@@ -196,7 +196,7 @@ Duration.between(instanteBefore, instanteLater)
 zonedDateTime.toInstant(); // 2025–05–25T15:55:00Z -> The Z means: UTC+00:00 -> 2025-05-25T11:55-04:00[US/Eastern] -> Offset: -04:00
 
 
-### Accounting for Daylight Saving Time
+## 1.7 Accounting for Daylight Saving Time
 
 <img width="966" height="651" alt="Captura de tela 2026-06-17 090501" src="https://github.com/user-attachments/assets/6ca85ab3-41cc-4e99-8dc9-ed5694639948" />
 
@@ -237,7 +237,7 @@ System.out.println(dateTime); //
 
 
 
-# Formatting Dates and Times
+# 2. Formatting Dates and Times
 
 The date and time classes support many methods to get data out of them.
 
@@ -274,7 +274,7 @@ date.format(DateTimeFormatter.ISO_LOCAL_TIME); // RuntimeException
 time.format(DateTimeFormatter.ISO_LOCAL_DATE); // RuntimeException
 ```
 
-### Customizing the Date/Time Format
+## 2.1 Customizing the Date/Time Format
 
 If you don’t want to use one of the predefined formats, DateTimeFormatter supports a custom format using a date format String.
 
@@ -283,7 +283,7 @@ var f = DateTimeFormatter.ofPattern("MMMM dd, yyyy ’at’ hh:mm");
 System.out.println(dt.format(f)); // October 20, 2025 at 11:12
 ```
 
-### Learning the Standard Date/Time Symbols
+## 2.2 Learning the Standard Date/Time Symbols
 
 Common date/time symbols
 
@@ -306,7 +306,7 @@ Supported date/time symbols
 
 
 
-### Selecting a format() Method
+## 2.3 Selecting a format() Method
 
 ```java
 
@@ -317,7 +317,7 @@ System.out.println(formatter.format(dateTime)); // 10/20/2025 06:15:30
 
 ```
 
-### Adding Custom Text Values
+## 2.4 Adding Custom Text Values
 
 - dt.format(f1) + "at" + dt.format(f2));
 - .ofPattern("MMMM dd, yyyy ’at’ hh:mm");
