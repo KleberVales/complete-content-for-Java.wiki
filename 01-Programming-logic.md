@@ -471,8 +471,194 @@ enum-provided implementation.
 
 # 6. Records
 
+Records are incredibly useful tools for creating data-oriented classes that
+remove a ton of boilerplate code. Before we get into records, it helps to
+have some context of why they were added to the language, so we start
+with encapsulation.
+
 ## 6.1 Understanding Encapsulation
+
+A POJO, which stands for Plain Old Java Object, is a class used to model
+and pass data around, often with few or no complex methods (hence the
+“plain” part of the definition). You might have also heard of a JavaBean,
+which is POJO that has some additional rules applied.
+
+Let’s create a simple POJO with two fields:
+
+```java
+public class Crane {
+   int numberEggs;
+   String name;
+
+   public Crane(int numberEggs, String name) {
+      this.numberEggs = numberEggs;
+      this.name = name;
+   }
+}
+```
+Uh oh, the fields are package access. Why do we care? That means
+someone outside the class in the same package could change these values
+and create invalid data such as this:
+
+```java
+public class Poacher {
+   public void badActor() {
+      var mother = new Crane(5, "Cathy");
+      mother.numberEggs = -100;
+   }
+}
+```
+
+This is clearly no good. We do not want the mother Crane to have a
+negative number of eggs! Encapsulation to the rescue. Encapsulation is a
+way to protect class members by restricting access to them. In Java, it is
+commonly implemented by declaring all instance variables private.
+Callers are required to use methods to retrieve or modify instance
+variables.
+
+Encapsulation is about protecting a class from unexpected use. It also
+allows us to modify the methods and behavior of the class later without
+someone already having direct access to an instance variable within the
+class. For example, we can change the data type of an instance variable
+but maintain the same method signatures. In this manner, we maintain full
+control over the internal workings of a class.
+
+Let’s take a look at the newly encapsulated (and immutable) Crane class:
+
+```java
+1: public final class Crane {
+2:    private final int numberEggs;
+3:    private final String name;
+4:    public Crane(int numberEggs, String name) {
+5:       if (numberEggs >= 0) this.numberEggs = numberEggs; // guard
+6:       else throw new IllegalArgumentException();
+7:      this.name = name;
+8:    }
+9:    public int getNumberEggs() { // getter
+10:      return numberEggs;
+11:   }
+12:   public String getName() { // getter
+13:      return name;
+14:   }
+15: }
+```
+
+Note that the instance variables are now private on lines 2 and 3. This
+means only code within the class can read or write their values. Since we
+wrote the class, we know better than to set a negative number of eggs. We
+added a method on lines 9–11 to read the value, which is called an
+accessor method or a getter.
+
+You might have noticed that we marked the class and its instance
+variables final, and we don’t have any mutator methods, or setters, to
+modify the value of the instance variables. That’s because we want our
+class to be immutable in addition to being well encapsulated. As you saw
+in Chapter 6, the immutable objects pattern is an object-oriented design
+pattern in which an object cannot be modified after it is created. Instead of
+modifying an immutable object, you create a new object that contains any
+properties from the original object you want copied over.
+
+To review, remember that data is private and getters/setters are public.
+You don’t even have to provide getters and setters. As long as the
+instance variables are private, you are good. For example, the following
+class is well encapsulated, although it is not terribly useful since it doesn’t
+declare any non-private methods:
+
+```java
+public class Vet {
+   private String name = "Dr Rogers";
+   private int yearsExperience = 25;
+}
+```
+
+You must omit the setters for a class to be immutable. Review Chapter 6
+for the additional rules on creating immutable objects.
+
 ## 6.2 Applying Records
+
+Our Crane class was 15 lines long. We can write that much more
+succinctly, as shown in Figure 7.6. Putting aside the guard clause on
+numberEggs in the constructor for a moment, this record is equivalent
+and immutable!
+
+<img width="713" height="200" alt="Captura de tela 2026-06-25 083312" src="https://github.com/user-attachments/assets/2515fcff-ec11-46e2-90de-7bb4eb94bab3" />
+
+Wow! It’s only one line long! A record is a special type of data-oriented
+class in which the compiler inserts boilerplate code for you.
+
+In fact, the compiler inserts much more than the 14 lines we wrote earlier.
+As a bonus, the compiler inserts useful implementations of the Object
+methods equals(), hashCode(), and toString(). We’ve covered a lot
+in one line of code!
+
+Now imagine that we had 10 data fields instead of 2. That’s a lot of
+methods we are saved from writing. And we haven’t even talked about
+constructors! Worse yet, any time someone changes a field, dozens of
+lines of related code may need to be updated. For example, name may be
+used in the constructor, toString(), equals() method, and so on. If we
+have an application with hundreds of POJOs, a record can save us
+valuable time.
+
+Creating an instance of a Crane and printing some fields is easy:
+```java
+var mommy = new Crane(4, "Cammy");
+System.out.println(mommy.numberEggs()); // 4
+System.out.println(mommy.name()); // Cammy
+```
+
+A few things should stand out here. First, we never defined any
+constructors or methods in our Crane declaration. How does the compiler
+know what to do? Behind the scenes, it creates a constructor for you with
+the parameters in the same order in which they appear in the record
+declaration. Omitting or changing the type order will lead to compiler
+errors:
+
+```java
+var mommy1 = new Crane("Cammy", 4); // DOES NOT COMPILE
+var mommy2 = new Crane("Cammy"); // DOES NOT COMPILE
+```
+
+For each field, it also creates an accessor as the field name, plus a set of
+parentheses. Unlike traditional POJOs or JavaBeans, the methods don’t
+have the prefix get or is. Just a few more characters that records save
+you from having to type! Finally, records override a number of methods
+in Object for you.
+
+Members Automatically Added to Records
+
+- Constructor: A constructor with the parameters in the same order as the record declaration
+- Accessor method: One accessor for each field
+- equals(): A method to compare two elements that returns true if each field is equal in terms of equals()
+- hashCode(): A consistent hashCode() method using all of the fields
+- toString(): A toString() implementation that prints each field of the record in a convenient, easy-to-read format
+
+The following shows examples of the new methods. Remember that the
+println() method will call the toString() method automatically on
+any object passed to it.
+
+```java
+var father = new Crane(0, "Craig");
+System.out.println(father); // Crane[numberEggs=0, name=Craig]
+var copy = new Crane(0, "Craig");
+System.out.println(copy); // Crane[numberEggs=0, name=Craig]
+System.out.println(father.equals(copy)); // true
+System.out.println(father.hashCode() + ", " + copy.hashCode()); // 1007, 1007
+```
+
+That’s the basics of records. We say “basics” because there’s a lot more
+you can do with them, as you see in the next sections.
+
+Fun fact: it is legal to have a record without any fields. It is simply
+declared with the record keyword and parentheses:
+
+```java
+public record Crane() {}
+```
+
+This is not the kind of thing you’d use in your own code, but it could
+come up on the exam.
+
+
 ## 6.3 Declaring Constructors
 ## 6.4 The Long Constructor
 ## 6.5 Compact Constructors
@@ -574,7 +760,6 @@ enum-provided implementation.
 ## 8.7 Omitting the permits Clause
 ## 8.8 Sealing Interfaces
 ## 8.9 Applying Pattern Matching to a Sealed Class
-
 
 # 9. Nested Classes
 
