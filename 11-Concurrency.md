@@ -1,78 +1,82 @@
-# Threads
+# 1. Introducing Threads
 
-### Introducing Threads
+## 1.1 Comparing to Virtual Threads
 
-### Thread’s Life Cycle
+## 1.2 Understanding Thread Concurrency
 
-### Platform threads and Virtual Threads
+## 1.3 Creating a Thread
 
-### Understanding Thread Concurrency
+## 1.4 Working with Daemon Threads
 
-### Creating a Thread
+## 1.5 Managing a Thread’s Life Cycle
 
-### Daemon Threads
+# 2. Concurrency API
 
-# Concurrency API
+## 2.1 Introducing the Single-Thread Executor
 
-### Single-Thread Executor
+## 2.2 Submitting Tasks
 
-### Submitting Tasks
+## 2.3 Waiting for Results
 
-### Waiting for Results
+## 2.4 Investigating Callable
 
-### Investigating Callable
+## 2.5 Shutting Down a Thread Executor
 
-### Shutting Down
+## 2.6 Scheduling Tasks
 
-### Scheduling Tasks
+## 2.7 Increasing Concurrency with Pools
 
-### Increasing Concurrency with Pools
+# 3. Identifying Threading Problems
 
-# Identifying Threading Problems
+## 3.1 Liveness
 
-### Liveness
+### 3.1.1 Deadlock
+### 3.1.2 Livelock
+### 3.1.3 Starvation
 
-- Deadlock
-- Livelock
-- Starvation
+## 3.2 Race Conditions
 
-### Race Conditions
+# 4. Thread-Safe Code
 
-# Thread-Safe Code
+## 4.1 Understanding Thread-Safety
 
-### Atomic Classes
+## 4.2 Protecting Data with Atomic Classes
 
-### Access with synchronized Blocks
+## 4.3 Improving Access with synchronized Blocks
 
-### Synchronizing Methods
+## 4.4 Synchronizing Methods
 
-### Lock Framework
+## 4.5 Lock Framework
 
-### Orchestrating Tasks with a CyclicBarrier
+### 4.5.1 Applying a ReentrantLock
+### 4.5.2 Attempting to Acquire a Lock
+### 4.5.3 Acquiring the Same Lock Twice
 
-# Concurrent Collections
+## 4.6 Orchestrating Tasks with a CyclicBarrier
 
-### Memory Consistency Errors
+# 5. Concurrent Collections
 
-### Concurrent Classes
+## 5.1 Understanding Memory Consistency Errors
 
-### Obtaining Synchronized Collections
+## 5.2 Working with Concurrent Classes
 
-# Parallel Streams
+## 5.3 Obtaining Synchronized Collections
 
-### Creating Parallel Streams
+# 6. Parallel Streams
 
-### Performing a Parallel Decomposition
+## 6.1 Creating Parallel Streams
 
-### Processing Parallel Reductions
+## 6.2 Performing a Parallel Decomposition
 
-### Performing Order-Based Tasks
+## 6.3 Processing Parallel Reductions
 
-### Combining Results with reduce()
+## 6.4 Performing Order-Based Tasks
 
-### Combining Results with collect()
+## 6.5 Combining Results with reduce()
 
-### Performing a Parallel Reduction on a Collector
+## 6.6 Combining Results with collect()
+
+## 6.7 Performing a Parallel Reduction on a Collector
 
 ---
 
