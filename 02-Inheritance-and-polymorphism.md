@@ -55,9 +55,14 @@
 
 ---
 
-# Understanding Inheritance
+# 1. Understanding Inheritance
 
-# Object Class
+## 1.1 Declaring a Subclass
+## 1.2 Class Modifiers
+## 1.3 Single vs. Multiple Inheritance
+## 1.4 Inheriting Object
+
+# 2. Object Class
 
 - getClass
 ```java
@@ -111,39 +116,42 @@ public final void wait(long timeout, int nanos);
 protected void finalize(); // deprecated
 ```
 
-# Super and this
+# 3. Super and this
 
-# Inheriting members
+# 4. Inheriting members
 
-### - Overriding a Method
-**- Rule #1: Method Signatures**\
-**- Rule #2: Access Modifiers**\
-**- Rule #3: Checked Exceptions**\
-**- Rule #4: Covariant Return Types**
-### - Redeclaring private Methods
-### - Hiding Static Methods
-### - Hiding Variables
-### - Writing final Methods
+## 4.1 Overriding a Method
 
-# Polymorphism
+### 4.1.1 Rule #1: Method Signatures
 
-### - Object vs. Reference
-### - Casting Objects
-### - Disallowed Casts
-### - Casting Interfaces
-### - The instanceof Operator
-### - Polymorphism and Method Overriding
-### - Overriding vs. Hiding Members
+### 4.1.2 Rule #2: Access Modifiers
 
-# Overloaded methods
+### 4.1.3 Rule #3: Checked Exceptions
 
-### - Reference Types
-### - Primitives
-### - Autoboxing
-### - Arrays
-### - Varargs
-### - Putting It All Together
+### 4.1.4 Rule #4: Covariant Return Types
 
-# Hidden methods
+## 4.2 Redeclaring private Methods
+## 4.3 Hiding Static Methods
+## 4.4 Hiding Variables
+## 4.5 Writing final Methods
 
+# 5. Understanding Polymorphism
 
+## 5.1 Object vs. Reference
+## 5.2 Casting Objects
+## 5.3 Disallowed Casts
+## 5.4 Casting Interfaces
+## 5.5 The instanceof Operator
+## 5.6 Polymorphism and Method Overriding
+## 5.7 Overriding vs. Hiding Members
+
+# 6. Overloaded methods
+
+## 6.1 Reference Types
+## 6.2 Primitives
+## 6.3 Autoboxing
+## 6.4 Arrays
+## 6.5 Varargs
+## 6.6 Putting It All Together
+
+# 7. Hidden methods
