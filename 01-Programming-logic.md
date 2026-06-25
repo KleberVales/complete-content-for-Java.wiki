@@ -1278,10 +1278,60 @@ variables as members.
 - Anonymous class: A special case of a local class that does not have a name
 
 ## 9.1 Declaring an Inner Class
-## 9.2 Instantiating an Instance of an Inner Class
-## 9.3 Referencing Members of an Inner Class
-## 9.4 Creating a static Nested Class
-## 9.5 Writing a Local Class
+
+An inner class, also called a member inner class, is a non-static type
+defined at the member level of a class (the same level as the methods,
+instance variables, and constructors). Because they are not top-level types,
+they can use any of the four access levels, not just public and package
+access.
+
+Inner classes have the following properties:
+
+- Can be declared public, protected, package, or private
+
+- Can extend a class and implement interfaces
+
+- Can be marked abstract or final
+
+- Can access members of the outer class, including private members
+
+### 9.1.1 Instantiating an Instance of an Inner Class
+### 9.1.2 Referencing Members of an Inner Class
+## 9.2 Creating a static Nested Class
+
+A static nested class is a static type defined at the member level. Unlike
+an inner class, a static nested class can be instantiated without an
+instance of the enclosing class. The trade-off, though, is that it can’t
+access instance variables or methods declared in the outer class.
+
+In other words, it is like a top-level class except for the following:
+
+- The nesting creates a namespace because the enclosing class name must be used to refer to it.
+
+- It can additionally be marked private or protected.
+
+- The enclosing class can refer to the fields and methods of the static nested class.
+
+## 9.3 Writing a Local Class
+
+A local class is a nested class defined within a method. Like local
+variables, a local class declaration does not exist until the method is
+invoked, and it goes out of scope when the method returns. This means
+you can create instances only from within the method. Those instances
+can still be returned from the method. This is just how local variables
+work.
+
+Local classes have the following properties:
+
+- Do not have an access modifier.
+
+- Can be declared final or abstract.
+
+- Can include instance and static members.
+
+- Have access to all fields and methods of the enclosing class (when defined in an instance method).
+
+- Can access final and effectively final local variables.
 
 # 10. Generics
 
