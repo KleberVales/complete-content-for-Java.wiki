@@ -171,7 +171,9 @@ public boolean isEmpty()
 public boolean isBlank()
 ```
 
-### Text block
+### 1.3.13 Formatting Values
+
+## 1.4 Text block
 
 ```java
 String test = """
@@ -228,7 +230,7 @@ oi
 ```
 
 
-### Understanding Equality
+## 1.5 Understanding Equality
 
 equals(Object): The equals(Object) method is used to
 compare objects, with the default implementation just using
@@ -284,7 +286,7 @@ The String Pool (also called the String Constant Pool) is a special area in Java
 - Runtime concatenation does NOT use the pool automatically
 - intern() puts a String into the pool
 
-### Formatting Values
+## 1.6 Formatting Values
 
 There are methods to format String values using formatting flags. Two
 of the methods take the format string as a parameter, and the other uses an
@@ -352,27 +354,27 @@ var str = "Food: %d tons".formatted(2.0); // IllegalFormatConversionException
 
 
 
-### Method Chaining
+## 1.7 Method Chaining
 
-# StringBuilder Class
+# 2. StringBuilder Class
 
-### Mutability and Chaining
+## 2.1 Mutability and Chaining
 
-### Creating a StringBuilder
+## 2.2 Creating a StringBuilder
 
-### StringBuilder Methods
+## 2.3 StringBuilder Methods
 
-- append
-- codePointAt
-- insert
-- delete
-- replace
-- reverse
-- equals
-- intern
+### 2.3.1 append
+### 2.3.2 codePointAt
+### 2.3.3 insert
+### 2.3.4 delete
+### 2.3.5 replace
+### 2.3.6 reverse
+### 2.3.7 equals
+### 2.3.8 intern
 
 
-# StringBuffer Class
+# 3. StringBuffer Class
 
 ---
 
