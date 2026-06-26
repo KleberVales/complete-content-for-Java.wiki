@@ -198,8 +198,6 @@ length of four 100-character strings, the first two values and the last two
 values could be computed independently. The intermediate result (200 +
 200) would then be combined into the final value.
 
-```
-
 ### 2.3.7 Collecting
 
 ## 2.4 Using Common Intermediate Operations
