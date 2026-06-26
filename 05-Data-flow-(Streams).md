@@ -243,6 +243,7 @@ streams are lazily evaluated. This means the stream isn’t created on line
 needed. On line 29, the List gets a new element. On line 30, the stream
 pipeline sees three elements when it runs giving us that count.
 
+
 ## 4.2 Chaining Optionals
 
 By now, you are familiar with the benefits of chaining operations in a
