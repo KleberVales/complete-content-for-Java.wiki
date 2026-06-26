@@ -264,6 +264,9 @@ pipeline sees three elements when it runs giving us that count.
 ## 3.3 Using Optional with Primitive Streams
 ## 3.4 Summarizing Statistics
 
+# 4. Working with Advanced Stream Pipeline Concepts
+
+## 4.1 Linking Streams to the Underlying Data
 
 ## 4.2 Chaining Optionals
 
