@@ -241,31 +241,6 @@ streams are lazily evaluated. This means the stream isn’t created on line
 needed. On line 29, the List gets a new element. On line 30, the stream
 pipeline sees three elements when it runs giving us that count.
 
-### 2.3.7 Collecting
-
-## 2.4 Using Common Intermediate Operations
-
-### 2.4.1 Filtering
-### 2.4.2 Removing Duplicates
-### 2.4.3 Restricting by Position
-### 2.4.4 Mapping
-### 2.4.5 Using flatMap
-### 2.4.6 Sorting
-### 2.4.7 Taking a Peek
-
-## 2.5 Putting Together the Pipeline
-
-# 3. Working with Primitive Streams
-
-## 3.1 Creating Primitive Streams
-## 3.2 Mapping Streams
-## 3.3 Using Optional with Primitive Streams
-## 3.4 Summarizing Statistics
-
-# 4. Working with Advanced Stream Pipeline Concepts
-
-## 4.1 Linking Streams to the Underlying Data
-
 ## 4.2 Chaining Optionals
 
 By now, you are familiar with the benefits of chaining operations in a
