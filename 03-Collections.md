@@ -129,6 +129,8 @@
 
 ## 2.1 Comparing List Implementations
 
+<img width="887" height="676" alt="Captura de tela 2026-06-26 074022" src="https://github.com/user-attachments/assets/73af6bc1-2451-43cf-bb23-8d18c6a6fc9b" />
+
 ## 2.2 Creating a List with a Factory
 
 ## 2.3 Creating a List with a Constructor
