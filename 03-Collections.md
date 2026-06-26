@@ -153,11 +153,15 @@
 
 ## 4.1 Comparing Deque Implementations
 
+<img width="897" height="606" alt="Captura de tela 2026-06-26 075034" src="https://github.com/user-attachments/assets/b6d38f15-fa33-43d7-93a3-b29b9d402ee6" />
+
 ## 4.2 Working with Queue and Deque Methods
 
 # 5. Using the Map Interface
 
 ## 5.1 Comparing Map Implementations
+
+<img width="850" height="590" alt="Captura de tela 2026-06-26 080345" src="https://github.com/user-attachments/assets/f22416d8-b6c9-444e-8ed8-d1478ee4af48" />
 
 ## 5.2 Working with Map Methods
 
