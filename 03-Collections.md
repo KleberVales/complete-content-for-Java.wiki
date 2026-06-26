@@ -145,6 +145,8 @@
 
 ## 3.1 Comparing Set Implementations
 
+<img width="907" height="598" alt="Captura de tela 2026-06-26 074747" src="https://github.com/user-attachments/assets/ae87d031-8be2-49e9-b415-05252843c3cb" />
+
 ## 3.2 Working with Set Methods
 
 # 4. Using the Queue and Deque Interfaces
