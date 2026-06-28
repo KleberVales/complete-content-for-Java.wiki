@@ -1594,15 +1594,178 @@ involves preventing passwords from entering the String pool.
 # 7. Working with Advanced APIs
 
 ## 7.1 Manipulating Input Streams
+
+All input stream classes include the following methods to manipulate the
+order in which data is read from an I/O stream:
+
+```java
+// InputStream and Reader
+public boolean markSupported()
+public void mark(int readLimit)
+public void reset() throws IOException
+public long skip(long n) throws IOException
+```
+
+The mark() and reset() methods return an I/O stream to an earlier
+position. Before calling either of these methods, you should call the
+markSupported() method, which returns true only if mark() is
+supported. The skip() method is pretty simple; it basically reads data
+from the I/O stream and discards the contents.
+
+
 ### 7.1.1 Marking Data
+
+Assume that we have an InputStream instance whose next values are
+LION. Consider the following code snippet:
+
+```java
+public void readData(InputStream is) throws IOException
+   System.out.print((char) is.read()); // L
+   if (is.markSupported()) {
+      is.mark(100); // Marks up to 100 bytes
+      System.out.print((char) is.read()); // I
+      System.out.print((char) is.read()); // OI 
+      is.reset(); // Resets stream to position before
+    }
+    System.out.print((char) is.read()); // I
+    System.out.print((char) is.read()); // O
+    System.out.print((char) is.read()); // N
+}
+```
+
+The code snippet will output LIOION if mark() is supported and LION
+otherwise. It’s a good practice to organize your read() operations so that
+the I/O stream ends up at the same position regardless of whether mark()
+is supported.
+
+What about the value of 100 that we passed to the mark() method? This
+value is called the readLimit. It instructs the I/O stream that we expect
+to call reset() after at most 100 bytes. If our program calls reset()
+after reading more than 100 bytes from calling mark(100), it may throw
+an exception, depending on the I/O stream class.
+
+
 ### 7.1.2 Skipping Data
+
+Assume that we have an InputStream instance whose next values are
+TIGERS. Consider the following code snippet:
+
+```java
+System.out.print ((char)is.read()); // T
+is.skip(2); // Skips I and G
+is.read(); // Reads E but doesn't output it
+System.out.print((char)is.read()); // R
+System.out.print((char)is.read()); // S
+```
+
+This code prints TRS at runtime. We skipped two characters, I and G. We
+also read E but didn’t use it anywhere, so it behaved like calling skip(1).
+The return parameter of skip() tells us how many values were skipped.
+
+For example, if we are near the end of the I/O stream and call
+skip(1000), the return value might be 20, indicating that the end of the
+I/O stream was reached after 20 values were skipped. Using the return
+value of skip() is important if you need to keep track of where you are
+in an I/O stream and how many bytes have been processed.
 
 ## 7.2 Discovering File Attributes
 ### 7.2.1 Checking for Symbolic Links
+
+Earlier, we saw that the Files class has methods called isDirectory()
+and isRegularFile(), which are similar to the isDirectory() and
+isFile() methods on File. While the File object can’t tell you if a
+reference is a symbolic link, the isSymbolicLink() method on Files
+can.
+
+It is possible for isDirectory() or isRegularFile() to return true
+for a symbolic link, as long as the link resolves to a directory or regular
+file, respectively. Let’s take a look at some sample code:
+
+```java
+System.out.print(Files.isDirectory(Path.of("/canine/fur.jpg")));
+System.out.print(Files.isSymbolicLink(Path.of("/canine/coyote")));
+System.out.print(Files.isRegularFile(Path.of("/canine/types.txt")));
+```
+
+The first example prints true if fur.jpg is a directory or a symbolic link
+to a directory and false otherwise. The second example prints true if /
+canine/coyote is a symbolic link, regardless of whether the file or
+directory it points to exists. The third example prints true if types.txt
+points to a regular file or a symbolic link that points to a regular file.
+
+
 ### 7.2.2 Checking File Accessibility
 
+In many file systems, it is possible to set a boolean attribute to a file that
+marks it hidden, readable, or executable. The Files class includes
+methods that expose this information: isHidden(), isReadable(),
+isWriteable(), and isExecutable().
+
+A hidden file can’t normally be viewed when listing the contents of a
+directory. The readable, writable, and executable flags are important in
+file systems where the filename can be viewed, but the user may not have
+permission to open the file’s contents, modify the file, or run the file as a
+program, respectively.
+
+Here we present an example of each method:
+
+```java
+System.out.print(Files.isHidden(Path.of("/walrus.txt")));
+System.out.print(Files.isReadable(Path.of("/seal/baby.png")));
+System.out.print(Files.isWritable(Path.of("dolphin.txt")));
+System.out.print(Files.isExecutable(Path.of("whale.png")));
+```
+
+If the walrus.txt file exists and is hidden within the file system, the first
+example prints true. The second example prints true if the baby.png
+file exists and its contents are readable. The third example prints true if
+the dolphin.txt file can be modified. Finally, the last example prints
+true if the file can be executed within the operating system. Note that the
+file extension does not necessarily determine whether a file is executable.
+For example, an image file that ends in .png could be marked executable
+in some file systems.
+
+With the exception of the isHidden() method, these methods do not
+declare any checked exceptions and return false if the file does not exist.
+
 ## 7.3 Improving Attribute Access
+
+Up until now, we have been accessing individual file attributes with
+multiple method calls. While this is functionally correct, there is often a
+cost each time one of these methods is called. Put simply, it is far more
+efficient to ask the file system for all of the attributes at once rather than
+performing multiple round trips to the file system. Furthermore, some
+attributes are file system–specific and cannot be easily generalized for all
+file systems.
+
+NIO.2 addresses both of these concerns by allowing you to construct
+views for various file systems with a single method call. A view is a group
+of related attributes for a particular file system type. That’s not to say that
+the earlier attribute methods that we just finished discussing do not have
+their uses. If you need to read only one attribute of a file or directory,
+requesting a view is unnecessary.
+
 ### 7.3.1 Understanding Attribute and View Types
+
+NIO.2 includes two methods for working with attributes in a single
+method call: a read-only attributes method and an updatable view method.
+For each method, you need to provide a file system type object, which
+tells the NIO.2 method which type of view you are requesting. By
+updatable view, we mean that we can both read and write attributes with
+the same object.
+
+Table lists the commonly used attributes and view types. For the
+exam, you only need to know about the basic file attribute types. The
+other views are for managing operating system–specific information.
+
+**The attributes and view types**
+| Attributes interface | View interface | Description |
+|---------------------|---------------|-------------|
+| BasicFileAttributes | BasicFileAttributeView | Basic set of<br>attributes<br>supported by all<br>file systems |
+| DosFileAttributes | DosFileAttributeView | Basic set of<br>attributes along<br>with those<br>supported by<br>DOS/Windows-<br>based systems |
+| PosixFileAttributes | PosixFileAttributeView | Basic set of<br>attributes along<br>with those<br>supported by<br>POSIX systems,<br>such as Unix,<br>Linux, Mac, etc. |
+
+
 ### 7.3.2 Retrieving Attributes
 ### 7.3.3 Modifying Attributes
 
