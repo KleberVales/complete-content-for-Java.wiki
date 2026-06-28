@@ -1000,7 +1000,104 @@ All fed!
 
 ## 6.3 Describing with jar
 
+Like the java command, the jar command can describe a module. These commands are equivalent:
+
+```java
+
+jar -f mods/zoo.animal.feeding.jar -d
+jar --file mods/zoo.animal.feeding.jar --describe-module
+
+```
+
+The output is slightly different from when we used the java command to
+describe the module. With jar, it outputs the following:
+
+```bash
+
+zoo.animal.feeding jar:file:///absolutePath/mods/zoo.animal.feeding.jar
+/!module-info.class
+exports zoo.animal.feeding
+requires java.base mandated
+
+```
+
 ## 6.4 Learning About Dependencies with jdeps
+
+The jdeps command gives you information about dependencies within a
+module. Unlike describing a module, it looks at the code in addition to the
+module declaration. This tells you what dependencies are actually used
+rather than simply declared. Luckily, you are not expected to memorize
+all the options for the exam.
+
+You are expected to understand how to use jdeps with projects that have
+not yet been modularized to assist in identifying dependencies and
+problems. First, we will create a JAR file from this class. If you are
+following along, feel free to copy the class from the online examples
+referenced at the beginning of the chapter rather than typing it in.
+
+```java
+// Animatronic.java
+
+package zoo.dinos;
+
+import java.time.*;
+import java.util.*;
+import sun.misc.Unsafe;
+
+public class Animatronic {
+
+   private List<String> names;
+   private LocalDate visitDate;
+
+   public Animatronic(List<String> names, LocalDate visitDate) {
+      this.names = names;
+      this.visitDate = visitDate;
+   }
+
+   public void unsafeMethod() {
+      Unsafe unsafe = Unsafe.getUnsafe();
+   }
+}
+```
+
+This example is silly. It uses a number of unrelated classes. The Bronx
+Zoo really did have electronic moving dinosaurs for a while, so at least
+the idea of having dinosaurs in a zoo isn’t beyond the realm of possibility.
+
+Now we can compile this file. You might have noticed that there is no
+module-info.java file. That is because we aren’t creating a module.
+We are looking into what dependencies we will need when we do
+modularize this JAR.
+
+```bash
+javac zoo/dinos/*.java
+```
+
+Compiling works, but it gives you some warnings about Unsafe being an
+internal API. Don’t worry about those for now—we discuss that shortly.
+(Maybe the dinosaurs went extinct because they did something unsafe.)
+Next, we create a JAR file.
+
+```bash
+jar -cvf zoo.dino.jar .
+```
+
+We can run the jdeps command against this JAR to learn about its
+dependencies. First, let’s run the command without any options. On the
+first two lines, the command prints the modules that we would need to add
+with a requires directive to migrate to the module system. It also prints
+a table showing what packages are used and what modules they
+correspond to.
+
+```bash
+jdeps zoo.dino.jar
+zoo.dino.jar -> java.base
+zoo.dino.jar -> jdk.unsupported
+ zoo.dinos -> java.lang java.base
+ zoo.dinos -> java.time java.base
+ zoo.dinos -> java.util java.base
+ zoo.dinos -> sun.misc JDK internal API (jdk.unsupported)
+```
 
 ## 6.5 Using the --jdk-internals Flag
 
