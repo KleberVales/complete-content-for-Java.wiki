@@ -318,9 +318,114 @@ java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 
 # 3. Updating Our Example for Multiple Modules
 
+As you can see in Figure, all three
+of the other modules in our system depend on the zoo.animal.feeding
+module.
+
+<img width="718" height="407" alt="Captura de tela 2026-06-28 075203" src="https://github.com/user-attachments/assets/67f08fe4-3f72-4cfd-87ff-39fbdbb14d4d" />
+
 ## 3.1 Updating the Feeding Module
 
+The exports directive is used to indicate that a module intends for those
+packages to be used by Java code outside the module.
+
+```java
+module zoo.animal.feeding {
+   exports zoo.animal.feeding;
+}
+```
+
+Recompiling and repackaging the module will update the module-
+info.class inside our zoo.animal.feeding.jar file. These are the
+same javac and jar commands you ran previously:
+
+```bash
+javac -p mods -d feeding feeding/zoo/animal/feeding/*.java feeding/module-info.java
+```
+
+```bash
+jar -cvf mods/zoo.animal.feeding.jar -C feeding/ .
+```
+
 ## 3.2 Creating a Care Module
+
+Next, let’s create the zoo.animal.care module. This time, we are going
+to have two packages. The zoo.animal.care.medical package will
+have the classes and methods that are intended for use by other modules.
+The zoo.animal.care.details package is only going to be used by
+this module. It will not be exported from the module. Think of it as
+healthcare privacy for the animals.
+
+Figure shows the contents of this module. Remember that all
+modules must have a module-info.java file.
+
+<img width="715" height="421" alt="Captura de tela 2026-06-28 075558" src="https://github.com/user-attachments/assets/b2804994-8f87-40c2-a61b-0cb2ea79c06a" />
+
+The module contains two basic packages and classes in addition to the
+module-info.java file:
+
+```java
+// HippoBirthday.java
+package zoo.animal.care.details;
+import zoo.animal.feeding.*;
+public class HippoBirthday {
+   private Task task;
+} 
+
+```java
+// Diet.java
+package zoo.animal.care.medical;
+public class Diet { 
+}
+´´´
+
+This time the module-info.java file specifies three things:
+
+```java
+
+1: module zoo.animal.care {
+2:    exports zoo.animal.care.medical;
+3:    requires zoo.animal.feeding;
+4: }
+
+´´´
+
+Line 1 specifies the name of the module. Line 2 lists the package we are
+exporting so it can be used by other modules. So far, this is similar to the
+zoo.animal.feeding module.
+
+On line 3, we see a new directive. The requires statement specifies that
+a module is needed. The zoo.animal.care module depends on the
+zoo.animal.feeding module.
+
+Next, we need to figure out the directory structure. We will create two
+packages. The first is zoo.animal.care.details and contains one
+class named HippoBirthday. The second is
+zoo.animal.care.medical, which contains one class named Diet. Try
+to draw the directory structure on paper or create it on your computer. If
+you are trying to run these examples without using the online code, just
+create classes without variables or methods for everything except the
+module-info.java files.
+
+You might have noticed that the packages begin with the same prefix as
+the module name. This is intentional. You can think of it as if the module
+name “claims” the matching package and all subpackages.
+To review, we now compile and package the module:
+
+```java
+javac -p mods -d care care/zoo/animal/care/details/*.java
+care/zoo/animal/care/medical/*.java care/module-info.java
+```
+
+We compile both packages and the module-info.java file. In the real
+world, you’ll use a build tool rather than doing this by hand. For the
+exam, you just list all the packages and/or files you want to compile.
+
+Now that we have compiled code, it’s time to create the module JAR:
+
+```java
+jar -cvf mods/zoo.animal.care.jar -C care/ .
+´´´
 
 ## 3.3 Creating the Talks Module
 
