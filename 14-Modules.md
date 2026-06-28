@@ -444,7 +444,8 @@ must be two requires statements in the module-info.java file.
 Figure shows the contents of this module. We are going to export all
 three packages in this module.
 
-![Uploading Captura de tela 2026-06-28 081656.png…]()
+<img width="711" height="425" alt="Captura de tela 2026-06-28 081656" src="https://github.com/user-attachments/assets/65ef1191-a80b-44c8-b218-c810b312c30a" />
+
 
 First let’s look at the module-info.java file for zoo.animal.talks:
 
@@ -478,6 +479,42 @@ Our final module is zoo.staff. Figure shows that there is only one
 package inside. We will not be exposing this package outside the module.
 
 <img width="708" height="262" alt="Captura de tela 2026-06-28 081921" src="https://github.com/user-attachments/assets/d53d70e8-6757-49f3-8f57-36fa0377b230" />
+
+Based on Figure, do you know what should go in the module-
+info.java?
+
+There are three arrows in Figure 12.11 pointing from zoo.staff to other
+modules. These represent the three modules that are required. Since no
+packages are to be exposed from zoo.staff, there are no exports
+statements. This gives us the following:
+
+```java
+module zoo.staff {
+   requires zoo.animal.feeding;
+   requires zoo.animal.care;
+   requires zoo.animal.talks;
+} 
+```
+
+<img width="542" height="300" alt="Captura de tela 2026-06-28 082221" src="https://github.com/user-attachments/assets/fe8fefe2-7f93-4076-aeb3-b76cbbad0d73" />
+
+In this module, we have a single class in the Jobs.java file:
+
+```java
+package zoo.staff;
+public class Jobs { }
+```
+
+For those of you following along on your computer, create a class in the
+package. The following are the commands to compile and build the
+module:
+
+```bash
+javac -p mods -d staff staff/zoo/staff/*.java staff/module-info.java
+
+jar -cvf mods/zoo.staff.jar -C staff/.
+```
+
 
 # 4. Diving into the Module Declaration
 
