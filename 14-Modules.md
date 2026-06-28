@@ -840,8 +840,7 @@ Again, we need a module-info.java file to create a module.
 // module-info.java
 module zoo.tours.agency {
    requires zoo.tours.api;
-   provides zoo.tours.api.Tour with
-   zoo.tours.agency.TourImpl;
+   provides zoo.tours.api.Tour with zoo.tours.agency.TourImpl;
 }
 ```
 
@@ -860,13 +859,144 @@ provides interfaceName with className;
 
 ## 6.1 Identifying Built-in Modules
 
+**Common modules**
+| Module name | What it contains | Coverage in book |
+|-------------|------------------|------------------|
+| java.base | Collections, math, IO, NIO.2,<br>concurrency, etc. | Most of this book |
+| java.desktop | Abstract Windows Toolkit (AWT)<br>and Swing | Not on exam beyond<br>module name |
+| java.logging | Logging | Not on exam beyond<br>module name |
+| java.sql | JDBC | Not on exam beyond<br>module name |
+| java.xml | Extensible Markup Language<br>(XML) | Not on exam beyond<br>module name |
+
+**Java modules prefixed with java**
+| Module name |
+|-------------|
+| java.base |
+| java.naming |
+| java.smartcardio |
+| java.compiler |
+| java.net.http |
+| java.sql |
+| java.datatransfer |
+| java.prefs |
+| java.sql.rowset |
+| java.desktop |
+| java.rmi |
+
+**Java modules prefixed with jdk**
+| Module name | Module name | Module name |
+|-------------|-------------|-------------|
+| jdk.accessibility | jdk.jcmd | jdk.management.agent |
+| jdk.attach | jdk.jconsole | jdk.management.jfr |
+| jdk.charsets | jdk.jdeps | jdk.naming.dns |
+| jdk.compiler | jdk.jdi | jdk.naming.rmi |
+| jdk.crypto.cryptoki | jdk.jdwp.agent | jdk.net |
+| jdk.crypto.ec | jdk.jfr | jdk.nio.mapmode |
+| jdk.dynalink | jdk.jlink | jdk.sctp |
+| jdk.editpad | jdk.jpackage | jdk.security.auth |
+| jdk.hotspot.agent | jdk.jshell | jdk.security.jgss |
+| jdk.httpserver | jdk.jsobject | jdk.xml.dom |
+| jdk.incubator.vector | jdk.jstatd | jdk.zipfs |
+| jdk.jartool | jdk.localedata | jdk.javadoc |
+| jdk.management | | |
+
 ## 6.2 Getting Details with java
+
+The java command has three module-related options. One describes a
+module, another lists the available modules, and the third shows the
+module resolution logic.
 
 ### 6.2.1 Describing a Module
 
+Suppose you are given the zoo.animal.feeding module JAR file and
+want to know about its module structure. You could “unjar” it and open
+the module-info.java file. This would show you that the module
+exports one package and doesn’t explicitly require any modules.
+
+```java
+module zoo.animal.feeding {
+   exports zoo.animal.feeding;
+}
+```
+
+However, there is an easier way. The java command has an option to
+describe a module. The following two commands are equivalent:
+
+```bash
+java -p mods -d zoo.animal.feeding
+
+java -p mods --describe-module zoo.animal.feeding
+```
+
+Each prints information about the module. For example, it might print
+this:
+
+```bash
+zoo.animal.feeding file:///absolutePath/mods/
+zoo.animal.feeding.jar
+exports zoo.animal.feeding
+requires java.base mandated
+```
+
 ### 6.2.2 Listing Available Modules
 
+In addition to describing modules, you can use the java command to list
+the modules that are available. The simplest form lists the modules that
+are part of the JDK.
+
+```java
+java --list-modules
+```
+
+When we ran it, the output went on for about 70 lines and starts with this:
+
+```bash
+java.base@21
+java.compiler@21
+java.datatransfer@21
+```
+
+More interestingly, you can use this command with custom code. Let’s try
+again with the directory containing our zoo modules.
+
+```java
+java -p mods --list-modules
+```
+
+How many extra lines do you expect to be in the output this time? There
+are eight more; the ones we’ve created in this chapter. Two of the custom
+lines look like this:
+
+```bash
+zoo.animal.care file:///absolutePath/mods/
+zoo.animal.care.jar
+zoo.animal.feeding file:///absolutePath/mods/
+zoo.animal.feeding.jar
+```
+
 ### 6.2.3 Showing Module Resolution
+
+If listing the modules doesn’t give you enough output, you can also use
+the --show-module-resolution option. You can think of it as a way of
+debugging modules. It spits out a lot of output when the program starts
+up. Then it runs the program.
+
+```java
+java --show-module-resolution -p feeding -m zoo.animal.feeding/zoo.animal.feeding.Task
+```
+
+Luckily, you don’t need to understand this output. That said, having seen
+it will make it easier to remember. Here’s a snippet of the output:
+
+```bash
+root zoo.animal.feeding file:///absolutePath/feeding/
+java.base binds java.desktop jrt:/java.desktop
+…java.base binds jdk.jartool jrt:/jdk.jartool
+jdk.security.auth requires java.naming jrt:/java.naming
+jdk.security.auth requires java.security.jgss jrt:/
+…java.security.jgss
+All fed!
+```
 
 ## 6.3 Describing with jar
 
