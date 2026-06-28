@@ -36,13 +36,6 @@
 
 ## 4.5 Opening a Package
 
-- exports
-- requires
-- requires transitive
-- opens
-- uses
-- provides
-
 # 5. Creating a Service
 
 ## 5.1 Declaring the Service Provider Interface
@@ -515,25 +508,109 @@ javac -p mods -d staff staff/zoo/staff/*.java staff/module-info.java
 jar -cvf mods/zoo.staff.jar -C staff/.
 ```
 
-
 # 4. Diving into the Module Declaration
 
 ## 4.1 Exporting a Package
 
+We’ve already seen how exports packageName exports a package to
+other modules. It’s also possible to export a package to a specific module.
+
+```java
+module zoo.animal.talks {
+   exports zoo.animal.talks.content to zoo.staff;
+   exports zoo.animal.talks.media;
+   exports zoo.animal.talks.schedule;
+
+   requires zoo.animal.feeding;
+   requires zoo.animal.care;
+}
+```
+
+From the zoo.staff module, nothing has changed. However, no other
+modules would be allowed to access that package.
+
+You might have noticed that none of our other modules requires
+zoo.animal.talks in the first place. However, we don’t know what
+other modules will exist in the future. It is important to consider future
+use when designing modules. Since we want only the one module to have
+access, we only allow access for that module.
+
+The exports directive essentially gives us more levels of access control.
+
+Table lists the full access control options.
+
+**Access control with modules**
+| Level     | Within module code              | Outside module                         |
+|-----------|---------------------------------|----------------------------------------|
+| private   | Available only within class     | No access                              |
+| Package   | Available only within package   | No access                              |
+| protected | Available only within package<br>or to subclasses | Accessible to subclasses only if<br>package is exported |
+| public    | Available to all classes        | Accessible only if package is<br>exported |
+
 ## 4.2 Requiring a Module Transitively
 
-## 4.3 Effects of requires transitive
+As you saw earlier in this chapter, requires moduleName specifies that
+the current module depends on moduleName. There’s also a requires
+transitive moduleName, which means that any module that requires
+this module will also depend on moduleName.
 
-## 4.4 Duplicate requires Statements
+<img width="710" height="393" alt="Captura de tela 2026-06-28 083634" src="https://github.com/user-attachments/assets/846f95c9-2a00-4854-af2a-328b1e30b739" />
+
+Given our new module declarations, and using Figure 12.12, what is the
+effect of applying the transitive modifier to the requires statement in
+our zoo.animal.care module? Applying the transitive modifier has
+the following effects:
+
+- Module zoo.animal.talks can optionally declare that it requires the zoo.animal.feeding module, but it is not required.
+
+- Module zoo.animal.care cannot be compiled or executed without access to the zoo.animal.feeding module.
+
+- Module zoo.animal.talks cannot be compiled or executed without access to the zoo.animal.care module.
+
+### 4.2.1 Duplicate requires Statements
+
+One place the exam might try to trick you is mixing requires and
+requires transitive. Can you think of a reason this code doesn’t
+compile?
+
+```java
+module bad.module {
+   requires zoo.animal.talks;
+   requires transitive zoo.animal.talks;
+}
+```
+Java doesn’t allow you to repeat the same module in a requires clause.
+It is redundant and most likely an error in coding. Keep in mind that
+requires transitive is like requires plus some extra behavior.
 
 ## 4.5 Opening a Package
 
-- exports
-- requires
-- requires transitive
-- opens
-- uses
-- provides
+Java allows callers to inspect and call code at runtime with a technique
+called reflection. This is a powerful approach that allows calling code that
+might not be available at compile time. It can even be used to subvert
+access control! Don’t worry—you don’t need to know how to write code
+using reflection for the exam.
+
+The opens directive is used to enable reflection of a package within a
+module. You only need to be aware that the opens directive exists rather
+than understanding it in detail for the exam.
+
+Since reflection can be dangerous, the module system requires developers
+to explicitly allow reflection in the module declaration if they want calling
+modules to be allowed to use it. The following shows how to enable
+reflection for two packages in the zoo.animal.talks module:
+
+```java
+module zoo.animal.talks {
+   opens zoo.animal.talks.schedule;
+   opens zoo.animal.talks.media to zoo.staff;
+}
+```
+
+The first example allows any module using this one to use reflection. The
+second example gives that privilege only to the zoo.staff module.
+There are two more directives you need to know for the exam—
+provides and uses—which are covered in the following section.
 
 # 5. Creating a Service
 
