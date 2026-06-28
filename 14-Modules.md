@@ -368,16 +368,18 @@ module-info.java file:
 // HippoBirthday.java
 package zoo.animal.care.details;
 import zoo.animal.feeding.*;
+
 public class HippoBirthday {
    private Task task;
 } 
+```
 
 ```java
 // Diet.java
 package zoo.animal.care.medical;
 public class Diet { 
 }
-´´´
+```
 
 This time the module-info.java file specifies three things:
 
@@ -388,7 +390,7 @@ This time the module-info.java file specifies three things:
 3:    requires zoo.animal.feeding;
 4: }
 
-´´´
+```
 
 Line 1 specifies the name of the module. Line 2 lists the package we are
 exporting so it can be used by other modules. So far, this is similar to the
