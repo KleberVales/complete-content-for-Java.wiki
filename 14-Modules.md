@@ -1099,7 +1099,49 @@ zoo.dino.jar -> jdk.unsupported
  zoo.dinos -> sun.misc JDK internal API (jdk.unsupported)
 ```
 
+Note that java.base is always included. It also says which modules
+contain packages used by the JAR. If we run in summary mode, we only
+see just the first part where jdeps lists the modules. There are two
+formats for the summary flag:
+
+```bash
+
+jdeps -s zoo.dino.jar
+jdeps -summary zoo.dino.jar
+
+zoo.dino.jar -> java.base
+zoo.dino.jar -> jdk.unsupported
+
+```
+
+For a real project, the dependency list could include dozens or even
+hundreds of packages. It’s useful to see the summary of just the modules.
+This approach also makes it easier to see whether jdk.unsupported is
+in the list.
+
+There is also a --module-path option that you can use if you want to
+look for modules outside the JDK. Unlike other commands, there is no
+short form for this option on jdeps.
+
 ## 6.5 Using the --jdk-internals Flag
+
+The jdeps command has an option to provide details about these
+unsupported APIs. The output looks something like this:
+
+```bash
+jdeps --jdk-internals zoo.dino.jar
+
+zoo.dino.jar -> jdk.unsupported
+zoo.dinos.Animatronic -> sun.misc.Unsafe
+JDK internal API (jdk.unsupported)
+
+Warning: <omitted warning>
+
+JDK Internal API    Suggested Replacement
+________________    _____________________
+sun.misc.Unsafe    See http://openjdk.java.net/
+jeps/260
+```
 
 ## 6.6 Using Module Files with jmod
 
