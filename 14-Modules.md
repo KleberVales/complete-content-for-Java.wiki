@@ -110,13 +110,44 @@
 
 
 
-
+---
 
 
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
+---
+
 # 1. Introducing Modules
+
+A real project will consist of hundreds or
+thousands of classes grouped into packages. These packages are grouped
+into Java archive (JAR) files. A JAR is a zip file with some extra
+information, and the extension is .jar.
+
+Some open-source projects even depend on functionality in other open-
+source projects. For example, Spring is a commonly used framework, and
+JUnit is a commonly used testing library. To use either, you need to make
+sure you have compatible versions of all the relevant JARs available at
+runtime. This complex chain of dependencies and minimum versions is
+often referred to by the community as JAR hell. Hell is an excellent way of
+describing the wrong version of a class being loaded or even a
+ClassNotFoundException at runtime.
+
+The Java Platform Module System (JPMS) groups code at a higher level. The
+main purpose of a module is to provide groups of related packages that
+offer developers a particular set of functionality. It’s like a JAR file,
+except a developer chooses which packages are accessible outside the
+module. Let’s look at what modules are and what problems they are
+designed to solve.
+
+The Java Platform Module System includes the following:
+
+    - A format for module JAR files
+
+    - Partitioning of the JDK into modules
+
+    - Additional command-line options for Java tools
 
 ## 1.1 Exploring a Module
 
