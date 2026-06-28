@@ -614,13 +614,247 @@ provides and uses—which are covered in the following section.
 
 # 5. Creating a Service
 
+A service is composed of
+an interface, any classes the interface references, and a way of looking up
+implementations of the interface. The implementations are not part of the
+service.
+
+We will be using a tour application in the services section. It has four
+modules shown in Figure. In this example, the zoo.tours.api and
+zoo.tours.reservations modules make up the service since they
+consist of the interface and lookup functionality.
+
+<img width="731" height="338" alt="Captura de tela 2026-06-28 084857" src="https://github.com/user-attachments/assets/b2577cb6-6099-4cc8-bada-018870d47fc3" />
+
+
 ## 5.1 Declaring the Service Provider Interface
+
+First, the zoo.tours.api module defines a Java object called Souvenir.
+It is considered part of the service because it will be referenced by the
+interface.
+
+```java
+// Souvenir.java
+package zoo.tours.api;
+public record Souvenir(String description) { 
+}
+```
+
+Next, the module contains a Java interface type. This interface is called
+the service provider interface because it specifies what behavior our service
+will have. In this case, it is a simple API with three methods.
+
+```java
+// Tour.java
+package zoo.tours.api;
+public interface Tour {
+   String name();
+   int length();
+   Souvenir getSouvenir();
+}
+```
+
+All three methods use the implicit public modifier. Since we are working
+with modules, we also need to create a module-info.java file so our
+module definition exports the package containing the interface.
+
+```java
+// module-info.java
+module zoo.tours.api {
+   exports zoo.tours.api;
+}
+```
+
+Now that we have both files, we can compile and package this module.
+
+
+```bash
+javac -d serviceProviderInterfaceModule serviceProviderInterfaceModule/zoo/tours/api/*.java
+serviceProviderInterfaceModule/module-info.java
+
+jar -cvf mods/zoo.tours.api.jar -C serviceProviderInterfaceModule/ .
+```
 
 ## 5.2 Creating a Service Locator
 
+To complete our service, we need a service locator. A service locator can
+find any classes that implement a service provider interface.
+
+Luckily, Java provides a ServiceLoader class to help with this task.
+You pass the service provider interface type to its load() method, and
+Java will return any implementation services it can find. The following
+class shows it in action:
+
+```java
+// TourFinder.java
+package zoo.tours.reservations;
+import java.util.*;
+import zoo.tours.api.*;
+
+public class TourFinder {
+
+   public static Tour findSingleTour() {
+      ServiceLoader<Tour> loader = ServiceLoader.load(Tour.class);
+
+      for (Tour tour : loader)
+          return tour;
+
+      return null;
+   }
+
+   public static List<Tour> findAllTours() {
+
+      List<Tour> tours = new ArrayList<>();
+      ServiceLoader<Tour> loader = ServiceLoader.load(Tour.class);
+
+      for (Tour tour : loader)
+         tours.add(tour);
+
+      return tours;
+    }
+}
+```
+
+As you can see, we provided two lookup methods. The first is a
+convenience method if you are expecting exactly one Tour to be returned.
+
+The other returns a List, which accommodates any number of service
+providers. At runtime, there may be many service providers (or none) that
+are found by the service locator.
+
+Our module definition exports the package with the lookup class
+TourFinder. It requires the service provider interface package. It also
+has the uses directive since it will be looking up a service.
+
+```java
+// module-info.java
+module zoo.tours.reservations {
+   exports zoo.tours.reservations;
+   requires zoo.tours.api;
+   uses zoo.tours.api.Tour;
+}
+```
+
+Remember that both requires and uses are needed, one for compilation
+and one for lookup. Finally, we compile and package the module.
+
+```java
+javac -p mods -d serviceLocatorModul serviceLocatorModule/zoo/tours/reservations/*.java
+serviceLocatorModule/module-info.java
+
+jar -cvf mods/zoo.tours.reservations.jar -C serviceLocatorModule/ .
+```
+
+Now that we have the interface and lookup logic, we have completed
+our service.
+
 ## 5.3 Invoking from a Consumer
 
+Next up is to call the service locator by a consumer. A consumer (or client)
+refers to a module that obtains and uses a service. Once the consumer has
+acquired a service via the service locator, it is able to invoke the methods
+provided by the service provider interface.
+
+```java
+// Tourist.java
+package zoo.visitor;
+
+import java.util.*;
+import zoo.tours.api.*;
+import zoo.tours.reservations.*;
+
+public class Tourist {
+   public static void main(String[] args) {
+      Tour tour = TourFinder.findSingleTour();
+      System.out.println("Single tour: " + tour);
+      List<Tour> tours = TourFinder.findAllTours();
+      System.out.println("# tours: " + tours.size());
+   }
+}
+```
+
+Our module definition doesn’t need to know anything about the
+implementations since the zoo.tours.reservations module is
+handling the lookup.
+
+```java
+// module-info.java
+module zoo.visitor {
+  requires zoo.tours.api;
+  requires zoo.tours.reservations;
+}
+```
+
+This time, we get to run a program after compiling and packaging.
+
+```bash
+javac -p mods -d consumerModule consumerModule/zoo/visitor/*.java consumerModule/
+module-info.java
+
+jar -cvf mods/zoo.visitor.jar -C consumerModule/ .
+
+java -p mods -m zoo.visitor/zoo.visitor.Tourist
+
+```
+
+The program outputs the following:
+
+```java
+Single tour: null
+# tours: 0
+```
+
+Well, that makes sense. We haven’t written a class that implements the
+interface yet.
+
 ## 5.4 Adding a Service Provider
+
+A service provider is the implementation of a service provider interface. As
+we said earlier, at runtime it is possible to have multiple implementation
+classes or modules. We will stick to one here for simplicity.
+
+Our service provider is the zoo.tours.agency package because we’ve
+outsourced the running of tours to a third party.
+
+```java
+// TourImpl.java
+package zoo.tours.agency;
+import zoo.tours.api.*;
+
+public class TourImpl implements Tour {
+   public String name() {
+      return "Behind the Scenes";
+   }
+   public int length() {
+      return 120;
+   }
+   public Souvenir getSouvenir() {
+      return new Souvenir("stuffed animal");
+   }
+}
+```
+
+Again, we need a module-info.java file to create a module.
+
+```java
+// module-info.java
+module zoo.tours.agency {
+   requires zoo.tours.api;
+   provides zoo.tours.api.Tour with
+   zoo.tours.agency.TourImpl;
+}
+```
+
+The module declaration requires the module containing the interface as a
+dependency. We don’t export the package that implements the interface
+since we don’t want callers referring to it directly. Instead, we use the
+provides directive. This allows us to specify that we provide an
+implementation of the interface with a specific implementation class. The
+syntax looks like this:
+
+```text
+provides interfaceName with className;
+```
 
 # 6. Discovering Modules
 
