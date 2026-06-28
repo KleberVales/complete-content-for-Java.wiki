@@ -427,11 +427,57 @@ Now that we have compiled code, it’s time to create the module JAR:
 
 ```java
 jar -cvf mods/zoo.animal.care.jar -C care/ .
-´´´
+```
 
 ## 3.3 Creating the Talks Module
 
+So far, we’ve used only one exports and requires statement in a
+module. Now you’ll learn how to handle exporting multiple packages or
+requiring multiple modules. In Figure, observe that the
+zoo.animal.talks module depends on two modules:
+
+zoo.animal.feeding and zoo.animal.care. This means that there
+must be two requires statements in the module-info.java file.
+
+<img width="737" height="412" alt="Captura de tela 2026-06-28 081615" src="https://github.com/user-attachments/assets/9c376e66-62db-418a-b089-3f1570882247" />
+
+Figure shows the contents of this module. We are going to export all
+three packages in this module.
+
+![Uploading Captura de tela 2026-06-28 081656.png…]()
+
+First let’s look at the module-info.java file for zoo.animal.talks:
+
+```java
+1: module zoo.animal.talks {
+2:    exports zoo.animal.talks.content;
+3:    exports zoo.animal.talks.media;
+4:    exports zoo.animal.talks.schedule;
+5:
+6:    requires zoo.animal.feeding;
+7:    requires zoo.animal.care;
+8: }
+```
+
+If you are still following along on your computer, create these classes in
+the packages. The following are the commands to compile and build the
+module:
+
+```bash
+javac -p mods -d talks talks/zoo/animal/talks/content/*.java talks/zoo/
+animal/talks/media/*.java
+
+talks/zoo/animal/talks/schedule/*.java talks/module-info.java
+
+jar -cvf mods/zoo.animal.talks.jar -C talks/ .
+```
+
 ## 3.4 Creating the Staff Module
+
+Our final module is zoo.staff. Figure shows that there is only one
+package inside. We will not be exposing this package outside the module.
+
+<img width="708" height="262" alt="Captura de tela 2026-06-28 081921" src="https://github.com/user-attachments/assets/d53d70e8-6757-49f3-8f57-36fa0377b230" />
 
 # 4. Diving into the Module Declaration
 
