@@ -1143,29 +1143,153 @@ sun.misc.Unsafe    See http://openjdk.java.net/
 jeps/260
 ```
 
+The --jdk-internals option lists any classes you are using that call an
+internal API along with which API. At the end, it provides a table
+suggesting what you should do about it. If you wrote the code calling the
+internal API, this message is useful. If not, the message would be useful
+to the team that did write the code. You, on the other hand, might need to
+update or replace that JAR file entirely with one that fixes the issue. Note
+that -jdkinternals is equivalent to --jdk-internals.
+
 ## 6.6 Using Module Files with jmod
+
+The next command you need to know for the exam is jmod. You might
+think a JMOD file is a Java module file. Not quite. Oracle recommends
+using JAR files for most modules. JMOD files are recommended only
+when you have native libraries or something that can’t go inside a JAR
+file. This is unlikely to affect you in the real world.
+
+The most important thing to remember is that jmod is only for working
+with the JMOD files. Conveniently, you don’t have to memorize the
+syntax for jmod. Table 12.9 lists the common modes.
+
+**Modes using jmod**
+| Operation | Description |
+|-----------|-------------|
+| create | Creates JMOD file. |
+| extract | Extracts all files from JMOD. Works like unzipping. |
+| describe | Prints module details such as requires. |
+| list | Lists all files in JMOD file. |
+| hash | Prints or records hashes. |
 
 ## 6.7 Creating Java Runtime Images with jlink
 
+One of the benefits of modules is being able to supply just the parts of
+Java you need. Our zoo example from the beginning of the chapter
+doesn’t have many dependencies. If the user already doesn’t have Java or
+is on a device without much memory, downloading a JDK that is more
+than 150 MB is a big ask. Let’s see how big the package actually needs to
+be! This command creates our smaller distribution, referred to as a runtime
+image:
+
+```bash
+jlink --module-path mods --add-modules zoo.animal.talks --output zooApp
+```
+
+First we specify where to find the custom modules with -p or --module-
+path. Then we specify our module names with --add-modules. This
+will include the dependencies it requires as long as they can be found.
+Finally, we specify the folder name of our smaller JDK with --output.
+
+Our runtime image is stored in the output directory, which contains the
+bin, conf, include, legal, lib, and man directories along with a
+release file. These should look familiar as you find them in the full JDK as
+well.
+
+When we run this command and zip up the zooApp directory, the file is
+only 15 MB. This is an order of magnitude smaller than the full JDK.
+Where did this space savings come from? There are many modules in the
+JDK we don’t need. Additionally, development tools like javac don’t
+need to be in a runtime image.
+
+There are a lot more items to customize this process that you don’t need
+to know for the exam. For example, you can skip generating the help
+documentation and save even more space.
+
 ## 6.8 Creating Self-Contained Java Applications with jpackage
 
-## 6.9 Comands
+Unlike jlink which can only create a runtime image, the jpackage
+command can create an application image. An application image is a single
+executable file capable of running your application on a specific platform.
+For example, you get an .exe file for Windows or a .dmg file for Mac.
 
-- java: Describing a Module; Listing Available Modules; Showing Module Resolution
-- jar
-- jmod
-- jdeps
-- jlink
-- jpackage
-- jimage
+Both jlink and jpackage provide the parts of Java you need in order to
+run. And for both, you do not need a JDK to already be installed on the
+system you want to run the application on.
+
+Besides output formats, a big difference between jlink and jpackage is
+that jpackage can package both modular and non-modular applications
+while jlink is limited to modular applications.
+
+A command to create a modular application for the
+zoo.animal.feeding module from this chapter is:
+
+```bash
+jpackage --name feedingTask --module-path mods --module zoo.animal.feeding/zoo.animal.feeding.Task
+```
+
+On Mac, this creates the file feedingTask-1.0.dmg. Let’s take a look at
+the options. First --name or -n gives the name of the application in the
+created filename. You can pass --app-version if you want a version
+other than 1.0, the default. The --module-path (or -p) and --module
+(or -m) parameters should look familiar from running a modular
+application. You can even call --add-modules like in jlink to add extra
+modules that aren’t in your module-info file.
+
+You don’t have to know this for the exam, but you can even run jlink to
+create a runtime image and use that as input to create an application image
+with jpackage!
 
 # 7. Comparing Types of Modules
 
 ## 7.1 Named Modules
 
+A named module is one containing a module-info.java file. To review,
+this file appears in the root of the JAR alongside one or more packages.
+Unless otherwise specified, a module is a named module. Named modules
+appear on the module path rather than the classpath. Later, you learn what
+happens if a JAR containing a module-info.java file is on the
+classpath. For now, just know it is not considered a named module
+because it is not on the module path.
+
 ## 7.2 Automatic Modules
 
+An automatic module appears on the module path but does not contain a
+module-info.java file. It is simply a regular JAR file that is placed on
+the module path and gets treated as a module.
+
+Since that’s a number of rules, let’s review the algorithm in a list for
+determining the name of an automatic module:
+
+- If the MANIFEST.MF specifies an Automatic-Module-Name, use that. Otherwise, proceed with the remaining rules.
+
+- Remove the file extension from the JAR name.
+
+- Remove any version information from the end of the name. A version is digits and dots with possible extra information at the end:
+for example, -1.0.0 or -1.0-RC.
+
+- Replace any remaining characters other than letters and numbers with dots.
+
+- Replace any sequences of dots with a single dot.
+
+- Remove the dot if it is the first or last character of the result.
+
 ## 7.3 Unnamed Modules
+
+An unnamed module appears on the classpath. Like an automatic module, it
+is a regular JAR. Unlike an automatic module, it is on the classpath rather
+than the module path. This means an unnamed module is treated like old
+code and a second-class citizen to modules.
+
+An unnamed module does not usually contain a module-info.java file.
+If it happens to contain one, that file will be ignored since it is on the
+classpath.
+
+Unnamed modules do not export any packages to named modules. The
+unnamed module can read from any JARs on the classpath or module
+path. You can think of an unnamed module as code that works the way
+Java worked before modules. Yes, we know it is confusing for something
+that isn’t really a module to have the word module in its name.
 
 # 8. Migrating an Application
 
