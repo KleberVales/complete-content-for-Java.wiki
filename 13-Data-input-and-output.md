@@ -1765,16 +1765,274 @@ other views are for managing operating system–specific information.
 | DosFileAttributes | DosFileAttributeView | Basic set of<br>attributes along<br>with those<br>supported by<br>DOS/Windows-<br>based systems |
 | PosixFileAttributes | PosixFileAttributeView | Basic set of<br>attributes along<br>with those<br>supported by<br>POSIX systems,<br>such as Unix,<br>Linux, Mac, etc. |
 
-
 ### 7.3.2 Retrieving Attributes
+
+The Files class includes the following method to read attributes of a
+class in a read-only capacity:
+
+```java
+public static <A extends BasicFileAttributes> A readAttributes(
+   Path path,
+   Class<A> type,
+   LinkOption… options) throws IOException
+```
+
+Applying it requires specifying the Path and
+BasicFileAttributes.class parameters.
+
+```java
+var path = Path.of("/turtles/sea.txt");
+BasicFileAttributes data = Files.readAttributes(path, BasicFileAttributes.class);
+
+System.out.println("Is a directory? " + data.isDirectory());
+System.out.println("Is a regular file? " + data.isRegularFile());
+System.out.println("Is a symbolic link? " + data.isSymbolicLink());
+System.out.println("Size (in bytes): " + data.size());
+System.out.println("Last modified: " + data.lastModifiedTime());
+
+```
+
+The BasicFileAttributes class includes many values with the same
+name as the attribute methods in the Files class. The advantage of using
+this method, though, is that all of the attributes are retrieved at once for
+some operating systems.
+
+
 ### 7.3.3 Modifying Attributes
 
+The following Files method returns an updatable view:
+
+```java
+public static <V extends FileAttributeView> V getFileAttributeView(
+   Path path,
+   Class<V> type,
+   LinkOption… options)
+```
+
+We can use the updatable view to increment a file’s last modified date/
+time value by 10,000 milliseconds, or 10 seconds.
+
+```java
+// Read file attributes
+var path = Path.of("/turtles/sea.txt");
+BasicFileAttributeView view = Files.getFileAttributeView(path,
+BasicFileAttributeView.class);
+BasicFileAttributes attributes = view.readAttributes();
+
+// Modify file last modified time
+FileTime lastModifiedTime = FileTime.fromMillis(
+attributes.lastModifiedTime().toMillis() + 10_000);
+view.setTimes(lastModifiedTime, null, null);
+```
+
+After the updatable view is retrieved, we need to call readAttributes()
+on the view to obtain the file metadata. From there, we create a new
+FileTime value and set it using the setTimes() method:
+
+```java
+// BasicFileAttributeView instance method
+public void setTimes(FileTime lastModifiedTime,
+FileTime lastAccessTime, FileTime createTime)
+```
+
+This method allows us to pass null for any date/time value that we do not
+want to modify. In our sample code, only the last modified date/time is
+changed.
+
+
 ## 7.4 Traversing a Directory Tree
+
+While the Files.list() method is useful, it traverses the contents of
+only a single directory. What if we want to visit all of the paths within a
+directory tree? Before we proceed, we need to review some basic
+concepts about file systems. Remember that a directory is organized in a
+hierarchical manner. For example, a directory can contain files and other
+directories, which can in turn contain other files and directories. Every
+record in a file system has exactly one parent, with the exception of the
+root directory, which sits atop everything.
+
+A file system is commonly visualized as a tree with a single root node and
+many branches and leaves. In this model, a directory is a branch or
+internal node, and a file is a leaf node.
+
+A common task in a file system is to iterate over the descendants of a
+path, either recording information about them or, more commonly,
+filtering them for a specific set of files. For example, you may want to
+search a folder and print a list of all of the .java files. Furthermore, file
+systems store file records in a hierarchical manner. Generally speaking, if
+you want to search for a file, you have to start with a parent directory,
+read its child elements, then read their children, and so on.
+
+Traversing a directory, also referred to as walking a directory tree, is the
+process by which you start with a parent directory and iterate over all of
+its descendants until some condition is met or there are no more elements
+over which to iterate. For example, if we’re searching for a single file, we
+can end the search when the file is found or we’ve checked all files and
+come up empty. The starting path is usually a specific directory; after all,
+it would be time-consuming to search the entire file system on every
+request!
+
 ### 7.4.1 Selecting a Search Strategy
+
+Two common strategies are associated with walking a directory tree: a
+depth-first search and a breadth-first search. A depth-first search traverses
+the structure from the root to an arbitrary leaf and then navigates back up
+toward the root, traversing fully any paths it skipped along the way. The
+search depth is the distance from the root to current node. To prevent
+endless searching, Java includes a search depth that is used to limit how
+many levels (or hops) from the root the search is allowed to go.
+
+Alternatively, a breadth-first search starts at the root and processes all
+elements of each particular depth before proceeding to the next depth
+level. The results are ordered by depth, with all nodes at depth 1 read
+before all nodes at depth 2, and so on. While a breadth-first search tends
+to be balanced and predictable, it also requires more memory since a list
+of visited nodes must be maintained.
+
+For the exam, you don’t have to understand the details of each search
+strategy that Java employs; you just need to be aware that the NIO.2
+Stream API methods use depth-first searching with a depth limit, which
+can be optionally changed.
+
 ### 7.4.2 Walking a Directory
+
+That’s enough background information; let’s get to more Stream API
+methods. The Files class includes two methods for walking the directory
+tree using a depth-first search.
+
+```java
+public static Stream<Path> walk(Path start, FileVisitOption… options) throws IOException
+public static Stream<Path> walk(Path start, int maxDepth, FileVisitOption… options) throws IOException
+```
+
+Like our other stream methods, walk() uses lazy evaluation and
+evaluates a Path only as it gets to it. This means that even if the directory
+tree includes hundreds or thousands of files, the memory required to
+process a directory tree is low. The first walk() method relies on a
+default maximum depth of Integer.MAX_VALUE, while the overloaded
+version allows the user to set a maximum depth. This is useful in cases
+where the file system might be large and we know the information we are
+looking for is near the root.
+
+Rather than just printing the contents of a directory tree, we can again do
+something more interesting. The following getPathSize() method
+walks a directory tree and returns the total size of all the files in the
+directory:
+
+```java
+private long getSize(Path p) {
+   try {
+      return Files.size(p);
+   } catch (IOException e) {
+      throw new UncheckedIOException(e);
+   } 
+}
+public long getPathSize(Path source) throws IOException{
+   try (var s = Files.walk(source)) {
+      return s.parallel()
+         .filter(p -> !Files.isDirectory(p))
+         .mapToLong(this::getSize)
+         .sum();
+    }
+}
+```
+
+The getSize() helper method is needed because Files.size()
+declares IOException, and we’d rather not put a try/catch block inside
+a lambda expression. Instead, we wrap it in the unchecked exception class
+UncheckedIOException. We can print the data using the format()
+method:
+
+```java
+var size = getPathSize(Path.of("/fox/data"));
+System.out.format("Total Size: %.2f megabytes", (size/1000000.0));
+```
+Depending on the directory you run this on, it will print something like
+this:
+```text
+Total Size: 15.30 megabytes
+```
+
 ### 7.4.3 Applying a Depth Limit
+
+Let’s say our directory tree is quite deep, so we apply a depth limit by
+changing one line of code in our getPathSize() method.
+
+```java
+try (var s = Files.walk(source, 5)) {
+```
+
+This new version checks for files only within five steps of the starting
+node. A depth value of 0 indicates the current path itself. Since the
+method calculates values only on files, you’d have to set a depth limit of
+at least 1 to get a nonzero result when this method is applied to a directory
+tree.
+
 ### 7.4.4 Avoiding Circular Paths
+
+Many of our earlier NIO.2 methods traverse symbolic links by default,
+with a NOFOLLOW_LINKS used to disable this behavior. The walk()
+method is different in that it does not follow symbolic links by default and
+requires the FOLLOW_LINKS option to be enabled. We can alter our
+getPathSize() method to enable following symbolic links by adding
+the FileVisitOption:
+
+```java
+try (var s = Files.walk(source, FileVisitOption.FOLLOW_LINKS)) {
+```
+When traversing a directory tree, your program needs to be careful of
+symbolic links, if enabled. For example, if our process comes across a
+symbolic link that points to the root directory of the file system, every file
+in the system will be searched!
+
+Worse yet, a symbolic link could lead to a cycle in which a path is visited
+repeatedly. A cycle is an infinite circular dependency in which an entry in
+a directory tree points to one of its ancestor directories. Let’s say we had a
+directory tree as shown in Figure 14.6 with the symbolic link /birds/
+robin/allBirds that points to /birds.
+
+<img width="762" height="466" alt="Captura de tela 2026-06-28 162714" src="https://github.com/user-attachments/assets/f1637b51-6cb4-46cb-b225-fff6e59a1b53" />
+
+
 ### 7.4.5 Searching a Directory
+
+In the previous example, we applied a filter to the Stream<Path> object
+to filter the results, although there is a more convenient method.
+
+```java
+public static Stream<Path> find(Path start, int maxDepth,
+BiPredicate<Path, BasicFileAttributes> matcher,
+FileVisitOption… options) throws IOException
+```
+
+The find() method behaves in a similar manner as the walk() method,
+except that it takes a BiPredicate to filter the data. It also requires a
+depth limit to be set. Like walk(), find() also supports the
+FOLLOW_LINK option.
+
+The two parameters of the BiPredicate are a Path object and a
+BasicFileAttributes object, which you saw earlier in the chapter. In
+this manner, Java automatically retrieves the basic file information for
+you, allowing you to write complex lambda expressions that have direct
+access to this object. We illustrate this with the following example:
+
+```java
+var path = Path.of("/bigcats");
+long minSize = 1_000;
+try (var s = Files.find(path, 10, (p, a) -> a.isRegularFile()
+   && p.toString().endsWith(".java")
+     && a.size() > minSize)) {
+        s.forEach(System.out::println);
+}
+```
+
+This example searches a directory tree and prints all .java files with a
+size of at least 1,000 bytes, using a depth limit of 10. While we could
+have accomplished this using the walk() method along with a call to
+readAttributes(), this implementation is a lot shorter and more
+convenient than those would have been. We also don’t have to worry
+about any methods within the lambda expression declaring a checked
+exception, as we saw in the getPathSize() example.
 
 ---
 
