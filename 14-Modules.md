@@ -143,19 +143,113 @@ designed to solve.
 
 The Java Platform Module System includes the following:
 
-    - A format for module JAR files
+- A format for module JAR files
 
-    - Partitioning of the JDK into modules
+- Partitioning of the JDK into modules
 
-    - Additional command-line options for Java tools
+- Additional command-line options for Java tools
 
 ## 1.1 Exploring a Module
 
+A module is a group of one or more packages plus a special file called
+module-info.java. The contents of this file are the module declaration.
+
+A module is a group of one or more packages plus a special file called
+module-info.java. The contents of this file are the module declaration.
+
+<img width="730" height="403" alt="Captura de tela 2026-06-28 073601" src="https://github.com/user-attachments/assets/102ee94a-ea1a-4cc7-ac5e-b57480187271" />
+
 ## 1.2 Benefits of Modules
+
+Modules look like another layer of things you need to know in order to
+program. While using modules is optional, it is important to understand
+the problems they are designed to solve.
+
+Better access control: In addition to the levels of access control
+covered in Chapter 5, “Methods,” you can have packages that are
+only accessible to other packages in the module.
+
+- Clearer dependency management: Since modules specify what they
+rely on, Java can complain about a missing JAR when starting up the
+program rather than when it is first accessed at runtime.
+
+- Custom Java builds: You can create a Java runtime that has only the
+parts of the JDK that your program needs rather than the full one at
+over 150 MB.
+
+- Improved security: Since you can omit parts of the JDK from your
+custom build, you don’t have to worry about vulnerabilities
+discovered in a part you don’t use.
+
+- Improved performance: Another benefit of a smaller Java package is
+improved startup time and a lower memory requirement.
+
+- Unique package enforcement: Since modules specify exposed
+packages, Java can ensure that each package comes from only one
+module and avoid confusion about what is being run.
 
 # 2. Creating and Running a Modular Program
 
+We chose this one to start with because all the other modules
+depend on it. Figure 12.3 shows the design of this module. In addition to
+the module-info.java file, it has one package with one class inside.
+In the next sections, we create, compile, run, and package the
+zoo.animal.feeding module.
+
+<img width="726" height="281" alt="Captura de tela 2026-06-28 074302" src="https://github.com/user-attachments/assets/2ae1d442-6a90-4b19-a082-ee0f88790580" />
+
 ## 2.1 Creating the Files
+
+First we have a really simple class that prints one line in a main()
+method. We know, that’s not much of an implementation. All those
+programmers we hired can fill it in with business logic. In this book, we
+focus on what you need to know for the exam. So, let’s create a simple
+class.
+
+```java
+package zoo.animal.feeding;
+
+public class Task {
+   public static void main(String… args) {
+      System.out.println("All fed!");
+   }
+}
+```
+
+Next comes the module-info.java file. This is the simplest possible
+one:
+
+```java
+module zoo.animal.feeding {
+}
+```
+
+There are a few key differences between a module declaration and a
+regular Java class declaration:
+
+- The module-info.java file must be in the root directory of your module. Regular Java classes should be in packages.
+
+- The module declaration must use the keyword module instead of class, interface, or enum.
+
+- The module name follows the naming rules for package names. It often includes periods (.) in its name. Regular class and package names are not allowed to have dashes (-). Module names follow the same rule.
+
+That’s a lot of rules for the simplest possible file. There will be many
+more rules when we flesh out this file later in the chapter.
+
+<img width="602" height="701" alt="Captura de tela 2026-06-28 074726" src="https://github.com/user-attachments/assets/11fe0f69-39c7-463f-864b-e94296d41d37" />
+
+In particular, feeding is the module directory, and the module-
+info.java file is directly under it. Just as with a regular JAR file, we
+also have the zoo.animal.feeding package with one subfolder per
+portion of the name. The Task class is in the appropriate subfolder for its
+package.
+
+Also, note that we created a directory called mods at the same level as the
+module. We use it to store the module artifacts a little later in the chapter.
+This directory can be named anything, but mods is a common name. If
+you are following along with the online code example, note that the mods
+directory is not included, because it is empty.
+
 
 ## 2.2 Compiling Our First Module
 
