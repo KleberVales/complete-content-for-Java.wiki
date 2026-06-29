@@ -1,24 +1,28 @@
-# 1. Formatting Numbers
+# 1. Formatting Values
 
-## 1.1 NumberFormat
-## 1.2 DecimalFormat
-## 1.3 CompactNumberFormat
-## 1.4 Localizing Numbers
-## 1.5 Parsing Numbers
-## 1.6 Formatting with CompactNumberFormat
+## 1.1 Formatting Numbers
 
-# 2. Calculating with Math APIs
+# 2. Supporting Internationalization and Localization
 
-## 2.1 Finding the Minimum and Maximum
-## 2.2 Rounding Numbers
-## 2.3 Determining the Ceiling and Floor
-## 2.4 Calculating Exponents
-## 2.5 Generating Random Numbers
-## 2.6 Using BigInteger and BigDecimal
+## 2.1 Localizing Numbers
+## 2.2 Formatting Numbers
+## 2.3 Parsing Numbers
+## 2.4 Formatting with CompactNumberFormat
+
+# 3. Calculating with Math APIs
+
+## 3.1 Finding the Minimum and Maximum
+## 3.2 Rounding Numbers
+## 3.3 Determining the Ceiling and Floor
+## 3.4 Calculating Exponents
+## 3.5 Generating Random Numbers
+## 3.6 Using BigInteger and BigDecimal
 
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
-# 1. Formatting Numbers
+# 1. Formatting Values
+
+## 1.1 Formatting Numbers
 
 | Symbol | Meaning | Examples |
 |--------|----------|---------|
@@ -43,6 +47,19 @@ These examples should help illuminate how these symbols work:
 ## 1.2 DecimalFormat
 ## 1.3 CompactNumberFormat
 ## 1.4 Localizing Numbers
+
+It might surprise you that formatting or parsing currency and number
+values can change depending on your locale. For example, in the United
+States, the dollar sign is prepended before the value along with a decimal
+point for values less than one dollar, such as $2.15. In Germany, though,
+the euro symbol is appended to the value along with a comma for values
+less than one euro, such as 2,15 €.
+
+Luckily, the java.text package includes classes to save the day. The
+following sections cover how to format numbers, currency, and dates
+based on the locale.
+The first step to formatting or parsing data is the same: obtain an instance
+of a NumberFormat. Table 11.8 shows the available factory methods.
 
 Factory methods to get a NumberFormat
 
