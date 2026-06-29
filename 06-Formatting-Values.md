@@ -43,10 +43,9 @@ These examples should help illuminate how these symbols work:
 20: System.out.println(f3.format(d)); // Your Balance $1,234.57
 ```
 
-## 1.1 NumberFormat
-## 1.2 DecimalFormat
-## 1.3 CompactNumberFormat
-## 1.4 Localizing Numbers
+# 2. Supporting Internationalization and Localization
+
+## 2.1 Localizing Numbers
 
 It might surprise you that formatting or parsing currency and number
 values can change depending on your locale. For example, in the United
@@ -72,9 +71,13 @@ Factory methods to get a NumberFormat
 | Rounds decimal values before displaying | `NumberFormat.getIntegerInstance()`<br>`NumberFormat.getIntegerInstance(Locale locale)` |
 | Returns compact number formatter | `NumberFormat.getCompactNumberInstance()`<br>`NumberFormat.getCompactNumberInstance(Locale locale, NumberFormat.Style formatStyle)` |
 
-# 2. Calculating with Math APIs
+## 2.2 Formatting Numbers
+## 2.3 Parsing Numbers
+## 2.4 Formatting with CompactNumberFormat
 
-## 2.1 Finding the Minimum and Maximum
+# 3. Calculating with Math APIs
+
+## 3.1 Finding the Minimum and Maximum
 
 The method signatures for Math.min() are as follows:
 
@@ -85,7 +88,7 @@ public static int min(int a, int b)
 public static long min(long a, long b)
 ```
 
-## 2.2 Rounding Numbers
+## 3.2 Rounding Numbers
 
 The method signatures for Math.round() are as follows:
 
@@ -100,7 +103,7 @@ int fromFloat = Math.round(123.45f); // 123
 
 ```
 
-## 2.3 Determining the Ceiling and Floor
+## 3.3 Determining the Ceiling and Floor
 
 The method signatures are as follows:
 
@@ -116,7 +119,7 @@ double c = Math.ceil(3.14); // 4.0
 double f = Math.floor(3.14); // 3.0
 ```
 
-## 2.4 Calculating Exponents
+## 3.4 Calculating Exponents
 
 The method signature is as follows:
 
@@ -130,17 +133,17 @@ The following shows how to use this method:
 double squared = Math.pow(5, 2); // 25.0
 ```
 
-## 2.5 Generating Random Numbers
+## 3.5 Generating Random Numbers
 
 ```java
 public static double random()
 ```
 
-## 2.6 Using BigInteger and BigDecimal
+## 3.6 Using BigInteger and BigDecimal
 
-### 2.6.1 BigInteger
+### 3.6.1 BigInteger
 
-#### 2.6.1.1 Creating
+#### 3.6.1.1 Creating
 
 Only accepts a long
 ```java
@@ -153,7 +156,7 @@ BigInteger a = new BigInteger("100");
 BigInteger b = new BigInteger("20");
 ```
 
-#### 2.6.1.2 Arithmetic methods
+#### 3.6.1.2 Arithmetic methods
    - addition
       ```java
       a.add(b);   // 120
@@ -179,7 +182,7 @@ BigInteger b = new BigInteger("20");
      pow()
      ```
 
-#### 2.6.1.3 Comparison
+#### 3.6.1.3 Comparison
 
 ```java
    compareTo()
@@ -193,16 +196,17 @@ Returns:
  1 → greater
 ```
 
-#### 2.6.1.4 Constants
+#### 3.6.1.4 Constants
+
 ```java
 BigInteger.ZERO
 BigInteger.ONE
 BigInteger.TWO
 ```
 
-### 2.6.2 BigDecimal (java.math.BigDecimal)
+### 3.6.2 BigDecimal (java.math.BigDecimal)
 
-#### 2.6.2.1 creation
+#### 3.6.2.1 creation
 
 Accepts long and double
 
@@ -217,7 +221,7 @@ BigDecimal a = new BigDecimal("10.50");
 BigDecimal b = new BigDecimal("2.00");
 ```
 
-#### 2.6.2.2 Arithmetic
+#### 3.6.2.2 Arithmetic
 
    - Same methods:
       ```java
@@ -272,7 +276,7 @@ BigDecimal b = new BigDecimal("2.00");
       ```text
       2
       ```
-#### 2.6.2.3 Comparison
+#### 3.6.2.3 Comparison
       - Same:
       ```java
        compareTo()
@@ -294,7 +298,7 @@ BigDecimal b = new BigDecimal("2.00");
       ```bash
       true
       ```
-#### 2.6.2.4 Conversion methods
+#### 3.6.2.4 Conversion methods
    Both:
    ```java
    intValue()
