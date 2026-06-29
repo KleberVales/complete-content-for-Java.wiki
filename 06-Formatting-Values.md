@@ -72,8 +72,205 @@ Factory methods to get a NumberFormat
 | Returns compact number formatter | `NumberFormat.getCompactNumberInstance()`<br>`NumberFormat.getCompactNumberInstance(Locale locale, NumberFormat.Style formatStyle)` |
 
 ## 2.2 Formatting Numbers
+
+When we format data, we convert it from a structured object or primitive
+value into a String. The NumberFormat.format() method formats the
+given number based on the locale associated with the NumberFormat
+object.
+
+Let’s go back to our zoo for a minute. For marketing literature, we want
+to share the average monthly number of visitors to the San Diego Zoo.
+The following shows printing out the same number in three different
+locales:
+
+```java
+int attendeesPerYear = 3_200_000;
+int attendeesPerMonth = attendeesPerYear / 12;
+
+var us = NumberFormat.getInstance(Locale.US);
+System.out.println(us.format(attendeesPerMonth)); // 266,666
+
+var gr = NumberFormat.getInstance(Locale.GERMANY);
+System.out.println(gr.format(attendeesPerMonth)); // 266.666
+
+var ca = NumberFormat.getInstance(Locale.CANADA_FRENCH);
+System.out.println(ca.format(attendeesPerMonth)); // 266 666
+```
+
+This shows how our U.S., German, and French Canadian guests can all
+see the same information in the number format they are accustomed to
+using. In practice, we would just call NumberFormat.getInstance()
+and rely on the user’s default locale to format the output.
+
+Formatting currency works the same way.
+
+```java
+double price = 48;
+var myLocale = NumberFormat.getCurrencyInstance();
+System.out.println(myLocale.format(price));
+```
+When run with the default locale of en_US for the United States, this code
+outputs $48.00. On the other hand, when run with the default locale of
+en_GB for Great Britain, it outputs £48.00.
+
+Finally, the exam may have examples that show formatting percentages:
+
+```java
+double successRate = 0.802;
+var us = NumberFormat.getPercentInstance(Locale.US);
+System.out.println(us.format(successRate)); // 80%
+var gr = NumberFormat.getPercentInstance(Locale.GERMANY);
+System.out.println(gr.format(successRate)); // 80 %
+```
+
+Not much difference, we know, but you should at least be aware that the
+ability to print a percentage is locale-specific for the exam!
+
 ## 2.3 Parsing Numbers
+
+When we parse data, we convert it from a String to a structured object
+or primitive value. The NumberFormat.parse() method accomplishes
+this and takes the locale into consideration.
+
+For example, if the locale is the English/United States (en_US) and the
+number contains commas, the commas are treated as formatting symbols.
+If the locale relates to a country or language that uses commas as a
+decimal separator, the comma is treated as a decimal point.
+
+Let’s look at an example. The following code parses a discounted ticket
+price with different locales. The parse() method throws a checked
+ParseException, so make sure to handle or declare it in your own code.
+
+```java
+String s = "40.45";
+
+var en = NumberFormat.getInstance(Locale.US);
+System.out.println(en.parse(s)); // 40.45
+
+var fr = NumberFormat.getInstance(Locale.FRANCE);
+System.out.println(fr.parse(s)); // 40
+```
+
+In the United States, a dot (.) is part of a number, and the number is
+parsed as you might expect. France does not use a decimal point to
+separate numbers. Java parses it as a formatting character, and it stops
+looking at the rest of the number. The lesson is to make sure that you
+parse using the right locale!
+
+The parse() method is also used for parsing currency. For example, we
+can read in the zoo’s monthly income from ticket sales:
+
+```java
+String income = "$92,807.99";
+var cf = NumberFormat.getCurrencyInstance();
+double value = (Double) cf.parse(income);
+System.out.println(value); // 92807.99
+```
+
+The currency string "$92,807.99" contains a dollar sign and a comma.
+The parse method strips out the characters and converts the value to a
+number. The return value of parse is a Number object. Number is the
+parent class of all the java.lang wrapper classes, so the return value can
+be cast to its appropriate data type. The Number is cast to a Double and
+then automatically unboxed into a double.
+
 ## 2.4 Formatting with CompactNumberFormat
+
+The second class that inherits NumberFormat that you need to know for
+the exam is CompactNumberFormat. If you haven’t seen it before, don’t
+worry, we’ll cover it in this section.
+
+CompactNumberFormat is similar to DecimalFormat, but it is designed
+to be used in places where print space may be limited. It is opinionated in
+the sense that it picks a format for you, and locale-specific in that output
+can change depending on your location.
+
+Consider the following sample code that applies a
+CompactNumberFormat to a group of locales, using a static import for
+Style (an enum with value SHORT or LONG):
+
+```java
+
+var formatters = Stream.of(
+NumberFormat.getCompactNumberInstance(),
+NumberFormat.getCompactNumberInstance(Locale.getDefault(), Style.SHORT),
+NumberFormat.getCompactNumberInstance(Locale.getDefault(), Style.LONG),
+NumberFormat.getCompactNumberInstance(Locale.GERMAN, Style.SHORT),
+NumberFormat.getCompactNumberInstance(Locale.GERMAN, Style.LONG),
+NumberFormat.getNumberInstance());
+formatters.map(s ->
+s.format(7_123_456)).forEach(System.out::println);
+```
+
+The following is printed by this code when run in the en_US locale (line
+breaks added for readability):
+
+```bash
+7M
+7M
+7 million
+7 Mio.
+7 Millionen
+7,123,456
+```
+
+Notice that the first two lines are the same. If you don’t specify a style,
+SHORT is used by default. Next, notice that the values except the last one
+(which doesn’t use a compact number formatter) are truncated. There’s a
+reason it’s called a compact number formatter! Also, notice that the short
+form uses common labels for large values, such as K for thousand. Last
+but not least, the output may differ for you when you run this, as it was
+run in an en_US locale.
+
+Using the same formatters, let’s try another example:
+
+```java
+formatters.map(s -> s.format(314_900_000)).forEach(System.out::println);
+```
+
+This prints the following when run in the en_US locale:
+```bash
+315M
+315M
+315 million
+315 Mio.
+315 Millionen
+314,900,000
+```
+
+Notice that the third digit is automatically rounded up for the entries that
+use a CompactNumberFormat. The following summarizes the rules for
+CompactNumberFormat:
+
+- First it determines the highest range for the number, such as thousand (K), million (M), billion (B), or trillion (T).
+
+- It then returns up to the first three digits of that range, rounding the last digit as needed.
+
+- Finally, it prints an identifier. If SHORT is used, a symbol is returned. If LONG is used, a space followed by a word is returned.
+
+For the exam, make sure you understand the difference between the
+SHORT and LONG formats and common symbols like M for million.
+
+CompactNumberFormat can also be used for parsing, although not
+always in the way you might expect! Consider this example:
+
+```java
+20: var locale = Locale.of("en", "US");
+21: var compact = NumberFormat.getCompactNumberInstance(
+22: locale, Style.SHORT);
+23: System.out.println(compact.format(1_000_000)); // 1M
+24: System.out.println(compact.parse("1M")); // 1000000
+25: System.out.println(compact.parse("1000000")); // 1000000
+26: System.out.println(compact.parse("1,000,000")); // 1
+27: System.out.println(compact.parse("$1000000")); // ParseException
+```
+
+Lines 20-23 should look familiar. They print a million using the short
+format of 1M. Lines 24 and 25 shows that the format is flexible in taking
+the original or shortened format. Line 26 might surprise you as Java stops
+at the initial punctuation and only prints 1. By contrast, line 27 is a road
+too far. Java doesn’t know what to do with the $ and throws a
+ParseException.
 
 # 3. Calculating with Math APIs
 
