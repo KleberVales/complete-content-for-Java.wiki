@@ -201,7 +201,108 @@
 
 # 7. Sequenced Collections
 
-## 7.1 SequencedCollection
+New to Java 21 are sequenced collections, which includes the three
+interfaces
+
+   - SequencedCollection
+
+   - SequencedSet
+
+   - SequencedMap
+
+A sequenced collection is a collection in which the encounter order is
+well-defined. By encounter order, it means all of the elements can be read
+in a repeatable way. While the elements of the collection may be sorted, it
+is not required.
+
+## 7.1 Working with SequencedCollection
+
+Let’s start with the simplest example of a sequenced collection, one
+you’ve been working with throughout this book. An ArrayList is a
+SequencedCollection, as its first and last elements are well-defined, as
+is the ordering of all elements in between.
+
+Table includes various methods available on a
+SequencedCollection.
+
+**SequencedCollection Methods**
+| Method | Description |
+|---|---|
+| addFirst(E e) | Adds element as the first element in the collection |
+| addLast(E e) | Adds element as the last element in the collection |
+| getFirst() | Retrieves the first element in the collection |
+| getLast() | Retrieves the last element in the collection |
+| removeFirst() | Removes the first element in the collection |
+| removeLast() | Removes the last element in the collection |
+| reversed() | Returns a reverse-ordered view of the collection |
+
+For ArrayList, it should be pretty obvious how most of these methods
+are implemented. For example, to add or retrieve the first element in the
+list, you could call the add(0,e) and get(0), respectively. The purpose
+of the SequencedCollection interface isn’t necessarily to add new
+functionality, but to make it easier to work with related types. For
+example, let’s say we have the following method that welcomes the next
+visitor to the zoo:
+
+```java
+public void welcomeNext(SequencedCollection<String> visitors) {
+   System.out.println("Welcome to the Zoo! " + visitors.getFirst());
+   visitors.removeFirst();
+}
+```
+
+We can now apply various sequenced collections to this method:
+
+```java
+var visitArrayList = new ArrayList<String>(List.of("Huey", "Dewey", "Louie"));
+var visitLinkedList = new LinkedList<String>(List.of("Moe", "Larry", "Shemp"));
+var visitTreeSet = new TreeSet<String>(Set.of("Alvin", "Simon", "Theodore"));
+
+welcomeNext(visitArrayList); // Welcome to the Zoo! Huey
+welcomeNext(visitLinkedList); // Welcome to the Zoo! Moe
+welcomeNext(visitTreeSet); // Welcome to the Zoo! Alvin
+```
+
+Sequenced collections grant us the ability to work with lots of different
+types that all have a well-defined encounter order. Using some of the
+other methods from Table 9.11, we can even rearrange the elements.
+
+```java
+public void moveToEnd(SequencedCollection<String> visitors) {
+    visitors.addLast(visitors.removeFirst());
+} 
+```
+
+What happens if we call this new method on another group of collections?
+
+```java
+
+var visitArrayList = new ArrayList<String>( List.of("Bluey", "Bingo", "Socks"));
+var visitLinkedList = new LinkedList<String>(List.of("Garfield", "Odie"));
+var visitTreeSet = new TreeSet<String>(Set.of("Tom", "Jerry"));
+
+moveToEnd(visitArrayList);
+welcomeNext(visitArrayList); // Welcome to the Zoo! Bingo
+moveToEnd(visitLinkedList);
+welcomeNext(visitLinkedList); // Welcome to the Zoo! Odie
+moveToEnd(visitTreeSet); // java.lang.UnsupportedOperationException
+welcomeNext(visitTreeSet);
+
+```
+
+Uh-oh, why didn’t the last example work? Just because a method
+implements SequencedCollection doesn’t mean the class supports all
+of the methods in Table. In this example, the addLast() call fails at
+runtime because you can’t insert an item at the end of a sorted structure.
+Doing so could violate the comparator within the TreeSet.
+
+A SequencedSet is a subtype of SequencedCollection; therefore, it
+inherits all its methods. It only applies to SequencedCollection classes
+that also implement Set, such as LinkedHashSet and TreeSet.
+
+
+
+
 
 ## 7.2 SequencedSet
 
