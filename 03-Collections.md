@@ -306,4 +306,53 @@ that also implement Set, such as LinkedHashSet and TreeSet.
 
 ## 7.2 SequencedSet
 
-## 7.3 SequencedMap
+## 7.3 Working with SequencedMap
+
+As you can probably guess, a SequencedMap is a Map with a defined
+encounter order. We define common methods in Table.
+
+**Common SequencedMap Methods**
+| Method | Description |
+|---|---|
+| firstEntry() | Retrieves the first key/value pair in the map |
+| lastEntry() | Retrieves the last key/value pair in the map |
+| pollFirstEntry() | Removes and retrieves the first key/value pair in the map |
+| pollLastEntry() | Removes and retrieves the last key/value pair in the map |
+| putFirst(K k, V v) | Adds the key/value pair as the first element in the map |
+| putLast(K k, V v) | Adds the key/value pair as the last element in the map |
+| reversed() | Returns a reverse-ordered view of the map |
+
+Let’s define a method for working with SequencedMap.
+
+```java
+public void welcomeNext(SequencedMap<String, String> visitors) {
+   System.out.println("Welcome to the Zoo! " +
+       visitors.pollFirstEntry());
+}
+```
+
+What do you think the following snippet prints?
+
+```java
+var visitHashMap = new HashMap<String,String>(Map.of("1", "Yakko", "2", "Wakko", "3", "Dot"));
+welcomeNext(visitHashMap);
+```
+
+Trick question! It actually doesn’t compile. Like we explained with
+HashSet earlier, a HashMap does not have an ordering, so it cannot be
+used as a SequencedMap. What about this example?
+
+```java
+var visitTreeMap = new TreeMap<String,String>( Map.of("Pink", "Blossom", "Green", "Buttercup",
+"Blue", "Bubbles"));
+welcomeNext(visitTreeMap);
+```
+
+If you guessed Welcome to the Zoo! Blue=Bubbles, then you were
+paying attention when we covered TreeMap. A TreeMap sorts things by
+the natural order of its keys, not the order in which they were added to the
+map. Since Blue is the first key in sorted order, it is the first pair printed.
+
+
+
+
