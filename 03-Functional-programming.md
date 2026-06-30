@@ -357,6 +357,45 @@ constructor of String that takes such a parameter.
 
 # 4. Built-in Functional Interfaces
 
+It would be inconvenient to write your own functional interface any time
+you want to write a lambda. Luckily, a large number of general-purpose
+functional interfaces are provided for you. We cover them in this section.
+
+The core functional interfaces in Table are provided in the
+java.util.function package. We cover generics in the next chapter,
+but for now, you just need to know that <T> allows the interface to take an
+object of a specified type. If a second type parameter is needed, we use
+the next letter, U. If a distinct return type is needed, we choose R for return
+as the generic type.
+
+**Common functional interfaces**
+| Functional interface | Return type | Method name | # of parameters |
+|---|---|---|---|
+| Supplier<T> | T | get() | 0 |
+| Consumer<T> | void | accept(T) | 1 (T) |
+| BiConsumer<T, U> | void | accept(T,U) | 2 (T, U) |
+| Predicate<T> | boolean | test(T) | 1 (T) |
+| BiPredicate<T, U> | boolean | test(T,U) | 2 (T, U) |
+| Function<T, R> | R | apply(T) | 1 (T) |
+| BiFunction<T, U, R> | R | apply(T,U) | 2 (T, U) |
+| UnaryOperator<T> | T | apply(T) | 1 (T) |
+| BinaryOperator<T> | T | apply(T,T) | 2 (T, T) |
+
+For the exam, you need to memorize Table. We will give you lots of
+practice in this section to help make it memorable. Before you ask, most
+of the time we don’t assign the implementation of the interface to a
+variable. The interface name is implied, and it is passed directly to the
+method that needs it. We are introducing the names so that you can better
+understand and remember what is going on. By the next chapter, we will
+assume that you have this down and stop creating the intermediate
+variable.
+
+Let’s look at how to implement each of these interfaces. Since both
+lambdas and method references appear all over the exam, we show an
+implementation using both where possible. After introducing the
+interfaces, we also cover some convenience methods available on these
+interfaces.
+
 ## 4.1 Implementing Supplier
 
 ## 4.2 Implementing Consumer and BiConsumer
@@ -370,6 +409,88 @@ constructor of String that takes such a parameter.
 ## 4.6 Checking Functional Interfaces
 
 ## 4.7 Using Convenience Methods on Functional Interfaces
+
+By definition, all functional interfaces have a single abstract method. This
+doesn’t mean they can have only one method, though. Several of the
+common functional interfaces provide a number of helpful default
+interface methods.
+
+Table shows the convenience methods on the built-in functional
+interfaces that you need to know for the exam. All of these facilitate
+modifying or combining functional interfaces of the same type. Note that
+Table shows only the main interfaces. The BiConsumer,
+BiFunction, and BiPredicate interfaces have similar methods
+available.
+
+**Convenience methods**
+| Interface instance | Method return type | Method name | Method parameters |
+|---|---|---|---|
+| Consumer | Consumer | andThen() | Consumer |
+| Function | Function | andThen() | Function |
+| Function | Function | compose() | Function |
+| Predicate | Predicate | and() | Predicate |
+| Predicate | Predicate | negate() | — |
+| Predicate | Predicate | or() | Predicate |
+
+Let’s start with these two Predicate variables:
+
+```java
+Predicate<String> egg = s -> s.contains("egg");
+Predicate<String> brown = s -> s.contains("brown");
+```
+
+Now we want a Predicate for brown eggs and another for all other
+colors of eggs. We could write this by hand, as shown here:
+
+```java
+Predicate<String> brownEggs = s -> s.contains("egg") && s.contains("brown");
+Predicate<String> otherEggs = s -> s.contains("egg") && !s.contains("brown");
+```
+
+This works, but it’s not great. It’s a bit long to read, and it contains
+duplication. What if we decide the letter e should be capitalized in egg?
+We’d have to change it in three variables: egg, brownEggs, and
+otherEggs. A better way to deal with this situation is to use two of the
+default methods on Predicate.
+
+```java
+Predicate<String> brownEggs = egg.and(brown);
+Predicate<String> otherEggs = egg.and(brown.negate());
+```
+
+Neat! Now we are reusing the logic in the original Predicate variables
+to build two new ones. It’s shorter and clearer what the relationship is
+between variables. We can also change the spelling of egg in one place,
+and the other two objects will have new logic because they reference it.
+
+Moving on to Consumer, let’s take a look at the andThen() method,
+which runs two functional interfaces in sequence.
+
+```java
+Consumer<String> c1 = x -> System.out.print("1: " + x);
+Consumer<String> c2 = x -> System.out.print(",2: " + x);
+
+Consumer<String> combined = c1.andThen(c2);
+combined.accept("Annie"); // 1: Annie,2: Annie
+```
+
+Notice how the same parameter is passed to both c1 and c2. This shows
+that the Consumer instances are run in sequence and are independent of
+each other. By contrast, the compose() method on Function chains
+functional interfaces. However, it passes along the output of one to the
+input of another.
+
+```java
+Function<Integer, Integer> before = x -> x + 1;
+Function<Integer, Integer> after = x -> x * 2;
+Function<Integer, Integer> combined = after.compose(before);
+System.out.println(combined.apply(3)); // 8
+```
+
+This time, the before runs first, turning the 3 into 4. Then the after
+runs, doubling the 4 to 8. All of the methods in this section are helpful for
+simplifying your code as you work with functional interfaces.
+
 
 ## 4.8 Learning the Functional Interfaces for Primitives
 
