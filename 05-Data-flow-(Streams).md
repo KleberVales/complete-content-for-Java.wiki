@@ -427,10 +427,348 @@ values could be computed independently. The intermediate result (200 +
 
 # 3. Working with Primitive Streams
 
+Up until now, all of the streams we’ve created used the Stream interface
+with a generic type, like Stream<String>, Stream<Integer>, and so
+on. For numeric values, we have been using wrapper classes. We did this
+with the Collections API in Chapter 9, so it should feel natural.
+
+Java actually includes other stream interfaces besides Stream that you
+can use to work with select primitives: int, double, and long. Let’s take
+a look at why this is needed. Suppose that we want to calculate the sum of
+numbers in a finite stream:
+
+```java
+Stream<Integer> stream = Stream.of(1, 2, 3);
+System.out.println(stream.reduce(0, (s, n) -> s + n)); // 6
+```
+
+Not bad. It wasn’t hard to write a reduction. We started the accumulator
+with zero. We then added each number to that running total as it came up
+in the stream. There is another way of doing that, shown here:
+
+```java
+Stream<Integer> stream = Stream.of(1, 2, 3);
+System.out.println(stream.mapToInt(x -> x).sum()); // 6
+```
+
+This time, we converted our Stream<Integer> to an IntStream and
+asked the IntStream to calculate the sum for us. An IntStream has
+many of the same intermediate and terminal methods as a Stream but
+includes specialized methods for working with numeric data. The
+primitive streams know how to perform certain common operations
+automatically.
+
+It’s even more useful for operations that are more work to calculate like
+average:
+
+```java
+IntStream intStream = IntStream.of(1, 2, 3);
+OptionalDouble avg = intStream.average();
+System.out.println(avg.getAsDouble()); // 2.0
+```
+
+Not only is it possible to calculate the average, but it is also easy to do so.
+Clearly, primitive streams are important. We look at creating and using
+such streams, including optionals and functional interfaces.
+
 ## 3.1 Creating Primitive Streams
+
+Here are the three types of primitive streams:
+
+- IntStream: Used for the primitive types int, short, byte, and char
+
+- LongStream: Used for the primitive type long
+
+- DoubleStream: Used for the primitive types double and float
+
+Why doesn’t each primitive type have its own primitive stream? These
+three are the most common, so the API designers went with them.
+
+Table shows some of the methods that are unique to primitive
+streams. Notice that we don’t include methods in the table like empty()
+that you already know from the Stream interface.
+
+**Common primitive stream methods**
+| Method | Primitive stream | Description |
+|---|---|---|
+| OptionalDouble average() | IntStream<br>LongStream<br>DoubleStream | Arithmetic mean of elements |
+| Stream<T> boxed() | IntStream<br>LongStream<br>DoubleStream | Stream<T> where T is wrapper class associated with primitive value |
+| OptionalInt max() | IntStream | Maximum element of stream |
+| OptionalLong max() | LongStream |  |
+| OptionalDouble max() | DoubleStream |  |
+| OptionalInt min() | IntStream | Minimum element of stream |
+| OptionalLong min() | LongStream |  |
+| OptionalDouble min() | DoubleStream |  |
+| IntStream range(int a, int b) | IntStream | Returns primitive stream from a (inclusive) to b (exclusive) |
+| LongStream range(long a, long b) | LongStream |  |
+| IntStream rangeClosed(int a, int b) | IntStream | Returns primitive stream from a (inclusive) to b (inclusive) |
+| LongStream rangeClosed(long a, long b) | LongStream |  |
+| int sum() | IntStream | Returns sum of elements in stream |
+| long sum() | LongStream |  |
+| double sum() | DoubleStream |  |
+| IntSummaryStatistics summaryStatistics() | IntStream | Returns object containing numerous stream statistics such as average, min, max, etc. |
+| LongSummaryStatistics summaryStatistics() | LongStream |  |
+| DoubleSummaryStatistics summaryStatistics() | DoubleStream |  |
+
+Some of the methods for creating a primitive stream are equivalent to how
+we created the source for a regular Stream. You can create an empty
+stream with this:
+
+```java
+DoubleStream empty = DoubleStream.empty();
+```
+
+Another way is to use the of() factory method from a single value or by
+using the varargs overload.
+
+```java
+DoubleStream oneValue = DoubleStream.of(3.14);
+oneValue.forEach(System.out::println);
+DoubleStream varargs = DoubleStream.of(1.0, 1.1, 1.2);
+varargs.forEach(System.out::println);
+```
+
+This code outputs the following:
+```bash
+3.14
+1.0
+1.1
+1.2
+```
+You can also use the two methods for creating infinite streams, just like
+we did with Stream.
+
+```java
+var random = DoubleStream.generate(Math::random);
+var fractions = DoubleStream.iterate(.5, d -> d / 2);
+random.limit(3).forEach(System.out::println);
+fractions.limit(3).forEach(System.out::println);
+```
+Since the streams are infinite, we added a limit intermediate operation so
+that the output doesn’t print values forever. The first stream calls a
+static method on Math to get a random double. Since the numbers are
+random, your output will obviously be different. The second stream keeps
+creating smaller numbers, dividing the previous value by two each time.
+The output from when we ran this code was as follows:
+
+```bash
+0.07890654781186413
+0.28564363465842346
+0.6311403511266134
+0.5
+0.25
+0.125
+```
+
+When dealing with int or long primitives, it is common to count.
+Suppose that we wanted a stream with the numbers from 1 through 5. We
+could write this using what we’ve explained so far:
+
+```java
+IntStream count = IntStream.iterate(1, n -> n +1).limit(5);
+count.forEach(System.out::print); // 12345
+```
+
+This code does print out the numbers 1–5. However, it is a lot of code to
+do something so simple. Java provides a method that can generate a range
+of numbers.
+
+```java
+IntStream range = IntStream.range(1, 6);
+range.forEach(System.out::print); // 12345
+```
+
+This is better. If we wanted numbers 1–5, why did we pass 1–6? The first
+parameter to the range() method is inclusive, which means it includes the
+number. The second parameter to the range() method is exclusive, which
+means it stops right before that number. However, it still could be clearer.
+We want the numbers 1–5 inclusive. Luckily, there’s another method,
+rangeClosed(), which is inclusive on both parameters.
+
+```java
+IntStream rangeClosed = IntStream.rangeClosed(1, 5);
+rangeClosed.forEach(System.out::print); // 12345
+```
+Even better. This time we expressed that we want a closed range or an
+inclusive range. This method better matches how we express a range of
+numbers in plain English.
+
 ## 3.2 Mapping Streams
+
+Another way to create a primitive stream is by mapping from another
+stream type. Table shows that there is a method for mapping between
+any stream types.
+
+**Mapping methods between types of streams**
+| Source stream | To create Stream | To create DoubleStream | To create IntStream | To create LongStream |
+|---|---|---|---|---|
+| Stream<T> | map() | mapToDouble() | mapToInt() | mapToLong() |
+| DoubleStream | mapToObj() | map() | mapToInt() | mapToLong() |
+| IntStream | mapToObj() | mapToDouble() | map() | mapToLong() |
+| LongStream | mapToObj() | mapToDouble() | mapToInt() | map() |
+
+Obviously, they have to be compatible types for this to work. Java
+requires a mapping function to be provided as a parameter, for example:
+
+```java
+Stream<String> objStream = Stream.of("penguin", "fish");
+IntStream intStream = objStream.mapToInt(s -> s.length());
+```
+
+This function takes an Object, which is a String in this case. The
+function returns an int. The function mappings are intuitive here. They
+take the source type and return the target type. In this example, the actual
+function type is ToIntFunction. Table 10.7 shows the mapping function
+names. As you can see, they do what you might expect.
+
+**Function parameters when mapping between types of streams**
+| Source stream | To create Stream | To create DoubleStream | To create IntStream |
+|---|---|---|---|
+| Stream<T> | Function<T,R> | ToDoubleFunction<T> | ToIntFunction<T> |
+| DoubleStream | Function<R> | DoubleUnaryOperator | DoubleToIntFunction |
+| IntStream | IntFunction<R> | IntToDoubleFunction | IntUnaryOperator |
+| LongStream | LongFunction<R> | LongToDoubleFunction | LongToIntFunction |
+
+You do have to memorize Table and Table. It’s not as hard as it
+might seem. There are patterns in the names if you remember a few rules.
+For Table, mapping to the same type you started with is just called
+map(). When returning an object stream, the method is mapToObj().
+
+Beyond that, it’s the name of the primitive type in the map method name.
+For Table, you can start by thinking about the source and target
+types. When the target type is an object, you drop the To from the name.
+When the mapping is to the same type you started with, you use a unary
+operator instead of a function for the primitive streams.
+
+Additionally, you can create a Stream from a primitive stream. These
+methods show two ways of accomplishing this:
+
+```java
+private static Stream<Integer> mapping(IntStream stream){
+     return stream.mapToObj(x -> x);
+} 
+private static Stream<Integer> boxing(IntStream stream){
+     return stream.boxed();
+}
+```
+The first one uses the mapToObj() method we saw earlier. The second
+one is more succinct. It does not require a mapping function because all it
+does is autobox each primitive to the corresponding wrapper object. The
+boxed() method exists on all three types of primitive streams.
+
 ## 3.3 Using Optional with Primitive Streams
+
+Earlier in the chapter, we wrote a method to calculate the average of an
+int[] and promised a better way later. Now that you know about
+primitive streams, you can calculate the average in one line.
+
+```java
+var stream = IntStream.rangeClosed(1,10);
+OptionalDouble optional = stream.average();
+```
+
+The return type is not the Optional you have become accustomed to
+using. It is a new type called OptionalDouble. Why do we have a
+separate type, you might wonder? Why not just use Optional<Double>?
+The difference is that OptionalDouble is for a primitive and
+Optional<Double> is for the Double wrapper class. Working with the
+primitive optional class looks similar to working with the Optional class
+itself.
+
+```java
+optional.ifPresent(System.out::println); // 5.5
+System.out.println(optional.getAsDouble()); // 5.5
+System.out.println(optional.orElseGet(() -> Double.NaN)); // 5.5
+```
+
+The only noticeable difference is that we called getAsDouble() rather
+than get(). This makes it clear that we are working with a primitive.
+Also, orElseGet() takes a DoubleSupplier instead of a Supplier.
+
+As with the primitive streams, there are three type-specific classes for
+primitives. Table 10.8 shows the minor differences among the three. You
+probably won’t be surprised that you have to memorize this table as well.
+This is really easy to remember since the primitive name is the only
+change. As you should remember from the terminal operations section, a
+number of stream methods return an optional such as min() or
+findAny(). These each return the corresponding optional type. The
+primitive stream implementations also add two new methods that you
+need to know. The sum() method does not return an optional. If you try
+to add up an empty stream, you simply get zero. The average() method
+always returns an OptionalDouble since an average can potentially have
+fractional data for any type.
+
+**Optional types for primitives**
+|  | OptionalDouble | OptionalInt | OptionalLong |
+|---|---|---|---|
+| Getting as primitive | getAsDouble() | getAsInt() | getAsLong() |
+| orElseGet() parameter type | DoubleSupplier | IntSupplier | LongSupplier |
+| Return type of max() and min() | OptionalDouble | OptionalInt | OptionalLong |
+| Return type of sum() | double | int | long |
+| Return type of average() | OptionalDouble | OptionalDouble | OptionalDouble |
+
+Let’s try an example to make sure that you understand this:
+
+```java
+5: LongStream longs = LongStream.of(5, 10);
+6: long sum = longs.sum();
+7: System.out.println(sum); // 15
+8: DoubleStream doubles = DoubleStream.generate(() -> Math.PI);
+9: OptionalDouble min = doubles.min(); // runs infinitely
+```
+Line 5 creates a stream of long primitives with two elements. Line 6
+shows that we don’t use an optional to calculate a sum. Line 8 creates an
+infinite stream of double primitives. Line 9 is there to remind you that a
+question about code that runs infinitely can appear with primitive streams
+as well.
+
 ## 3.4 Summarizing Statistics
+
+You’ve learned enough to be able to get the maximum value from a
+stream of int primitives. If the stream is empty, we want to throw an
+exception.
+
+```java
+private static int max(IntStream ints) {
+   OptionalInt optional = ints.max();
+
+   return optional.orElseThrow(RuntimeException::new);
+}
+```
+This should be old hat by now. We got an OptionalInt because we have
+an IntStream. If the optional contains a value, we return it. Otherwise,
+we throw a new RuntimeException.
+
+Now we want to change the method to take an IntStream and return a
+range. The range is the minimum value subtracted from the maximum
+value. Uh-oh. Both min() and max() are terminal operations, which
+means that they use up the stream when they are run. We can’t run two
+terminal operations against the same stream. Luckily, this is a common
+problem, and the primitive streams solve it for us with summary statistics.
+Statistic is just a big word for a number that was calculated from data.
+
+```java
+private static int range(IntStream ints) {
+   IntSummaryStatistics stats = ints.summaryStatistics();
+
+   if (stats.getCount() == 0) throw new RuntimeException();
+       return stats.getMax() - stats.getMin();
+}
+```
+
+Here we asked Java to perform many calculations about the stream.
+Summary statistics include the following:
+
+- getCount(): Returns a long representing the number of values.
+
+- getAverage(): Returns a double representing the average. If the stream is empty, returns 0.0.
+
+- getSum(): Returns the sum as a double for DoubleSummaryStatistics, and long for IntSummaryStatistics and LongSummaryStastistics.
+
+- getMin(): Returns the smallest number (minimum) as a double, int, or long, depending on the type of the stream. If the stream is empty, returns the largest numeric value based on the type.
+
+- getMax(): Returns the largest number (maximum) as a double, int, or long depending on the type of the stream. If the stream is empty, returns the smallest numeric value based on the type.
+
 
 # 4. Working with Advanced Stream Pipeline Concepts
 
