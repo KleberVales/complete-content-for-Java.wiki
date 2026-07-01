@@ -1520,13 +1520,301 @@ Java also provides a convenient way to search, but only if the array is
 already sorted. Table 4.3 covers the rules for binary search.
 
 **Binary search rules**
+| Scenario | Result |
+|---|---|
+| Target element found in sorted array | Index of match |
+| Target element not found in sorted array | Negative value showing one smaller than the negative of the index, where a match needs to be inserted to preserve sorted order |
+| Unsorted array | A surprise; this result is undefined |
+
+Let’s try these rules with an example:
+
+```java
+3: int[] numbers = {2,4,6,8};
+4: System.out.println(Arrays.binarySearch(numbers, 2)); // 0
+5: System.out.println(Arrays.binarySearch(numbers, 4)); // 1
+6: System.out.println(Arrays.binarySearch(numbers, 1)); // -1
+7: System.out.println(Arrays.binarySearch(numbers, 3)); // -2
+8: System.out.println(Arrays.binarySearch(numbers, 9)); // -5
+```
+Take note of the fact that line 3 is a sorted array. If it wasn’t, we couldn’t
+apply either of the other rules. Line 4 searches for the index of 2. The
+answer is index 0. Line 5 searches for the index of 4, which is 1.
+
+Line 6 searches for the index of 1. Although 1 isn’t in the list, the search
+can determine that it should be inserted at element 0 to preserve the sorted
+order. Since 0 already means something for array indexes, Java needs to
+subtract 1 to give us the answer of –1. Line 7 is similar. Although 3 isn’t
+in the list, it would need to be inserted at element 1 to preserve the sorted
+order. We negate and subtract 1 for consistency, getting –1 –1, also
+known as –2. Finally, line 8 wants to tell us that 9 should be inserted at
+index 4. We again negate and subtract 1, getting –4 –1, also known as –
+5.
+
+What do you think happens in this example?
+
+```java
+5: int[] numbers = new int[] {3,2,1};
+6: System.out.println(Arrays.binarySearch(numbers, 2));
+7: System.out.println(Arrays.binarySearch(numbers, 3));
+```
+Note that on line 5, the array isn’t sorted. This means the output will not
+be defined. When testing this example, line 6 correctly gave 1 as the
+output. However, line 7 gave the wrong answer. The exam creators will
+not expect you to know what incorrect values come out. As soon as you
+see the array isn’t sorted, look for an answer choice about unpredictable
+output.
+
+On the exam, you need to know what a binary search returns in various
+scenarios. Oddly, you don’t need to know why “binary” is in the name. In
+case you are curious, a binary search splits the array into two equal pieces
+(remember, 2 is binary) and determines which half the target is in. It
+repeats this process until only one element is left.
 
 ### 7.9.6 Comparing
-### 7.9.7 Using equals()
-### 7.9.8 Using compare()
-### 7.9.9 Using mismatch()
-### 7.9.10 Using Methods with Varargs
-### 7.9.11 Working with Arrays of Arrays
+
+Java also provides methods to compare two arrays to determine which is
+“smaller.” First we cover the equals() and compare() methods, and
+then we go on to mismatch(). These methods are overloaded to take a
+variety of parameters.
+
+#### 7.9.6.1 Using equals()
+
+While == compares object references, Arrays includes overloaded
+versions of equals() that lets you check if the arrays are the same size
+and contain the same elements, in the same order. For example:
+
+```java
+System.out.println(new int[] {1} == new int[] {1}); // false
+System.out.println(Arrays.equals(new int[] {1}, new int[] {1})); // true
+System.out.println(Arrays.equals(new int[] {1}, new int[] {2})); // false
+System.out.println(Arrays.equals(new int[] {1}, new int[] {1, 2})); // false
+```
+
+When comparing elements, it uses == for primitive values and equals()
+for object values.
+
+#### 7.9.6.2 Using compare()
+
+There are a bunch of rules you need to know before calling compare().
+Luckily, these are the same rules you need to know in Chapter 9 when
+writing a Comparator.
+
+First you need to learn what the return value means. You do not need to
+know the exact return values, but you do need to know the following:
+
+- A negative number means the first array is smaller than the second.
+
+- A zero means the arrays are equal.
+
+- A positive number means the first array is larger than the second.
+
+Here’s an example:
+```java
+System.out.println(Arrays.compare(new int[] {1}, new int[] {2}));
+```
+This code prints a negative number. It should be pretty intuitive that 1 is
+smaller than 2, making the first array smaller.
+
+Now that you know how to compare a single value, let’s look at how to
+compare arrays of different lengths:
+
+- If both arrays are the same length and have the same values in each spot in the same order, return zero.
+
+- If all the elements are the same but the second array has extra elements at the end, return a negative number.
+
+- If all the elements are the same, but the first array has extra elements at the end, return a positive number.
+
+- If the first element that differs is smaller in the first array, return a negative number.
+
+- If the first element that differs is larger in the first array, return a positive number.
+
+Finally, what does smaller mean? Here are some more rules that apply
+here and to compareTo(), which you see in Chapter 8, “Lambdas and
+Functional Interfaces”:
+
+- null is smaller than any other value.
+
+- For numbers, normal numeric order applies.
+
+- For strings, one is smaller if it is a prefix of another.
+
+- For strings/characters, numbers are smaller than letters.
+
+- For strings/characters, uppercase is smaller than lowercase.
+
+**Arrays.compare() examples**
+| First array | Second array | Result | Reason |
+|---|---|---|---|
+| new int[] {1, 2} | new int[] {1} | Positive number | The first element is the same, but the first array is longer. |
+| new int[] {1, 2} | new int[] {1, 2} | Zero | Exact match. |
+| new String[] {"a"} | new String[] {"aa"} | Negative number | The first element is a substring of the second. |
+| new String[] {"a"} | new String[] {"A"} | Positive number | Uppercase is smaller than lowercase. |
+| new String[] {"a"} | new String[] {null} | Positive number | null is smaller than a letter. |
+
+Finally, this code does not compile because the types are different. When
+comparing two arrays, they must be the same array type.
+
+```java
+System.out.println(Arrays.compare(new int[] {1}, new String[] {"a"})); // DOES NOT COMPILE
+```
+
+#### 7.9.6.3 Using mismatch()
+
+Now that you are familiar with compare(), it is time to learn about
+mismatch(). If the arrays are equal, mismatch() returns -1. Otherwise,
+it returns the first index where they differ. Can you figure out what these
+print?
+
+```java
+System.out.println(Arrays.mismatch(new int[] {1}, new int[] {1}));
+System.out.println(Arrays.mismatch(new String[] {"a"}, new String[] {"A"}));
+System.out.println(Arrays.mismatch(new int[] {1, 2}, new int[] {1}));
+```
+In the first example, the arrays are the same, so the result is -1. In the
+second example, the entries at element 0 are not equal, so the result is 0.
+In the third example, the entries at element 0 are equal, so we keep
+looking. The element at index 1 is not equal. Or, more specifically, one
+array has an element at index 1, and the other does not. Therefore, the
+result is 1.
+
+To make sure you understand the compare() and mismatch() methods,
+study Table 4.5. If you don’t understand why all of the values are there,
+please go back and study this section again.
+
+**Equality vs. comparison vs. mismatch**
+| Method | When arrays contain the same data | When arrays are different |
+|---|---|---|
+| Arrays.equals() | true | false |
+| Arrays.compare() | 0 | Positive or negative number |
+| Arrays.mismatch() | -1 | Zero or positive index |
+
+### 7.9.7 Using Methods with Varargs
+
+When you’re creating an array yourself, it looks like what we’ve seen thus
+far. When one is passed to your method, there is another way it can look.
+Here are three examples with a main() method:
+
+```java
+public static void main(String[] args)
+public static void main(String args[])
+public static void main(String… args) // varargs
+```
+The third example uses a syntax called varargs (variable arguments),
+which you saw in Chapter 1. You learn how to call a method using
+varargs in Chapter 5, “Methods.” For now, all you need to know is that
+you can use a variable defined using varargs as if it were a normal array.
+For example, args.length and args[0] are legal.
+
+### 7.9.8 Working with Arrays of Arrays
+
+Arrays are objects, and of course, array components can be objects. It
+doesn’t take much time, rubbing those two facts together, to wonder
+whether arrays can hold other arrays, and of course, they can.
+
+#### 7.9.8.1 Creating an Array of Arrays
+
+Multiple array separators are all it takes to declare arrays of arrays. While
+they aren’t really multidimensional, it helps to think of them as such. You
+can locate them with the type or variable name in the declaration, just as
+before:
+
+```java
+int[][] vars1; // 2D array
+int vars2 [][]; // 2D array
+int[] vars3[]; // 2D array
+int[] vars4 [], space [][]; // 2D and 3D arrays
+```
+
+The first two examples are nothing surprising and declare a two-
+dimensional (2D) array. The third example also declares a 2D array.
+There’s no good reason to use this style other than to confuse readers with
+your code. The final example declares two arrays on the same line.
+
+Adding up the brackets, we see that the vars4 is a 2D array and space is
+a 3D array. Again, there’s no reason to use this style other than to confuse
+readers of your code. The exam creators like to try to confuse you,
+though. Luckily, you are on to them and won’t let this happen to you!
+You can specify the size of your array and the array it contains in the
+declaration if you like:
+
+```java
+String [][] rectangle = new String[3][2];
+```
+The result of this statement is an array rectangle with three elements, each
+of which refers to an array of two elements. You can think of the
+addressable range as [0][0] through [2][1], but don’t think of it as a
+structure of addresses like [0,0] or [2,1].
+Now suppose we set one of these values:
+```java
+rectangle[0][1] = "set";
+```
+You can visualize the result as shown in Figure 4.7. This array is sparsely
+populated because it has a lot of null values. You can see that
+rectangle still points to an array of three elements and that we have
+three arrays of two elements. You can also follow the trail from reference
+to the one value pointing to a String. You start at index 0 in the top
+array. Then you go to index 1 in the next array.
+
+<img width="856" height="492" alt="Captura de tela 2026-07-01 084834" src="https://github.com/user-attachments/assets/303d6a82-c33e-4215-aff1-9d3f75cd896f" />
+
+While that array happens to be rectangular in shape, an array doesn’t need
+to be. Consider this one:
+```java
+int[][] differentSizes = {{1, 4}, {3}, {9,8,7}};
+```
+We still start with an array of three elements. However, this time the
+elements in the next level are all different sizes. One is of length 2, the
+next length 1, and the last length 3. See Figure 4.8. This time the array is
+of primitives, so they are shown as if they are in the array themselves.
+
+<img width="782" height="452" alt="Captura de tela 2026-07-01 084928" src="https://github.com/user-attachments/assets/a1fe64cf-970a-4862-89a5-bc5627f707bf" />
+
+Another way to create an asymmetric array is to initialize just an array’s
+first dimension and define the size of each array component in a separate
+statement.
+```java
+int [][] args = new int[2][];
+args[0] = new int[5];
+args[1] = new int[3];
+```
+
+This technique reveals what you really get with Java: arrays of arrays that,
+properly managed, could look like a matrix.
+
+
+#### 7.9.8.2 Using an Array of Arrays
+
+The most common operation on an array of arrays is to loop through it.
+This example prints out a 2D array:
+
+```java
+var twoD = new int[3][2];
+for(int i = 0; i < twoD.length; i++) {
+   for(int j = 0; j < twoD[i].length; j++)
+       System.out.print(twoD[i][j] + " "); // print element
+   System.out.println(); // time for a new row
+}
+```
+We have two loops here. The first uses index i and goes through the top-
+level array for twoD. The second uses a different loop variable, j. It is
+important that these be different variable names so the loops don’t get
+mixed up. The inner loop looks at how many elements are in the second-
+level array. The inner loop prints the element and leaves a space for
+readability. When the inner loop completes, the outer loop goes to a new
+line and repeats the process for the next element.
+
+This entire exercise would be easier to read with the enhanced for loop.
+
+```java
+for(int[] inner : twoD) {
+   for(int num : inner)
+       System.out.print(num + " ");
+   System.out.println();
+}
+```
+We’ll grant you that it isn’t fewer lines, but each line is less complex, and
+there aren’t any loop variables or terminating conditions to mix up.
+
 
 ## 7.10 Creating Immutable Objects
 
