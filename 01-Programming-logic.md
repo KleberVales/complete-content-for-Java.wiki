@@ -1389,10 +1389,138 @@ code throws an ArrayStoreException. You don’t need to memorize the
 name of this exception, but you do need to know that this line will
 compile and throw an exception.
 
-
 ### 7.9.3 Using an Array
+
+Now that you know how to create an array, let’s try accessing one:
+
+```java
+4: String[] mammals = {"monkey", "chimp", "donkey"};
+5: System.out.println(mammals.length); // 3
+6: System.out.println(mammals[0]); // monkey
+7: System.out.println(mammals[1]); // chimp
+8: System.out.println(mammals[2]); // donkey
+```
+Line 4 declares and initializes the array. Line 5 tells us how many
+elements the array can hold. The rest of the code prints the array. Notice
+that elements are indexed starting with 0. This should be familiar from
+String and StringBuilder, which also start counting with 0. Those
+classes also counted length as the number of elements. Note that there
+are no parentheses after length since it is not a method. Watch out for
+compiler errors like the following on the exam!
+
+```java
+4: String[] mammals = {"monkey", "chimp", "donkey"};
+5: System.out.println(mammals.length()); // DOES NOT COMPILE
+```
+To make sure you understand how length works, what do you think this
+prints?´
+
+```java
+4: var birds = new String[6];
+5: System.out.println(birds.length);
+```
+
+The answer is 6. Even though all six elements of the array are null, there
+are still six of them. The length attribute does not consider what is in the
+array; it considers only how many slots have been allocated.
+
+It is very common to use a loop when reading from or writing to an array.
+This loop sets each element of numbers to five higher than the current
+index:
+
+```java
+5: var numbers = new int[10];
+
+6: for (int i = 0; i < numbers.length; i++)
+7:    numbers[i] = i + 5;
+8: for(int n : numbers)
+9:    System.out.println(n);
+```
+
+Line 5 simply instantiates an array with 10 slots. Line 6 is a for loop that
+uses an extremely common pattern. It starts at index 0, which is where an
+array begins as well. It keeps going, one at a time, until it hits the end of
+the array. Line 7 sets the current element of numbers to the index of the
+element plus 5. Lines 8 and 9 print the numbers in the array, using the for-
+each loop that you learned about in Chapter 3, “Making Decisions.”
+
+The exam will test whether you are being observant by trying to access
+elements that are not in the array. Can you tell why each of these throws
+an ArrayIndexOutOfBoundsException for our array of size 10?
+
+```java
+3: var numbers = new int[10];
+4: numbers[10] = 3;
+5:
+6: numbers[numbers.length] = 5;
+7:
+8: for (int i = 0; i <= numbers.length; i++)
+9: numbers[i] = i + 5;
+```
+
+The first one is trying to see whether you know that indexes start with 0.
+Since we have 10 elements in our array, this means only numbers[0]
+through numbers[9] are valid. The second example assumes you are
+clever enough to know that 10 is invalid and disguises it by using the
+length field. However, the length is always one more than the maximum
+valid index. Finally, the for loop incorrectly uses <= instead of <, which
+is also a way of referring to that tenth index.
+
 ### 7.9.4 Sorting
+
+Java makes it easy to sort an array by providing a sort method—or rather,
+a bunch of sort methods. Just like StringBuilder allowed you to pass
+almost anything to append(), you can pass almost any array to
+Arrays.sort().
+Arrays requires an import. To use it, you must have either of the
+following two statements in your class:
+
+```java
+import java.util.*; // import whole package
+including Arrays
+import java.util.Arrays; // import just Arrays
+```
+
+There is one exception, although it doesn’t come up often on the exam.
+You can write java.util.Arrays every time it is used in the class
+instead of specifying it as an import.
+
+Remember that if you are shown a code snippet, you can assume the
+necessary imports are there. This simple example sorts three numbers:
+
+```java
+int[] numbers = { 6, 9, 1 };
+Arrays.sort(numbers);
+for (int i = 0; i < numbers.length; i++)
+    System.out.print(numbers[i] + " ");
+```
+
+The result is 1 6 9, as you should expect it to be. Notice that we looped
+through the output to print the values in the array. Just printing the array
+variable directly would give the annoying hash of [I@2bd9c3e7.
+Alternatively, we could have printed Arrays.toString(numbers)
+instead of using the loop. That would have output [1, 6, 9].
+Try this again with String types:
+```java
+String[] strings = { "10", "9", "100" };
+Arrays.sort(strings);
+for (String s : strings)
+    System.out.print(s + " ");
+```
+
+This time the result might not be what you expect. This code outputs 10
+100 9. The problem is that String sorts in alphabetic order, and 1 sorts
+before 9. (Numbers sort before letters, and uppercase sorts before
+lowercase.) In Chapter 9, “Collections and Generics,” you learn how to
+create custom sort orders using something called a comparator.
+
 ### 7.9.5 Searching
+
+Java also provides a convenient way to search, but only if the array is
+already sorted. Table 4.3 covers the rules for binary search.
+
+**Binary search rules**
+
 ### 7.9.6 Comparing
 ### 7.9.7 Using equals()
 ### 7.9.8 Using compare()
