@@ -1234,8 +1234,162 @@ sealed classes and now records. Don’t worry; we’re covering them soon!
 
 ## 7.9 Understanding Arrays
 
+Up to now, we’ve been referring to the String and StringBuilder
+classes as a “sequence of characters.” This is true. They are implemented
+using an array of characters. An array is an area of memory on the heap
+with space for a designated number of elements. A String is
+implemented as an array with some methods that you might want to use
+when dealing with characters specifically. A StringBuilder is
+implemented as an array where the array object is replaced with a new,
+bigger array object when it runs out of space to store all the characters. A
+big difference is that an array can be of any other Java type. If we didn’t
+want to use a String for some reason, we could use an array of char
+primitives directly:
+
+char[] letters;
+
+This wouldn’t be very convenient because we’d lose all the special
+properties String gives us, such as writing "Java". Keep in mind that
+letters is a reference variable and not a primitive. The char type is a
+primitive. But char is what goes into the array and not the type of the
+array itself. The array itself is of type char[]. You can mentally read the
+brackets ([]) as “array.”
+
+In other words, an array is an ordered list. It can contain duplicates. In this
+section, we look at creating an array of primitives and objects, sorting,
+searching, and varargs.
+
 ### 7.9.1 Creating an Array of Primitives
+
+Figure shows the most common way to create an array. It specifies the
+type of the array (int) and the size (3). The brackets tell you this is an
+array.
+
+<img width="765" height="288" alt="Captura de tela 2026-07-01 080503" src="https://github.com/user-attachments/assets/2b3437bf-14c1-489a-996b-e03e248d8147" />
+
+When you use this form to instantiate an array, all elements are set to the
+default value for that type. As you learned in Chapter 1, the default value
+of an int is 0. Since numbers is a reference variable, it points to the array
+object, as shown in Figure. As you can see, the default value for all
+the elements is 0. Also, the indexes start with 0 and count up, just as they
+did for a String.
+
+<img width="732" height="330" alt="Captura de tela 2026-07-01 080604" src="https://github.com/user-attachments/assets/cf37c7b4-249a-4ab9-a433-06d8a93ab1a2" />
+
+Another way to create an array is to specify all the elements it should start
+out with.
+```java
+int[] moreNumbers = new int[] {42, 55, 99};
+```
+In this example, we also create an int array of size 3. This time, we
+specify the initial values of those three elements instead of using the
+defaults. Figure shows what this array looks like.
+
+<img width="732" height="317" alt="Captura de tela 2026-07-01 080708" src="https://github.com/user-attachments/assets/9578a529-41ca-404e-bbff-98ee88153d25" />
+
+Java recognizes that this expression is redundant. Since you are specifying
+the type of the array on the left side of the equals sign, Java already
+knows the type. And since you are specifying the initial values, it already
+knows the size. As a shortcut, Java lets you write this:
+
+```java
+int[] moreNumbers = {42, 55, 99};
+```
+This approach is called an anonymous array. It is anonymous because you
+don’t specify the type and size.
+
+Finally, you can type the [] before or after the name, and adding a space
+is optional. This means that all five of these statements do the exact same
+thing:
+```java
+int[] numAnimals;
+int [] numAnimals2;
+int []numAnimals3;
+int numAnimals4[];
+int numAnimals5 [];
+```
+Most people use the first one. You could see any of these on the exam,
+though, so get used to seeing the brackets in odd places.
+
+
 ### 7.9.2 Creating an Array with Reference Variables
+
+You can choose any Java type to be the type of the array. This includes
+classes you create yourself. Let’s take a look at a built-in type with
+String:
+
+```java
+String[] bugs = { "cricket", "beetle", "ladybug" };
+String[] alias = bugs;
+String[] anotherArray = { "cricket", "beetle", "ladybug"};
+
+System.out.println(bugs.equals(alias)); // true
+System.out.println(bugs.equals(anotherArray)); // false
+System.out.println(bugs.toString()); // [Ljava.lang.String;@160bc7c0
+```
+We can call equals() because an array is an object. The first test with
+alias returns true because of reference equality. Why does the second
+equality test return false? The equals() method on arrays does not
+look at the elements of the array.
+
+The second print statement is even more interesting. What on Earth is
+[Ljava.lang.String;@160bc7c0? You don’t have to know this for the
+exam, but [L means it is an array, java.lang.String is the reference
+type, and 160bc7c0 is the hash code. You’ll get different numbers and
+letters each time you run it since this is a reference.
+
+We can see our bugs array represented in memory in Figure. Make
+sure you understand this figure. The array does not allocate space for the
+String objects. Instead, it allocates space for a reference to where the
+objects are really stored.
+
+<img width="736" height="446" alt="Captura de tela 2026-07-01 080926" src="https://github.com/user-attachments/assets/5d32181f-794e-4d00-8295-04e9417fe02e" />
+
+As a quick review, what do you think this array points to?
+
+```java
+public class Names {
+    String names[];
+}
+```
+You got us. It was a review of Chapter 1 and not our discussion on arrays.
+The answer is null. The code never instantiated the array, so it is just a
+reference variable to null. Let’s try that again: what do you think this
+array points to?
+```java
+public class Names {
+    String names[] = new String[2];
+}
+```
+It is an array because it has brackets. It is an array of type String since
+that is the type mentioned in the declaration. It has two elements because
+the length is 2. Each of those two slots currently is null but has the
+potential to point to a String object.
+
+Remember casting from the previous chapter when you wanted to force a
+bigger type into a smaller type? You can do that with arrays too:
+```java
+3: String[] strings = { "stringValue" };
+4: Object[] objects = strings;
+5: String[] againStrings = (String[]) objects;
+6: againStrings[0] = new StringBuilder(); // DOES NOT COMPILE
+7: objects[0] = new StringBuilder(); // Careful!
+```
+Line 3 creates an array of type String. Line 4 doesn’t require a cast
+because Object is a broader type than String. On line 5, a cast is needed
+because we are moving to a more specific type. Line 6 doesn’t compile
+because a String[]allows only String objects, and StringBuilder is
+not a String.
+
+Line 7 is where this gets interesting. From the point of view of the
+compiler, this is just fine. A StringBuilder object can clearly go in an
+Object[]. The problem is that we don’t actually have an Object[]. We
+have a String[] referred to from an Object[] variable. At runtime, the
+code throws an ArrayStoreException. You don’t need to memorize the
+name of this exception, but you do need to know that this line will
+compile and throw an exception.
+
+
 ### 7.9.3 Using an Array
 ### 7.9.4 Sorting
 ### 7.9.5 Searching
