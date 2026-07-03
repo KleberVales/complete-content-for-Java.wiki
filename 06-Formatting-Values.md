@@ -496,15 +496,16 @@ BigDecimal b = new BigDecimal("2.00");
       true
       ```
 #### 3.6.2.4 Conversion methods
+
    Both:
    ```java
-   intValue()
-   longValue()
-   doubleValue()
+      intValue()
+      longValue()
+      doubleValue()
     ```
     Example:
     ```java
-     big.intValue();
+       big.intValue();
     ```
 
 
