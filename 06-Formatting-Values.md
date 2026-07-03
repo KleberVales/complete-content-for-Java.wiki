@@ -504,13 +504,14 @@ BigDecimal b = new BigDecimal("2.00");
       ```
 #### 3.6.2.4 Conversion methods
 
-   Both:
+   - Both:
    ```java
       intValue()
       longValue()
       doubleValue()
     ```
-    Example:
+
+   - Example:
     ```java
        big.intValue();
     ```
