@@ -474,11 +474,15 @@ BigDecimal b = new BigDecimal("2.00");
       2
       ```
 #### 3.6.2.3 Comparison
+
       - Same:
+
       ```java
        compareTo()
       ```
+
       Important:
+
       ```java
       new BigDecimal("10.0").equals(new BigDecimal("10.00"))
       ```
