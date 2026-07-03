@@ -507,9 +507,11 @@ BigDecimal b = new BigDecimal("2.00");
    - Both:
 
    ```java
+
       intValue()
       longValue()
       doubleValue()
+
     ```
 
    - Example:
