@@ -487,7 +487,7 @@ BigDecimal b = new BigDecimal("2.00");
       new BigDecimal("10.0").equals(new BigDecimal("10.00"))
       ```
 
-   - returns:
+      returns:
       ```bash
       false
       ```
@@ -498,13 +498,14 @@ BigDecimal b = new BigDecimal("2.00");
       compareTo() == 0
       ```
 
-   - returns:
+      returns:
       ```bash
       true
       ```
 #### 3.6.2.4 Conversion methods
 
    - Both:
+
    ```java
       intValue()
       longValue()
@@ -512,6 +513,7 @@ BigDecimal b = new BigDecimal("2.00");
     ```
 
    - Example:
+
     ```java
        big.intValue();
     ```
