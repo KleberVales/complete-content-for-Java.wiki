@@ -475,27 +475,30 @@ BigDecimal b = new BigDecimal("2.00");
       ```
 #### 3.6.2.3 Comparison
 
-      - Same:
+   - Same:
 
       ```java
        compareTo()
       ```
 
-      Important:
+   - Important:
 
       ```java
       new BigDecimal("10.0").equals(new BigDecimal("10.00"))
       ```
-      returns:
+
+   - returns:
       ```bash
       false
       ```
-      because scale differs.
+
+   - because scale differs.
       But:
       ```java
       compareTo() == 0
       ```
-      returns:
+
+   - returns:
       ```bash
       true
       ```
