@@ -158,7 +158,111 @@ Creating and starting a Thread
 
 ## 1.4 Working with Daemon Threads
 
+A daemon thread is one that will not prevent the JVM from exiting when
+the program finishes. A Java application terminates when the only threads
+that are running are daemon threads. For example, if garbage collection is
+the only thread left running, the JVM will automatically shut down.
+
+Let’s take a look at an example. What do you think this outputs?
+
+```java
+1: public class Zoo {
+2:    public static void pause() { // Defines the thread task
+3:    try {
+4:       Thread.sleep(10_000); // Wait for 10 seconds
+5:    } catch (InterruptedException e) {}
+6:       System.out.println(“Thread finished!”);
+7:    }
+8:
+9:    public static void main(String[] unused) {
+10:      var job = Thread.ofPlatform().start(Zoo::pause);
+11:      System.out.println(“Main method finished!”);
+12:   } 
+13:}
+```
+
+The program will output two statements roughly 10 seconds apart:
+```bash
+   Main method finished!
+   < 10 second wait >
+Thread finished!
+```
+That’s right. Even though the main() method is done, the JVM will wait
+for the user thread to be done before ending the program. What if we
+change job to be a daemon thread by adding this to line 11?
+
+```java
+10: var job = Thread.ofPlatform().daemon(true).start(Zoo::pause);
+```
+The program will print the first statement and terminate without ever
+printing the second line.
+```bash
+Main method finished!
+```
+
 ## 1.5 Managing a Thread’s Life Cycle
+
+After a Thread object has been created, it is in one of six states, shown in
+Figure. You can query a thread’s state by calling getState() on the
+thread object.
+
+Every thread is initialized with a NEW state. As soon as start() is called,
+the thread is moved to a RUNNABLE state. Does that mean it is actually
+running? Not exactly: it may be running, or it may not be. The RUNNABLE
+state just means the thread is able to be run. Once the work for the thread
+is completed or an uncaught exception is thrown, the thread state becomes
+TERMINATED, and no more work is performed.
+
+<img width="755" height="392" alt="Captura de tela 2026-07-04 083223" src="https://github.com/user-attachments/assets/a6de9b3d-db90-4fec-840c-9e2772a867fc" />
+
+While in a RUNNABLE state, the thread may transition to one of three states
+where it pauses its work: BLOCKED, WAITING, or TIMED_WAITING. In
+these states, a thread is not using any CPU resources (other than keeping
+track of a timer for TIMED_WAITING). Figure includes common
+transitions between thread states, but there are other possibilities. For
+example, a thread in a WAITING state might be triggered by
+notifyAll().
+
+Once a thread enters a waiting state, another thread can call interrupt()
+on the thread, causing it to move back to a RUNNABLE state. Most methods
+that cause a thread to wait also declare InterruptedException.
+
+```java
+var thread = Thread.ofPlatform().start(() -> {
+   try {
+      Thread.sleep(1000);
+   } catch (InterruptedException e) {
+      System.out.println(“Interrupted!”);
+   }
+});
+thread.interrupt();
+```
+
+This code prints Interrupted! and then resumes running. What if
+interrupt() is called on a thread that is already in the RUNNABLE state?
+In this case, an exception won’t be thrown. The thread can periodically
+check Thread.interrupted() to determine if an interrupt has been sent
+recently.
+
+```java
+var thread = Thread.ofPlatform().start(() -> {
+   while(true) {
+      if(Thread.interrupted())
+      System.out.println("Someone interrupted us!");
+   }
+});
+thread.interrupt();
+```
+
+We cover some (but not all) of the transitions in Figure 13.3 in this
+chapter. If an operation that is not supported is called on a thread, such as
+interrupting a suspended thread, an IllegalThreadStateException
+will be thrown. Some thread-related methods—such as wait()and
+notify()—are beyond the scope of the exam and, frankly, difficult to
+use well. You should avoid them and use the Concurrency API as much
+as possible. It takes a large amount of skill (and some luck!) to use these
+methods correctly.
+
 
 # 2. Concurrency API
 
