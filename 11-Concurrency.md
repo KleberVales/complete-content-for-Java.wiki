@@ -86,7 +86,42 @@
 
 # 1. Introducing Threads
 
+A thread is the smallest unit of execution that can be scheduled by
+the operating system. A process is a group of associated threads that
+execute in the same shared environment. It follows, then, that a single-
+threaded process is one that contains exactly one thread, whereas a
+multithreaded process contains one or more threads.
+
+By shared environment, we mean that the threads in the same process share
+the same memory space and can communicate directly with one another.
+
 ## 1.1 Comparing to Virtual Threads
+
+Platform threads are often inefficient. They are like having a personal
+butler who stands around in case you need something. If you constantly
+need things, this is a good use of the butler’s time. For a platform thread
+to be efficient, you need to be heavily using the CPU.
+
+By contrast, when we go to a restaurant, there is a server who is assigned
+to many tables. Since we don’t need someone to stand there while the
+food is cooking and when we eat, this is a more efficient use of the
+server’s time. The Java equivalent of a single server handling multiple
+tables is a carrier thread. The tables correspond to virtual threads, which are
+less resource intensive than platform threads, making virtual threads a
+good choice when you expect to wait for I/O or network resources.
+
+Each time the virtual thread is ready to run, it waits for a carrier thread to
+be available. The virtual thread does not automatically get the same
+carrier thread. It’s like when a server walks by and refills your coffee or
+water. They don’t tell you that only your original server can do it! Figure
+13.2 shows a virtual thread running on a carrier thread.
+
+Notice how the other carrier thread is not currently running a virtual
+thread. The three blocked virtual threads are not ready to continue, so they
+don’t need a carrier thread at the moment. They are not tied to specific OS
+threads, which frees the OS threads to work on other tasks. (Thanks to
+Venkat Subramaniam for the waiter analogy. The butler extension is all
+ours!)
 
 ## 1.2 Understanding Thread Concurrency
 
