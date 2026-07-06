@@ -62,15 +62,15 @@
 
 ## 6.4 Learning About Dependencies with jdeps
 
-## 6.5 Using the --jdk-internals Flag
+### 6.4.1 Using the --jdk-internals Flag
 
-## 6.6 Using Module Files with jmod
+## 6.5 Using Module Files with jmod
 
-## 6.7 Creating Java Runtime Images with jlink
+## 6.6 Creating Java Runtime Images with jlink
 
-## 6.8 Creating Self-Contained Java Applications with jpackage
+## 6.7 Creating Self-Contained Java Applications with jpackage
 
-## 6.9 Comands
+## 6.8 Comands
 
 - java: Describing a Module; Listing Available Modules; Showing Module Resolution
 - jar
@@ -1123,7 +1123,7 @@ There is also a --module-path option that you can use if you want to
 look for modules outside the JDK. Unlike other commands, there is no
 short form for this option on jdeps.
 
-## 6.5 Using the --jdk-internals Flag
+### 6.4.1 Using the --jdk-internals Flag
 
 The jdeps command has an option to provide details about these
 unsupported APIs. The output looks something like this:
@@ -1151,7 +1151,7 @@ to the team that did write the code. You, on the other hand, might need to
 update or replace that JAR file entirely with one that fixes the issue. Note
 that -jdkinternals is equivalent to --jdk-internals.
 
-## 6.6 Using Module Files with jmod
+## 6.5 Using Module Files with jmod
 
 The next command you need to know for the exam is jmod. You might
 think a JMOD file is a Java module file. Not quite. Oracle recommends
@@ -1172,7 +1172,7 @@ syntax for jmod. Table 12.9 lists the common modes.
 | list | Lists all files in JMOD file. |
 | hash | Prints or records hashes. |
 
-## 6.7 Creating Java Runtime Images with jlink
+## 6.6 Creating Java Runtime Images with jlink
 
 One of the benefits of modules is being able to supply just the parts of
 Java you need. Our zoo example from the beginning of the chapter
@@ -1206,7 +1206,7 @@ There are a lot more items to customize this process that you don’t need
 to know for the exam. For example, you can skip generating the help
 documentation and save even more space.
 
-## 6.8 Creating Self-Contained Java Applications with jpackage
+## 6.7 Creating Self-Contained Java Applications with jpackage
 
 Unlike jlink which can only create a runtime image, the jpackage
 command can create an application image. An application image is a single
