@@ -628,7 +628,55 @@ regardless of the order of the parameters.
 
 ## 3.1 Understanding I/O Stream Fundamentals
 
+The contents of a file may be accessed or written via an I/O stream, which
+is a list of data elements presented sequentially. An I/O stream can be
+conceptually thought of as a long, nearly never-ending stream of water
+with data presented one wave at a time.
+
+We demonstrate this principle in Figure. The I/O stream is so large
+that once we start reading it, we have no idea where the beginning or the
+end is. We just have a pointer to our current position in the I/O stream and
+read data one block at a time.
+
+<img width="740" height="140" alt="Captura de tela 2026-07-06 103748" src="https://github.com/user-attachments/assets/00770828-9a5a-4351-8fcf-db8c0c0d1074" />
+
+Each type of I/O stream segments data into a wave or block in a particular
+way. For example, some I/O stream classes read or write data as
+individual bytes. Other I/O stream classes read or write individual
+characters or strings of characters. On top of that, some I/O stream classes
+read or write larger groups of bytes or characters at a time, specifically
+those with the word Buffered in their name.
+
+Although I/O streams are commonly used with file I/O, they are more
+generally used to handle the reading/writing of any sequential data source.
+For example, you might construct a Java application that submits data to a
+website using an output stream and reads the result via an input stream.
+
+## Learning I/O Stream Nomenclature
+
+The java.io API provides numerous classes for creating, accessing, and
+manipulating I/O streams—so many that it tends to overwhelm many new
+Java developers. Stay calm! We review the major differences between
+each I/O stream class and show you how to distinguish between them.
+
+Even if you come across a particular I/O stream on the exam that you do
+not recognize, the name of the I/O stream often gives you enough
+information to understand exactly what it does.
+
+The goal of this section is to familiarize you with common terminology
+and naming conventions used with I/O streams. Don’t worry if you don’t
+recognize the particular stream class names used in this section or their
+function; we cover how to use them in detail in this chapter.
+
 ## 3.2 Storing Data as Bytes
+
+Data is stored in a file system (and memory) as a 0 or 1, called a bit. Since
+it’s really hard for humans to read/write data that is just 0s and 1s, they
+are grouped into a set of 8 bits, called a byte.
+
+What about the Java byte primitive type? As you learn later, when we
+use I/O streams, values are often read or written using byte values and
+arrays.
 
 ## 3.3 Byte Streams vs. Character Streams
 
