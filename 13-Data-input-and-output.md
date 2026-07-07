@@ -1058,6 +1058,17 @@ No database could be detected
 Performing manual recovery
 ```
 
+### 4.2.1 Method that return a Stream
+
+Class | Method | Returns
+-- | -- | --
+Files | list() | Stream<Path>
+Files | walk() | Stream<Path>
+Files | find() | Stream<Path>
+Files | lines() | Stream<String>
+BufferedReader | lines() | Stream<String>
+Scanner | tokens() | Stream<String>
+
 ## 4.3 Combining with newBufferedReader() and newBufferedWriter()
 
 Sometimes you need to mix I/O streams and NIO.2. Conveniently, Files
