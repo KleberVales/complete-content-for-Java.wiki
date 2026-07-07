@@ -117,6 +117,43 @@
 
 ## 1.1 Conceptualizing the File System
 
+We start with the basics. Data is stored on persistent storage devices, such
+as hard disk drives and memory cards. A file within the storage device
+holds data. Files are organized into hierarchies using directories. A
+directory is a location that can contain files as well as other directories.
+When working with directories in Java, we often treat them like files. In
+fact, we use many of the same classes and interfaces to operate on files
+and directories. For example, a file and directory both can be renamed
+with the same Java method. In this chapter, we often say file to mean file or
+directory.
+
+To interact with files, we need to connect to the file system. The file system
+is in charge of reading and writing data within a computer. Different
+operating systems use different file systems to manage their data. For
+example, Windows-based systems use a different file system than Unix-
+based ones. For the exam, you just need to know how to issue commands
+using the Java APIs. The JVM will automatically connect to the local file
+system, allowing you to perform the same operations across multiple
+platforms.
+
+Next, the root directory is the topmost directory in the file system, from
+which all files and directories inherit. In Windows, it is denoted with a
+drive letter such as C:\, while on Linux, it is denoted with a single
+forward slash, /.
+
+A path is a representation of a file or directory within a file system. Each
+file system defines its own path separator character that is used between
+directory entries. The value to the left of a separator is the parent of the
+value to the right of the separator. For example, the path value /user/
+home/zoo.txt means that the file zoo.txt is inside the home directory,
+with the home directory inside the user directory.
+
+We show how a directory and file system is organized in a hierarchical
+manner in Figure.
+
+<img width="776" height="720" alt="Captura de tela 2026-07-07 085646" src="https://github.com/user-attachments/assets/76ef8e5a-aee1-49ca-8542-3d0b5e237a08" />
+
+
 ## 1.2 Creating a File
 
 The File class is created by calling its constructor. This code shows three
