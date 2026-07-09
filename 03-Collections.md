@@ -538,23 +538,280 @@ and take it off the top. A double-ended queue uses both ends.
 
 # 5. Using the Map Interface
 
+You use a Map when you want to identify values by a key. For example,
+when you use the contact list in your phone, you look up “George” rather
+than looking through each phone number in turn.
+
+You can envision a Map as shown in Figure. You don’t need to know
+the names of the specific interfaces that the different maps implement, but
+you do need to know that LinkedHashMap is ordered and TreeMap is
+sorted.
+
+<img width="701" height="311" alt="Captura de tela 2026-07-09 164329" src="https://github.com/user-attachments/assets/4a7d1213-57e2-44d7-aab0-d0d0eb573b5f" />
+
+
 ## 5.1 Comparing Map Implementations
 
 <img width="850" height="590" alt="Captura de tela 2026-06-26 080345" src="https://github.com/user-attachments/assets/f22416d8-b6c9-444e-8ed8-d1478ee4af48" />
 
 ## 5.2 Working with Map Methods
 
+Given that Map doesn’t extend Collection, more methods are specified
+on the Map interface. Since there are both keys and values, we need
+generic type parameters for both. The class uses K for key and V for value.
+The methods you need to know for the exam are in Table 9.6. Some of the
+method signatures are simplified to make them easier to understand.
+
+**Map methods**
+
+Method | Description
+-- | --
+void clear() | Removes all keys and values from the map.
+boolean containsKey(Object key) | Returns whether the key is in the map.
+boolean containsValue(Object value) | Returns whether the value is in the map.
+Set<Map.Entry<K,V>> entrySet() | Returns a Set of key/value pairs.
+void forEach(BiConsumer<K, V> action) | Loops through each key/value pair.
+V get(Object key) | Returns the value mapped by the key or null if none is mapped.
+V getOrDefault(Object key, V defaultValue) | Returns the value mapped by the key or the default value if none is mapped.
+boolean isEmpty() | Returns whether the map is empty.
+Set<K> keySet() | Returns a Set of all keys.
+V merge(K key, V value, BiFunction<V, V, V> func) | Sets the value if the key is not set. Runs the function if the key is set to determine the new value. Removes the entry if the resulting value is null.
+V put(K key, V value) | Adds or replaces a key/value pair. Returns the previous value or null.
+V putIfAbsent(K key, V value) | Adds the value if the key is not present and returns null. Otherwise, returns the existing value.
+V remove(Object key) | Removes and returns the value mapped to the key. Returns null if none.
+V replace(K key, V value) | Replaces the value for the given key if the key is set. Returns the original value or null if none.
+void replaceAll(BiFunction<K, V, V> func) | Replaces each value with the result of the function.
+int size() | Returns the number of entries (key/value pairs) in the map.
+Collection<V> values() | Returns a Collection of all values.
+
+While Table 9.6 is a pretty long list of methods, don’t worry; many of the
+names are straightforward. Also, many exist as a convenience. For
+example, containsKey() can be replaced with a get() call that checks
+if the result is null. Which one you use is up to you.
+
 ## 5.3 Calling Basic Methods
+
+Let’s start by comparing the behavior of each of the Map classes. Consider
+the following method:
+
+```java
+void addElementsAndPrint(Map<String, String> map) {
+
+   map.put("koala", "bamboo");
+   map.put("lion", "meat");
+   map.put("giraffe", "leaf");
+   String food = map.get("koala"); // bamboo
+
+   for (String key: map.keySet())
+      System.out.print(key + ",");
+   }
+```
+
+Here we use the put() method to add key/value pairs to the map and
+get() to get a value given a key. We also use the keySet() method to
+get all the keys. We can then apply this method to each of our three Map
+classes.
+
+```java
+addElementsAndPrint(new HashMap<>()); // koala,giraffe,lion,
+addElementsAndPrint(new LinkedHashMap<>()); // koala,lion,giraffe,
+addElementsAndPrint(new TreeMap<>()); // giraffe,koala,lion,
+```
+Like we saw with the Set classes, HashMap prints the elements in an
+arbitrary ordering using the hashCode() of the key. LinkedHashMap
+prints the elements in the order in which they were inserted. Finally,
+TreeMap prints the elements based on the order of the keys.
+Using our HashMap instance, we can try some boolean checks.
+
+```java
+System.out.println(map.containsKey("lion")); // true
+System.out.println(map.containsValue("lion")); // false
+System.out.println(map.size()); // 3
+map.clear();
+System.out.println(map.size()); // 0
+System.out.println(map.isEmpty()); // true
+```
+
+The first two lines show that keys and values are checked separately. We
+can see that there are three key/value pairs in our map. Then we clear out
+the contents of the map and see that there are zero elements and it is
+empty.
+
+Do you see why this doesn’t compile?
+```java
+System.out.println(map.contains("lion")); // DOES NOT COMPILE
+```
+It doesn’t compile because the contains() method is on the
+Collection interface but not the Map interface.
+
+In the following sections, we show Map methods you might not be as
+familiar with.
 
 ## 5.4 Iterating through a Map
 
+You saw the forEach() method earlier in the chapter. Note that it works
+a little differently on a Map. This time, the lambda used by the forEach()
+method has two parameters: the key and the value. Let’s look at an
+example, shown here:
+```java
+Map<Integer, Character> map = new HashMap<>();
+map.put(1, 'a');
+map.put(2, 'b');
+map.put(3, 'c');
+map.forEach((k, v) -> System.out.println(v));
+```
+The lambda has both the key and value as the parameters. It happens to
+print out the value but could do anything with the key and/or value.
+Interestingly, since we don’t care about the key, this particular code could
+have been written with the values() method and a method reference
+instead.
+
+```java
+map.values().forEach(System.out::println);
+```
+Another way of iterating over the data in a map is using entrySet(),
+which returns a set of Map.Entry<K, V> objects. If this type seems a
+little strange, don’t worry! This is just a fancy way of storing the key/
+value pair in an object. It provides methods to retrieve the key and value
+of each pair.
+
+```java
+map.entrySet().forEach(e ->
+System.out.println(e.getKey() + " " + e.getValue()));
+```
+In this case, each element e is of type Map.Entry<Integer,
+Character>.
+
 ## 5.5 Getting Values Safely
+
+The get() method returns null if the requested key is not in the map.
+Sometimes you prefer to have a different value returned. Luckily, the
+getOrDefault() method makes this easy. Let’s compare the two
+methods.
+
+```java
+3: Map<Character, String> map = new HashMap<>();
+4: map.put('x', "spot");
+5: System.out.println("X marks the " + map.get('x'));
+6: System.out.println("X marks the " +
+map.getOrDefault('x', ""));
+7: System.out.println("Y marks the " + map.get('y'));
+8: System.out.println("Y marks the " +
+map.getOrDefault('y', ""));
+```
+
+This code prints the following:
+```bash
+X marks the spot
+X marks the spot
+Y marks the null
+Y marks the
+```
+
+As you can see, lines 5 and 6 have the same output because get() and
+getOrDefault() behave the same way when the key is present. They
+return the value mapped by that key. Lines 7 and 8 give different output,
+showing that get() returns null when the key is not present. By
+contrast, getOrDefault() returns the empty string we passed as a
+parameter.
 
 ## 5.6 Replacing Values
 
+These methods are similar to the List version, except a key is involved:
+```java
+21: Map<Integer, Integer> map = new HashMap<>();
+22: map.put(1, 2);
+23: map.put(2, 4);
+24: Integer original = map.replace(2, 10); // 4
+25: System.out.println(map); // {1=2, 2=10}
+26: map.replaceAll((k, v) -> k + v);
+27: System.out.println(map); // {1=3, 2=12}
+```
+Line 24 replaces the value for key 2 and returns the original value. Line
+26 calls a function and sets the value of each element of the map to the
+result of that function. In our case, we added the key and value together.
+Note that replace() and replaceAll() do not modify the Map if it
+does not contain the key. Contrast this with put(), which will always
+attempt to set a value.
+
 ## 5.7 Putting If Absent
 
+The putIfAbsent() method sets a value in the map but skips it if the
+value is already set to a non-null value.
+```java
+Map<String, String> favorites = new HashMap<>();
+favorites.put("Jenny", "Bus Tour");
+favorites.put("Tom", null);
+favorites.putIfAbsent("Jenny", "Tram");
+favorites.putIfAbsent("Sam", "Tram");
+favorites.putIfAbsent("Tom", "Tram");
+System.out.println(favorites); // {Tom=Tram, Jenny=Bus Tour, Sam=Tram}
+```
+As you can see, Jenny’s value is not updated because one was already
+present. Sam wasn’t there at all, so he was added. Tom was present as a
+key but had a null value. Therefore, he was updated as well.
+
 ## 5.8 Merging Data
+
+The merge() method adds logic of what to choose. Suppose we want to
+choose the ride with the longest name. We can write code to express this
+by passing a mapping function to the merge() method.
+```java
+11: BiFunction<String, String, String> mapper = (v1, v2)
+12: -> v1.length()> v2.length() ? v1: v2;
+13:
+14: Map<String, String> favorites = new HashMap<>();
+15: favorites.put("Jenny", "Bus Tour");
+16: favorites.put("Tom", "Tram");
+17:
+18: String jenny = favorites.merge("Jenny", "Skyride", mapper);
+19: String tom = favorites.merge("Tom", "Skyride", mapper);
+20:
+21: System.out.println(favorites); // {Tom=Skyride, Jenny=Bus Tour}
+22: System.out.println(jenny); // Bus Tour
+23: System.out.println(tom); // Skyride
+```
+
+The code on lines 11 and 12 takes two parameters and returns a value.
+Our implementation returns the one with the longest name. Line 18 calls
+this mapping function, and it sees that Bus Tour is longer than Skyride,
+so it leaves the value as Bus Tour. Line 19 calls this mapping function
+again. This time, Tram is shorter than Skyride, so the map is updated.
+Line 21 prints out the new map contents. Lines 22 and 23 show that the
+result is returned from merge().
+
+The merge() method also has logic for what happens if null values or
+missing keys are involved. In this case, it doesn’t call the BiFunction at
+all, and it simply uses the new value.
+
+```java
+BiFunction<String, String, String> mapper = (v1, v2) -> v1.length()> v2.length() ? v1 : v2;
+Map<String, String> favorites = new HashMap<>();
+favorites.put("Sam", null);
+favorites.merge("Tom", "Skyride", mapper);
+favorites.merge("Sam", "Skyride", mapper);
+System.out.println(favorites); // {Tom=Skyride, Sam=Skyride}
+```
+Notice that the mapping function isn’t called. If it were, we’d have a
+NullPointerException. The mapping function is used only when there
+are two actual values to decide between.
+
+The final thing to know about merge() is what happens when the
+mapping function is called and returns null. The key is removed from the
+map when this happens.
+
+```java
+BiFunction<String, String, String> mapper = (v1, v2) -> null;
+Map<String, String> favorites = new HashMap<>();
+favorites.put("Jenny", "Bus Tour");
+favorites.put("Tom", "Bus Tour");
+favorites.merge("Jenny", "Skyride", mapper);
+favorites.merge("Sam", "Skyride", mapper);
+System.out.println(favorites); // {Tom=Bus Tour, Sam=Skyride}
+```
+Tom was left alone since there was no merge() call for that key. Sam
+was added since that key was not in the original list. Jenny was removed
+because the mapping function returned null.
 
 # 6. Sorting Data
 
