@@ -83,9 +83,9 @@
 ### 7.2.1 Creating Objects
 ### 7.2.2 Destroying Objects (Garbage Collection)
 
-## 7.3 Acess modifier
+## 7.3 Access modifier
 
-## 7.4 Acess especifier
+## 7.4 Access especifier
 
 - static 
 - final 
