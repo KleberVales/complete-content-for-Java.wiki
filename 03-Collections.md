@@ -133,6 +133,62 @@
 
 ## 2.2 Creating a List with a Factory
 
+When you create a List of type ArrayList or LinkedList, you know
+the type. There are a few special methods where you get a List back but
+don’t know the type. These methods let you create a List including data
+in one line using a factory method. This is convenient, especially when
+testing. Some of these methods return an immutable object. As we saw in
+Chapter 6, “Class Design,” an immutable object cannot be changed or
+modified. Table 9.1 summarizes these three methods to create a list.
+
+**Factory methods to create a List**
+
+Method | Description | Can add elements? | Can replace elements? | Can delete elements?
+-- | -- | -- | -- | --
+Arrays.asList(varargs) | Returns fixed-size list backed by an array | No | Yes | No
+List.of(varargs) | Returns immutable list | No | No | No
+List.copyOf(collection) | Returns immutable list with copy of original collection's values | No | No | No
+
+Let’s take a look at an example of these three methods:
+
+```java
+16: String[] array = new String[] {"a", "b", "c"};
+17: List<String> asList = Arrays.asList(array); // [a, b, c]
+18: List<String> of = List.of(array); // [a, b, c]
+19: List<String> copy = List.copyOf(asList); // [a, b, c]
+20:
+21: array[0] = "z";
+22:
+23: System.out.println(asList); // [z, b, c]
+24: System.out.println(of); // [a, b, c]
+25: System.out.println(copy); // [a, b, c]
+26:
+27: asList.set(0, "x");
+28: System.out.println(Arrays.toString(array)); // [x, b, c]
+```
+
+Line 17 creates a List that is backed by an array. Line 21 changes the
+array, and line 23 reflects that change. Lines 27 and 28 show the other
+direction where changing the List updates the underlying array. Lines 18
+and 19 each create an immutable List.
+
+When run independently, the following shows both types are immutable
+by throwing an exception when trying to set a value.
+
+```java
+of.set(0, "y"); // UnsupportedOperationException
+copy.set(0, "y"); // UnsupportedOperationException
+```
+
+Similarly, each of the following lines throws an exception when adding or
+removing a value:
+
+```java
+asList.add("z"); // UnsupportedOperationException
+of.remove(0); // UnsupportedOperationException
+copy.remove(0); // UnsupportedOperationException
+```
+
 ## 2.3 Creating a List with a Constructor
 
 ## 2.4 Working with List Methods
