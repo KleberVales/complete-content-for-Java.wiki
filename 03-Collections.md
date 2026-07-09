@@ -191,13 +191,158 @@ copy.remove(0); // UnsupportedOperationException
 
 ## 2.3 Creating a List with a Constructor
 
+Most Collections have two constructors that you need to know for the
+exam. The following shows them for LinkedList:
+
+```java
+var linked1 = new LinkedList<String>();
+var linked2 = new LinkedList<String>(linked1);
+```
+The first says to create an empty LinkedList containing all the defaults.
+The second tells Java that we want to make a copy of another
+LinkedList. Granted, linked1 is empty in this example, so it isn’t
+particularly interesting.
+
+ArrayList has an extra constructor you need to know. We now show the
+three constructors.
+```java
+var list1 = new ArrayList<String>();
+var list2 = new ArrayList<String>(list1);
+var list3 = new ArrayList<String>(10);
+```
+The first two are the common constructors you need to know for all
+Collections. The final example says to create an ArrayList containing
+a specific number of slots, but again not to assign any. You can think of
+this as the size of the underlying array.
+
 ## 2.4 Working with List Methods
+
+The methods in the List interface are for working with indexes. In
+addition to the inherited Collection methods, you should also know the
+methods in Table 9.2 for the exam.
+
+**List methods**
+
+Method | Description
+-- | --
+boolean add(E element) | Adds element to end (available on all Collection APIs).
+void add(int index, E element) | Adds element at index and moves the rest toward the end.
+E get(int index) | Returns element at index.
+int indexOf(Object o) | Returns the index of the first matching element or -1 if not found.
+int lastIndexOf(Object o) | Returns the index of the last matching element or -1 if not found.
+E remove(int index) | Removes element at index and moves the rest toward the front.
+default void replaceAll(UnaryOperator<E> op) | Replaces each element in the list with the result of the operator.
+E set(int index, E e) | Replaces the element at index and returns the original. Throws IndexOutOfBoundsException if the index is invalid.
+default void sort(Comparator<? super E> c) | Sorts the list. We cover this later in the chapter in the "Sorting Data" section.
+
+The following statements demonstrate most of these methods for working
+with a List:
+
+```java
+3: List<String> list = new ArrayList<>();
+4: list.add("SD"); // [SD]
+5: list.add(0, "NY"); // [NY,SD]
+6: list.set(1, "FL"); // [NY,FL]
+7: System.out.println(list.get(0)); // NY
+8: list.remove("NY"); // [FL]
+9: list.remove(0); // []
+10: list.set(0, "?"); // IndexOutOfBoundsException
+```
+On line 3, list starts out empty. Line 4 adds an element to the end of the
+list. Line 5 adds an element at index 0 that bumps the original index 0 to
+index 1. Notice how the ArrayList is now automatically one larger. Line
+6 replaces the element at index 1 with a new value.
+
+Line 7 uses the get() method to print the element at a specific index.
+Line 8 removes the element matching NY. Finally, line 9 removes the
+element at index 0, and list is empty again.
+
+Line 10 throws an IndexOutOfBoundsException because there are no
+elements in the List. Since there are no elements to replace, even index 0
+isn’t allowed. If line 10 were moved up between lines 4 and 5, the call
+would succeed.
+
+The output would be the same if you tried these examples with
+LinkedList. Although the code would be less efficient, it wouldn’t be
+noticeable until you had very large lists.
+
+Now let’s take a look at the replaceAll() method. It uses a
+UnaryOperator that takes one parameter and returns a value of the same
+type.
+```java
+var numbers = Arrays.asList(1, 2, 3);
+numbers.replaceAll(x -> x*2);
+System.out.println(numbers); // [2, 4, 6]
+```
+This lambda doubles the value of each element in the list. The
+replaceAll() method calls the lambda on each element of the list and
+replaces the value at that index.
+
 
 ## 2.5 Searching a List
 
+From Table 9.2, the List interface includes two methods for searching
+for elements, indexOf() and lastIndexOf(). They work similarly to
+the methods of the same name in the String class:
+
+```java
+
+var list = List.of("peacock", "chicken", "peacock", "turkey");
+System.out.println(list.indexOf("peacock")); // 0
+System.out.println(list.lastIndexOf("peacock")); // 2
+System.out.println(list.indexOf("penguin")); // -1
+
+```
+Later in this chapter, we’ll show you how to perform a more efficient
+search by first sorting the list and then using the
+Collections.binarySearch() method.
+
 ## 2.6 Converting from List to an Array
 
+Since an array can be passed as a vararg, Table 9.1 covered how to
+convert an array to a List. You should also know how to do the reverse.
+Let’s start with turning a List into an array.
+
+```java
+13: List<String> list = new ArrayList<>();
+14: list.add("hawk");
+15: list.add("robin");
+16: Object[] objectArray = list.toArray();
+17: String[] stringArray = list.toArray(new String[0]);
+18: list.clear();
+19: System.out.println(objectArray.length); // 2
+20: System.out.println(stringArray.length); // 2
+```
+Line 16 shows that a List knows how to convert itself to an array. The
+only problem is that it defaults to an array of class Object. This isn’t
+usually what you want. Line 17 specifies the type of the array and does
+what we want. The advantage of specifying a size of 0 for the parameter
+is that Java will create a new array of the proper size for the return value.
+If you like, you can suggest a larger array to be used instead. If the List
+fits in that array, it will be returned. Otherwise, a new array will be
+created.
+
+Also, notice that line 18 clears the original List. This does not affect
+either array. The array is a newly created object with no relationship to
+the original List. It is simply a copy.
+
 # 3. Using the Set Interface
+
+You use a Set when you don’t want to allow duplicate entries. For
+example, you might want to keep track of the unique animals that you
+want to see at the zoo. You aren’t concerned with the order in which you
+see these animals, but there isn’t time to see them more than once. You
+just want to make sure you see the ones that are important to you and
+remove them from the set of outstanding animals to see after you see
+them.
+
+Figure shows how you can envision a Set. The main thing that all Set
+implementations have in common is that they do not allow duplicates. We
+look at each implementation that you need to know for the exam and how
+to write code using Set.
+
+<img width="718" height="500" alt="Captura de tela 2026-07-09 130214" src="https://github.com/user-attachments/assets/43aded0c-7dd4-4d35-a51b-3e256269cb54" />
+
 
 ## 3.1 Comparing Set Implementations
 
@@ -205,13 +350,191 @@ copy.remove(0); // UnsupportedOperationException
 
 ## 3.2 Working with Set Methods
 
+Like a List, you can create an immutable Set in one line or make a copy
+of an existing one.
+
+```java
+Set<Character> letters = Set.of('c', 'a', 't');
+Set<Character> copy = Set.copyOf(letters);
+```
+Those are the only extra methods you need to know for the Set interface
+for the exam! You do have to know how sets behave with respect to the
+traditional Collection methods. You also have to know the differences
+between the types of sets. Let’s start with HashSet.
+
+```java
+3: Set<Integer> set = new HashSet<>();
+4: boolean b1 = set.add(66); // true
+5: boolean b2 = set.add(10); // true
+6: boolean b3 = set.add(66); // false
+7: boolean b4 = set.add(8); // true
+8: for (Integer value: set)
+9: System.out.print(value + ","); // 66,8,10,
+```
+
+The add() methods should be straightforward. They return true unless
+the Integer is already in the set. Line 6 returns false, because we
+already have 66 in the set, and a set must preserve uniqueness. Line 8
+prints the elements of the set in an arbitrary order. In this case, it happens
+not to be sorted order or the order in which we added the elements.
+
+Remember that the equals() method is used to determine equality. The
+hashCode() method is used to know which bucket to look in so that Java
+doesn’t have to look through the whole set to find out whether an object is
+there. The best case is that hash codes are unique and Java has to call
+equals() on only one object. The worst case is that all implementations
+return the same hashCode() and Java has to call equals() on every
+element of the set anyway.
+
+Let’s replace line 3 with a LinkedHashSet and see how the output
+changes.
+
+```java
+3: Set<Integer> set = new LinkedHashSet<>();
+```
+
+This time, the code prints the elements in the order they were inserted.
+
+```bash
+66,10,8,
+```
+
+Finally, we can use a TreeSet on line 3.
+```java
+3: Set<Integer> set = new TreeSet<>();
+```
+The elements are now printed out in their natural sorted order.
+```bash
+8,10,66,
+```
+Number wrapper types implement the Comparable interface in Java,
+which is used for sorting. Later in the chapter, you learn how to create
+your own Comparable objects.
+
 # 4. Using the Queue and Deque Interfaces
+
+You use a Queue when elements are added and removed in a specific
+order. You can think of a queue as a line. For example, when you want to
+enter a stadium and someone is waiting in line, you get in line behind that
+person. And if you are British, you get in the queue behind that person,
+making this really easy to remember! This is a FIFO (first-in, first-out)
+queue.
+
+A Deque (double-ended queue), often pronounced “deck” extends Queue
+but is different from a regular queue in that you can insert and remove
+elements from both the front (head) and back (tail). Think, “Dr. Woodie
+Flowers, come right to the front! You are the only one who gets this
+special treatment. Everyone else will have to start at the back of the line.”
+
+You can envision a double-ended queue as shown in Figure 9.5.
+
+<img width="732" height="82" alt="Captura de tela 2026-07-09 130638" src="https://github.com/user-attachments/assets/c20169f1-805f-4bb6-9837-ab74e955ff5f" />
+
+Supposing we are using this as a FIFO queue. Rover is first, which means
+he was first to arrive. Bella is last, which means she was last to arrive and
+has the longest wait remaining. All queues have specific requirements for
+adding and removing the next element. Beyond that, they each offer
+different functionality. We look at the implementations you need to know
+and the available methods.
 
 ## 4.1 Comparing Deque Implementations
 
 <img width="897" height="606" alt="Captura de tela 2026-06-26 075034" src="https://github.com/user-attachments/assets/b6d38f15-fa33-43d7-93a3-b29b9d402ee6" />
 
 ## 4.2 Working with Queue and Deque Methods
+
+The Queue interface contains six methods, shown in Table. There are
+three capabilities, each with two versions of the methods: one that throws
+an exception, and one that uses the return type to convey the same
+information. We’ve bolded the ones that throw an exception when
+something goes wrong, like trying to read from an empty Queue.
+
+**Queue methods**
+
+Functionality | Methods
+-- | --
+Add to back | boolean add(E e)boolean offer(E e)
+Read from front | E element()E peek()
+Get and remove from front | E remove()E poll()
+
+Let’s look at the following simple queue example:
+
+```java
+4: Queue<Integer> queue = new LinkedList<>();
+5: queue.add(10);
+6: queue.add(4);
+7: System.out.println(queue.remove()); // 10
+8: System.out.println(queue.peek()); // 4
+```
+Lines 5 and 6 add elements to the queue. Line 7 asks the first element
+waiting the longest to come off the queue. Line 8 checks for the next entry
+in the queue while leaving it in place.
+
+Next, we move on to the Deque interface. Since the Deque interface
+supports double-ended queues, it inherits all Queue methods and adds
+more so that it is clear if we are working with the front or back of the
+queue. Table 9.4 shows the methods when using it as a double-ended
+queue.
+
+**Deque methods**
+
+Functionality | Methods
+-- | --
+Add to front | void addFirst(E e)boolean offerFirst(E e)
+Add to back | void addLast(E e)boolean offerLast(E e)
+Read from front | E getFirst()E peekFirst()
+Read from back | E getLast()E peekLast()
+Get and remove from front | E removeFirst()E pollFirst()
+Get and remove from back | E removeLast()E pollLast()
+
+Let’s try an example that works with both ends of the queue:
+```java
+Deque<Integer> deque = new LinkedList<>();
+```
+This is more complicated, so we use Figure 9.6 to show what the queue
+looks like at each step of the code.
+
+Lines 13 and 14 successfully add an element to the front and back of the
+queue, respectively. Some queues are limited in size, which would cause
+offering an element to the queue to fail. You won’t encounter a scenario
+like that on the exam. Line 15 looks at the first element in the queue, but it
+does not remove it. Lines 16 and 17 remove the elements from the queue,
+one from each end. This results in an empty queue. Lines 18 and 19 try to
+look at the first element of the queue, which results in null.
+
+In addition to FIFO queues, there are LIFO (last-in, first-out) queues,
+which are commonly referred to as stacks. Picture a stack of plates. You
+always add to or remove from the top of the stack to avoid a mess.
+Luckily, we can use the same double-ended queue implementations.
+Different methods are used for clarity, as shown in Table.
+
+<img width="762" height="463" alt="Captura de tela 2026-07-09 131040" src="https://github.com/user-attachments/assets/d9835b18-fc34-4a68-87d1-4481a71dbde3" />
+
+**Working with a Deque**
+
+**Using a Deque as a stack**
+
+Functionality | Methods
+-- | --
+Add to the front/top | void push(E e)
+Remove from the front/top | E pop()
+Get first element | E peek()
+
+Let’s try another one using the Deque as a stack:
+```java
+Deque<Integer> stack = new ArrayDeque<>();
+```
+This time, Figure 9.7 shows what the stack looks like at each step of the
+code. Lines 13 and 14 successfully put an element on the front/top of the
+stack. The remaining code looks at the front as well.
+
+<img width="737" height="430" alt="Captura de tela 2026-07-09 131312" src="https://github.com/user-attachments/assets/e5e22bdd-2863-4850-b5c0-3c246df039d7" />
+
+When using a Deque, it is really important to determine if it is being used
+as a FIFO queue, a LIFO stack, or a double-ended queue. To review, a
+FIFO queue is like a line of people. You get on in the back and off in the
+front. A LIFO stack is like a stack of plates. You put the plate on the top
+and take it off the top. A double-ended queue uses both ends.
 
 # 5. Using the Map Interface
 
