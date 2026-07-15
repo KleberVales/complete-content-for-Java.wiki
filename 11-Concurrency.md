@@ -270,7 +270,11 @@ Java includes the java.util.concurrent package. The Concurrency API includes the
 
 ## 2.1 Introducing the Single-Thread Executor
 
-The Concurrency API includes the Executors factory class that can be used to create instances of the ExecutorService object.
+Since ExecutorService is an interface, how do you obtain an instance
+of it? The Concurrency API includes the Executors factory class that
+can be used to create instances of the ExecutorService object. Let’s
+rewrite our earlier example with the two Runnable instances to using an
+ExecutorService.
 
 ```java
 try (ExecutorService service = Executors.newSingleThreadExecutor()) {
