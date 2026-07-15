@@ -318,11 +318,20 @@ ExecutorService.
 
 ## 2.3 Waiting for Results
 
+How do we know when a task submitted to an ExecutorService is
+complete? As mentioned in the previous section, the submit() method
+returns a Future<?> instance that can be used to determine this result.
+
 The Future type is actually an interface.
 
 ```java
 Future<?> future = service.submit(() -> System.out.println("Hello"));
 ```
+
+The Future type is actually an interface. For the exam, you don’t need to
+know any of the classes that implement Future, just that a Future
+instance is returned by various API methods. Table 13.4 includes the most
+useful methods.
 
 **Future methods**
 | Method name | Description |
