@@ -38,21 +38,23 @@
 
 # 4. Thread-Safe Code
 
-## 4.1 Understanding Thread-Safety
+## 4.1 Writing Thread-Safe Code
 
-## 4.2 Protecting Data with Atomic Classes
+## 4.2 Understanding Thread-Safety
 
-## 4.3 Improving Access with synchronized Blocks
+## 4.3 Protecting Data with Atomic Classes
 
-## 4.4 Synchronizing Methods
+## 4.4 Improving Access with synchronized Blocks
 
-## 4.5 Lock Framework
+## 4.5 Synchronizing Methods
 
-### 4.5.1 Applying a ReentrantLock
-### 4.5.2 Attempting to Acquire a Lock
-### 4.5.3 Acquiring the Same Lock Twice
+## 4.6 Lock Framework
 
-## 4.6 Orchestrating Tasks with a CyclicBarrier
+### 4.6.1 Applying a ReentrantLock
+### 4.6.2 Attempting to Acquire a Lock
+### 4.6.3 Acquiring the Same Lock Twice
+
+## 4.7 Orchestrating Tasks with a CyclicBarrier
 
 # 5. Concurrent Collections
 
@@ -525,10 +527,19 @@ A race condition is an undesirable result that occurs when two tasks that should
 
 # 4. Thread-Safe Code
 
-In this part of the chapter, we show how to use a variety of techniques to protect data, including atomic classes, synchronized blocks, the Lock
+## 4.1 Writing Thread-Safe Code
+
+Thread-safety is the property of an object that guarantees safe execution by
+multiple threads at the same time. Since threads run in a shared
+environment and memory space, how do we prevent two threads from
+interfering with each other? We must organize access to data so that we
+don’t end up with invalid or unexpected results.
+
+In this part of the chapter, we show how to use a variety of techniques to
+protect data, including atomic classes, synchronized blocks, the Lock
 framework, and cyclic barriers.
 
-## 4.1 Understanding Thread-Safety
+## 4.2 Understanding Thread-Safety
 
 Imagine that our zoo has a program to count sheep, preferably one that won’t put the zoo workers to sleep! Each zoo worker runs out to a field,
 adds a new sheep to the flock, counts the total number of sheep, and runs back to us to report the results. The following shows this conceptually,
@@ -560,7 +571,7 @@ different order. Worse yet, it may print some numbers twice and not print some n
 1 8 7 3 2 6 5 4 2 9
 ```
 
-## 4.2 Protecting Data with Atomic Classes
+## 4.3 Protecting Data with Atomic Classes
 
 In our previous SheepManager application, the same values were sometimes printed twice, with the highest counter being 9 instead of 10.
 As we saw, the increment operator ++ is not thread-safe because the operation is not atomic, carrying out two tasks, read and write, that can be
@@ -611,7 +622,7 @@ How does this implementation differ from our previous examples? When we run this
 1 4 3 5 6 2 7 8 10 9
 ```
 
-## 4.3 Improving Access with synchronized Blocks
+## 4.4 Improving Access with synchronized Blocks
 
 While atomic classes are great at protecting a single variable, they aren’t particularly useful if you need to execute a series of commands or call a
 method. For example, we can’t use them to update two atomic variables at the same time. How do we improve the results so that each worker is able
@@ -669,7 +680,7 @@ When this code executes, it will consistently output the following:
 1 2 3 4 5 6 7 8 9 10
 ```
 
-## 4.4 Synchronizing Methods
+## 4.5 Synchronizing Methods
 
 In the previous example, we established our monitor using synchronized(this) around the body of the method. Java provides a more convenient syntax for doing so. We can add the synchronized modifier to any instance method to synchronize automatically on the object itself. For example, the following two method definitions are equivalent:
 
@@ -707,14 +718,14 @@ using the synchronized modifier. You can use static synchronization
 if you need to order thread access across all instances rather than a single
 instance.
 
-## 4.5 Lock Framework
+## 4.6 Lock Framework
 
 A synchronized block supports only a limited set of functionality. For
 example, what if we want to check whether a lock is available and, if it is
 not, perform some other task? Furthermore, if the lock is never available
 and we synchronize on it, we might wait forever.
 
-### 4.5.1 Applying a ReentrantLock
+### 4.6.1 Applying a ReentrantLock
 
 The Lock interface is pretty easy to use. When you need to protect a piece
 of code from multithreaded processing, create an instance of Lock that all
@@ -777,7 +788,7 @@ The Lock interface includes four methods you should know for the exam, as listed
 | `boolean tryLock()` | Requests lock and returns immediately. Returns boolean indicating whether lock was successfully acquired. |
 | `boolean tryLock(long timeout, TimeUnit unit)` | Requests lock and blocks for specified time or until lock is acquired. Returns boolean indicating whether lock was successfully acquired. |
 
-### 4.5.2 Attempting to Acquire a Lock
+### 4.6.2 Attempting to Acquire a Lock
 
 While the ReentrantLock class allows you to wait for a lock, it so far
 suffers from the same problem as a synchronized block. A thread could
@@ -834,7 +845,7 @@ tryLock(). Like the other two methods, if a lock is available, it will
 immediately return with it. If a lock is unavailable, though, it will wait up
 to the specified time limit for the lock.
 
-### 4.5.3 Acquiring the Same Lock Twice
+### 4.6.3 Acquiring the Same Lock Twice
 
 The ReentrantLock class maintains a counter of the number of times a
 lock has been successfully granted to a thread. To release the lock for
@@ -869,7 +880,7 @@ calls with tryLock(), you need to call unlock() only if the method
 returned true.
 
 
-## 4.6 Orchestrating Tasks with a CyclicBarrier
+## 4.7 Orchestrating Tasks with a CyclicBarrier
 
 We started the thread-safety topic by discussing protecting individual
 variables and then moved on to blocks of code and locks. We complete
