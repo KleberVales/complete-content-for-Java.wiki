@@ -282,6 +282,29 @@ try (ExecutorService service = Executors.newSingleThreadExecutor()) {
 }
 ```
 
+In this example, we use the newSingleThreadExecutor() method to
+create the service. Unlike our earlier example, in which we had four
+threads (one main() and three new threads), we have only two threads
+(one main() and one new thread). This means that the output, while still
+unpredictable, will have less variation than before. For example, the
+following is one possible output:
+
+```bash
+begin
+Printing zoo inventory
+Printing record: 0
+Printing record: 1
+end
+Printing record: 2
+Printing zoo inventory
+```
+Notice that the printRecords loop is no longer interrupted by other
+Runnable tasks sent to the thread executor. With a single-thread
+executor, tasks are guaranteed to be executed sequentially. Notice that the
+end text is output while our thread executor tasks are still running. This is
+because the main() method is still an independent thread from the
+ExecutorService.
+
 ## 2.2 Submitting Tasks
 
 **ExecutorService methods**
