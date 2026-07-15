@@ -10,7 +10,7 @@
 
 ## 1.5 Managing a Thread’s Life Cycle
 
-# 2. Concurrency API
+# 2. Creating Threads with the Concurrency API
 
 ## 2.1 Introducing the Single-Thread Executor
 
