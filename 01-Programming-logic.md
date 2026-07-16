@@ -3,13 +3,16 @@
 ## 1.1 Learning About the Environment
 ### 1.1.1 Major Components of Java
 ### 1.1.2 Downloading a JDK
+
 ## 1.2 Understanding the Class Structure
 ### 1.2.1 Fields and Methods
 ### 1.2.2 Comments
 ### 1.2.3 Classes and Source Files
+
 ## 1.3 Writing a main() Method
 ### 1.3.1 Creating a main() Method
 ### 1.3.2 Passing Parameters to a Java Program
+
 ## 1.4 Understanding Package Declarations and Imports
 ### 1.4.1 Packages
 ### 1.4.2 Wildcards
@@ -60,6 +63,15 @@
 ## 1.11 Destroying Objects
 ### 1.11.1 Understanding Garbage Collection
 ### 1.11.2 Tracing Eligibility
+
+# 2. Operators
+
+## 2.1  Understanding Java Operators
+## 2.2  Applying Unary Operators
+## 2.3  Working with Binary Arithmetic Operators
+## 2.4  Assigning Values
+## 2.5  Comparing Values
+## 2.6  Making Decisions with the Ternary Operator
 
 # Pseudocode
 
@@ -176,14 +188,7 @@
 ### 7.6.6 Passing Data among Methods
 ### 7.6.7 Overloading Methods
 
-## 7.7 Operators
 
-### 7.7.1  Understanding Java Operators
-### 7.7.2  Applying Unary Operators
-### 7.7.3  Working with Binary Arithmetic Operators
-### 7.7.4  Assigning Values
-### 7.7.5  Comparing Values
-### 7.7.6  Making Decisions with the Ternary Operator
 
 ## 7.8 Making Decisions
 
