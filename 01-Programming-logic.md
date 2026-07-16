@@ -38,6 +38,28 @@
 
 ## 1.7 Declaring Variables
 ### 1.7.1 Identifying Identifiers
+### 1.7.2 Declaring Multiple Variables
+
+## 1.8 Initializing Variables
+### 1.8.1 Creating Local Variables
+### 1.8.2 Final Local Variables
+
+## 1.9 Uninitialized Local Variables
+### 1.9.1 Passing Constructor and Method Parameters
+### 1.9.2 Defining Instance and Class Variables
+### 1.9.3 Inferring the Type with var
+### 1.9.4 Type Inference of var
+### 1.9.5 Examples with var
+
+## 1.10 Managing Variable Scope
+### 1.10.1 Limiting Scope
+### 1.10.2 Tracing Scope
+### 1.10.3 Applying Scope to Classes
+### 1.10.4 Reviewing Scope
+
+## 1.11 Destroying Objects
+### 1.11.1 Understanding Garbage Collection
+### 1.11.2 Tracing Eligibility
 
 # Pseudocode
 
