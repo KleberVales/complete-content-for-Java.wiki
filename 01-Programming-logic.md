@@ -23,6 +23,21 @@
 ## 1.5 Creating Objects
 ### 1.5.1 Calling Constructors
 ### 1.5.2 Reading and Writing Member Fields
+### 1.5.3 Executing Instance Initializer Blocks
+### 1.5.4 Following the Order of Initialization
+
+## 1.6 Understanding Data Types
+### 1.6.1 Using Primitive Types
+#### 1.6.1.1 The Primitive Types
+#### 1.6.1.2 Writing Literals
+#### 1.6.1.3 Literals and the Underscore Character
+### 1.6.2 Using Reference Types
+### 1.6.3 Distinguishing Between Primitives and Reference Types
+### 1.6.4 Creating Wrapper Classes
+### 1.6.5 Defining Text Blocks
+
+## 1.7 Declaring Variables
+### 1.7.1 Identifying Identifiers
 
 # Pseudocode
 
