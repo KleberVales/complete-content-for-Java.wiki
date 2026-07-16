@@ -97,6 +97,16 @@
 ### 4.1.10 Using Methods with Varargs
 ### 4.1.11 Working with Arrays of Arrays
 
+# 5. Methods
+
+## 5.1 Designing Methods
+## 5.2 Declaring Local and Instance Variables
+## 5.3 Working with Varargs
+## 5.4 Applying Access Modifiers
+## 5.5 Accessing Static Data
+## 5.6 Passing Data among Methods
+## 5.7 Overloading Methods
+
 # Pseudocode
 
 
@@ -202,25 +212,6 @@
 ### 7.5.3 Initializing Variables
 ### 7.5.4 Managing Variable Scope
 
-## 7.6 Methods
-
-### 7.6.1 Designing Methods
-### 7.6.2 Declaring Local and Instance Variables
-### 7.6.3 Working with Varargs
-### 7.6.4 Applying Access Modifiers
-### 7.6.5 Accessing Static Data
-### 7.6.6 Passing Data among Methods
-### 7.6.7 Overloading Methods
-
-
-
-## 7.8 Making Decisions
-
-### 7.8.1 Creating Decision-Making Statements
-### 7.8.2 Building switch Statements and Expressions
-### 7.8.3 Writing while Loops
-### 7.8.4 Constructing for Loops
-### 7.8.5 Controlling Flow with Branching
 
 
 
