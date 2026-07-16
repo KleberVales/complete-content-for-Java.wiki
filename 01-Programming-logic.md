@@ -107,6 +107,82 @@
 ## 5.6 Passing Data among Methods
 ## 5.7 Overloading Methods
 
+# 6. Class Design
+
+## 6.1 Understanding Inheritance
+### 6.1.1 Declaring a Subclass
+### 6.1.2 Class Modifiers
+### 6.1.3 Single vs. Multiple Inheritance
+### 6.1.4 Inheriting Object
+
+## 6.2 Creating Classes
+### 6.2.1 Extending a Class
+### 6.2.2 Applying Class Access Modifiers
+### 6.2.3 Accessing the this Reference
+### 6.2.4 Calling the super Reference
+
+## 6.3 Declaring Constructors
+### 6.3.1 Creating a Constructor
+### 6.3.2 The Default Constructor
+### 6.3.3 Calling Overloaded Constructors with this()
+### 6.3.4 Calling Parent Constructors with super()
+### 6.3.5 Understanding Compiler Enhancements
+### 6.3.6 Default Constructor Tips and Tricks
+
+## 6.4 Initializing Objects
+### 6.4.1 Initializing Classes
+### 6.4.2 Initialize Class X
+### 6.4.3 Initializing final Fields
+### 6.4.4 Initializing Instances
+
+## 6.5 Inheriting Members
+### 6.5.1 Overriding a Method
+### 6.5.2 Rule #1: Method Signatures
+### 6.5.3 Rule #2: Access Modifiers
+### 6.5.4 Rule #3: Checked Exceptions
+### 6.5.5 Rule #4: Covariant Return Types
+### 6.5.6 Redeclaring private Methods
+### 6.5.7 Hiding Static Methods
+### 6.5.8 Hiding Variables
+### 6.5.9 Writing final Methods
+
+## 6.6 Creating Abstract Classes
+### 6.6.1 Introducing Abstract Classes
+### 6.6.2 Declaring Abstract Methods
+### 6.6.3 Creating a Concrete Class
+### 6.6.4 Creating Constructors in Abstract Classes
+### 6.6.5 Spotting Invalid Declarations
+### 6.6.6 abstract and final Modifiers
+### 6.6.7 abstract and private Modifiers
+### 6.6.8 abstract and static Modifiers
+
+## 6.7 Creating Immutable Objects
+### 6.7.1 Declaring an Immutable Class
+### 6.7.2 Performing a Defensive Copy
+
+# 7. Beyond Classes
+
+## 7.1 Implementing Interfaces
+### 7.1.1 Declaring and Using an Interface
+### 7.1.2 Extending an Interface
+### 7.1.3 Inheriting an Interface
+### 7.1.4 Mixing Class and Interface Keywords
+### 7.1.5 Inheriting Duplicate Abstract Methods
+### 7.1.6 Inserting Implicit Modifiers
+### 7.1.7 Conflicting Modifiers
+### 7.1.8 Differences between Interfaces and Abstract Classes
+### 7.1.9 Declaring Concrete Interface Methods
+### 7.1.10 Writing a default Interface Method
+### 7.1.11 Inheriting Duplicate default Methods
+### 7.1.12 Calling a default Method
+### 7.1.13 Declaring static Interface Methods
+### 7.1.14 Reusing Code with private Interface Methods
+
+
+
+
+
+
 # Pseudocode
 
 
