@@ -178,6 +178,61 @@
 ### 7.1.13 Declaring static Interface Methods
 ### 7.1.14 Reusing Code with private Interface Methods
 
+## 7.2 Working with Enums
+### 7.2.1 Creating Simple Enums
+### 7.2.2 Calling Common Enum Methods
+### 7.2.3 Using Enums in switch Statements
+### 7.2.4 Working with Complex Enums
+### 7.2.5 Creating Enum Variables
+### 7.2.6 Declaring Enum Constructors
+### 7.2.7 Writing Enum Methods
+
+## 7.3 Sealing Classes
+### 7.3.1 Declaring a Sealed Class
+### 7.3.2 Compiling Sealed Classes
+### 7.3.3 Specifying the Subclass Modifier
+### 7.3.4 Creating final Subclasses
+### 7.3.5 Creating sealed Subclasses
+### 7.3.6 Creating non-sealed Subclasses
+### 7.3.7 Omitting the permits Clause
+### 7.3.8 Sealing Interfaces
+### 7.3.9 Applying Pattern Matching to a Sealed Class
+
+## 7.4 Encapsulating Data with Records
+### 7.4.1 Understanding Encapsulation
+### 7.4.2 Applying Records
+### 7.4.3 Members Automatically Added to Records
+### 7.4.4 Declaring Constructors
+### 7.4.5 The Long Constructor
+### 7.4.6 Compact Constructors
+### 7.4.7 Transforming Parameters
+### 7.4.8 Overloaded Constructors
+### 7.4.9 Understanding Record Immutability
+### 7.4.10 Using Pattern Matching with Records
+### 7.4.11 Matching Records
+### 7.4.12 Nesting Record Patterns
+### 7.4.13 Matching Records with var and Generics
+### 7.4.14 Applying Pattern Matching Records to Switch
+### 7.4.15 Customizing Records
+
+## 7.5 Creating Nested Classes
+### 7.5.1 Declaring an Inner Class
+### 7.5.2 Instantiating an Instance of an Inner Class
+### 7.5.3 Referencing Members of an Inner Class
+### 7.5.4 Creating a static Nested Class
+### 7.5.5 Writing a Local Class
+### 7.5.6 Defining an Anonymous Class
+### 7.5.7 Reviewing Nested Classes
+
+## 7.6 Understanding Polymorphism
+### 7.6.1 Object vs. Reference
+### 7.6.2 Casting Objects
+### 7.6.3 Disallowed Casts
+### 7.6.4 Casting Interfaces
+### 7.6.5 The instanceof Operator
+### 7.6.6 Polymorphism and Method Overriding
+### 7.6.7 Overriding vs. Hiding Members
+
 
 
 
