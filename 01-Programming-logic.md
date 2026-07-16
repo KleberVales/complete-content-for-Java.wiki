@@ -73,6 +73,30 @@
 ## 2.5  Comparing Values
 ## 2.6  Making Decisions with the Ternary Operator
 
+# 3. Making Decisions
+
+## 3.1 Creating Decision-Making Statements
+## 3.2 Building switch Statements and Expressions
+## 3.3 Writing while Loops
+## 3.4 Constructing for Loops
+## 3.5 Controlling Flow with Branching
+
+# 4. Core APIs
+
+## 4.1 Understanding Arrays
+
+### 4.1.1 Creating an Array of Primitives
+### 4.1.2 Creating an Array with Reference Variables
+### 4.1.3 Using an Array
+### 4.1.4 Sorting
+### 4.1.5 Searching
+### 4.1.6 Comparing
+### 4.1.7 Using equals()
+### 4.1.8 Using compare()
+### 4.1.9 Using mismatch()
+### 4.1.10 Using Methods with Varargs
+### 4.1.11 Working with Arrays of Arrays
+
 # Pseudocode
 
 
@@ -198,19 +222,7 @@
 ### 7.8.4 Constructing for Loops
 ### 7.8.5 Controlling Flow with Branching
 
-## 7.9 Understanding Arrays
 
-### 7.9.1 Creating an Array of Primitives
-### 7.9.2 Creating an Array with Reference Variables
-### 7.9.3 Using an Array
-### 7.9.4 Sorting
-### 7.9.5 Searching
-### 7.9.6 Comparing
-### 7.9.7 Using equals()
-### 7.9.8 Using compare()
-### 7.9.9 Using mismatch()
-### 7.9.10 Using Methods with Varargs
-### 7.9.11 Working with Arrays of Arrays
 
 ## 7.10 Creating Immutable Objects
 
@@ -1292,13 +1304,7 @@ sealed classes and now records. Don’t worry; we’re covering them soon!
 ### 7.7.5  Comparing Values
 ### 7.7.6  Making Decisions with the Ternary Operator
 
-## 7.8 Making Decisions
 
-### 7.8.1 Creating Decision-Making Statements
-### 7.8.2 Building switch Statements and Expressions
-### 7.8.3 Writing while Loops
-### 7.8.4 Constructing for Loops
-### 7.8.5 Controlling Flow with Branching
 
 ## 7.9 Understanding Arrays
 
