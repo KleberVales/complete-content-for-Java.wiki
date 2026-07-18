@@ -453,8 +453,8 @@ something goes wrong, like trying to read from an empty Queue.
 
 Functionality | Methods
 -- | --
-Add to back | boolean add(E e)boolean offer(E e)
-Read from front | E element()E peek()
+Add to back | boolean add(E e) boolean offer(E e)
+Read from front | E element()  E peek()
 Get and remove from front | E remove()E poll()
 
 Let’s look at the following simple queue example:
@@ -480,10 +480,10 @@ queue.
 
 Functionality | Methods
 -- | --
-Add to front | void addFirst(E e)boolean offerFirst(E e)
-Add to back | void addLast(E e)boolean offerLast(E e)
-Read from front | E getFirst()E peekFirst()
-Read from back | E getLast()E peekLast()
+Add to front | void addFirst(E e)   boolean offerFirst(E e)
+Add to back | void addLast(E e)   boolean offerLast(E e)
+Read from front | E getFirst()   E peekFirst()
+Read from back | E getLast()  E peekLast()
 Get and remove from front | E removeFirst()E pollFirst()
 Get and remove from back | E removeLast()E pollLast()
 
