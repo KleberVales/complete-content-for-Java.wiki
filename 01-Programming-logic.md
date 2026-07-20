@@ -91,11 +91,11 @@
 ### 4.1.4 Sorting
 ### 4.1.5 Searching
 ### 4.1.6 Comparing
-### 4.1.7 Using equals()
-### 4.1.8 Using compare()
-### 4.1.9 Using mismatch()
-### 4.1.10 Using Methods with Varargs
-### 4.1.11 Working with Arrays of Arrays
+#### 4.1.6.1 Using equals()
+#### 4.1.6.2 Using compare()
+#### 4.1.6.3 Using mismatch()
+### 4.1.7 Using Methods with Varargs
+### 4.1.7 Working with Arrays of Arrays
 
 # 5. Methods
 
