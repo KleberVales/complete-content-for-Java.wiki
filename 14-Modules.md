@@ -72,13 +72,13 @@
 
 ## 6.8 Comands
 
-- java: Describing a Module; Listing Available Modules; Showing Module Resolution
-- jar
-- jmod
-- jdeps: generate-module-info, list-deps, generate-open-module, print-module-deps, list-reduced-deps
-- jlink
-- jpackage
-- jimage
+- **java:** Describing a Module; Listing Available Modules; Showing Module Resolution
+- **jar**
+- **jmod**
+- **jdeps:** generate-module-info, list-deps, generate-open-module, print-module-deps, list-reduced-deps
+- **jlink**
+- **jpackage**
+- **jimage**
 
 # 7. Comparing Types of Modules
 
