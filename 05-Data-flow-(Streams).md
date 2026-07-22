@@ -9,7 +9,7 @@
 ## 2.2 Creating Stream Sources
 
 ### 2.2.1 Creating Finite Streams
-### 2.2.2
+### 2.2.2 Creating infite Streams
 
 ## 2.3 Using Common Terminal Operations
 
