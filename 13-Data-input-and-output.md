@@ -86,6 +86,9 @@
 
 ## 6.5 Obtaining Underlying I/O Streams
 
+### 6.5.1 Formatting Console Data
+### 6.5.2 Reading Console Data
+
 # 7. Working with Advanced APIs
 
 ## 7.1 Manipulating Input Streams
