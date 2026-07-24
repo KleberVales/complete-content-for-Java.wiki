@@ -72,13 +72,13 @@
 
 ## 6.3 Processing Parallel Reductions
 
-## 6.4 Performing Order-Based Tasks
+### 6.3.1 Performing Order-Based Tasks
 
-## 6.5 Combining Results with reduce()
+### 6.3.2 Combining Results with reduce()
 
-## 6.6 Combining Results with collect()
+### 6.3.3 Combining Results with collect()
 
-## 6.7 Performing a Parallel Reduction on a Collector
+### 6.3.4 Performing a Parallel Reduction on a Collector
 
 ---
 
