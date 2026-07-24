@@ -64,7 +64,7 @@
 
 ## 5.3 Obtaining Synchronized Collections
 
-# 6. Parallel Streams
+# 6. Working with Parallel Streams
 
 ## 6.1 Creating Parallel Streams
 
