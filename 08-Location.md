@@ -16,9 +16,9 @@
 ## 1.1 Picking a Locale
 
 ```java
-Locale locale1 = Locale.getDefault();
-Locale locale2 = Locale.GERMAN;
 Locale locale3 = Locale.of("hi", "IN");
+Locale locale2 = Locale.GERMAN;
+Locale locale1 = Locale.getDefault();
 Locale locale4 = new Locale.Builder().setLanguage("en").setRegion("US").build();
 Locale locale5 = new Locale.Builder().setRegion("US").setLanguage("en").build();
 ```
