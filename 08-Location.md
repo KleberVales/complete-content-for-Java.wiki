@@ -4,6 +4,10 @@
 
 ## 1.2 Localizing Numbers
 
+### 1.2.1 Formatting Numbers
+### 1.2.2 Parsing Numbers
+### 1.2.3 Formatting with CompactNumberFormat
+
 ## 1.3 Localizing Dates
 
 ## 1.4 Specifying a Locale Category
