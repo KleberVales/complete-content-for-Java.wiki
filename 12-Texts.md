@@ -41,7 +41,12 @@
 ### 2.3.6 Replacing Portions
 ### 2.3.7 Reversing
 
-# 3. StringBuffer Class
+# 3. Understanding Equality
+
+## 3.1 Comparing equals() and ==
+## 3.2 The String Pool
+
+# 4. StringBuffer Class
 
 ---
 
